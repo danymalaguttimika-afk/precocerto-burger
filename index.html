@@ -333,7 +333,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <label>Chave de ativação</label>
 <textarea id="licenseKeyInput" class="lickey" placeholder="PCB1...." autocomplete="off" spellcheck="false"></textarea>
 <div class="actions"><button class="btn-gold" id="licenseActivate" type="button">Ativar neste aparelho</button><button class="btn-ghost" id="licenseClose" type="button">Continuar na demonstração</button></div>
-<p class="muted">Demonstração gratuita: até 3 produtos e 15 ingredientes, sem exportar CSV nem sincronizar. Seus dados de demonstração são mantidos após a ativação.</p>
+<p class="muted">Demonstração gratuita só para espiar: 1 burger e até 10 ingredientes, sem combos, sem exportar, importar, fazer backup nem sincronizar. O teste completo é a compra com garantia de reembolso de 7 dias. Seus dados de demonstração são mantidos após a ativação.</p>
 </div></div>
 <div id="toast"></div>
 <script>
@@ -572,7 +572,7 @@ function rowsToIngredients(rows){
   let y=num(row[ix.yield])||100;if(y>0&&y<=1)y=y*100;
   out.push({id:uid(),name,type:ix.type>=0&&String(row[ix.type]).trim()?String(row[ix.type]).trim():"Ingrediente",unit,qty,price,yield:Math.min(100,y),supplier:ix.supplier>=0?String(row[ix.supplier]||"").trim():""})}
  return out}
-$("importInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+$("importInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!isLicensed())return demoLimit("importação de planilha");
  try{let rows;
   if(/\.xlsx$/i.test(f.name))rows=await parseXLSX(f);
   else if(/\.xls$/i.test(f.name)){toast("Arquivo .xls antigo: salve como .xlsx ou CSV e tente de novo.");return}
@@ -615,7 +615,8 @@ function preview(){const items=readItems();if(!items.length){$("prodPreview").te
 $("prodSave").onclick=()=>{const name=$("prodName").value.trim(),items=readItems();
  if(!name)return toast("Dê um nome ao produto.");if(!items.length)return toast("Adicione pelo menos um item na ficha técnica.");
  if($("prodType").value==="Preparo/sub-receita"&&num($("prodYieldQty").value)<=0)return toast("Preparo precisa do rendimento: quanto a receita rende.");
- if(!isLicensed()&&!$("prodId").value&&db.products.length>=DEMO.maxProducts)return demoLimit("produtos");
+ if(!isLicensed()&&$("prodType").value!=="Lanche")return demoLimit("combos, preparos e adicionais — na demonstração é só 1 burger");
+ if(!isLicensed()&&!$("prodId").value&&db.products.length>=DEMO.maxProducts)return demoLimit("produtos — na demonstração é só 1 burger");
  const data={id:$("prodId").value||uid(),name,type:$("prodType").value,price:num($("prodPrice").value),yieldQty:$("prodYieldQty").value,yieldUnit:$("prodYieldUnit").value,notes:$("prodNotes").value.trim(),channelPrices:readChannelPrices(),items};
  data.updatedAt=todayISO();const ix=db.products.findIndex(x=>x.id===data.id);if(ix>=0){data.salesMonth=db.products[ix].salesMonth||"";db.products[ix]=data}else db.products.push(data);
  clearProd();save();toast("Produto salvo.")};
@@ -659,10 +660,12 @@ $("wizSave").onclick=()=>{
  const rows=[...document.querySelectorAll(".wizrow")].map(r=>({name:r.querySelector(".wizName").value.trim(),unit:r.querySelector(".wizUnit").value,buyQty:num(r.querySelector(".wizBuyQty").value),buyPrice:num(r.querySelector(".wizBuyPrice").value),useQty:num(r.querySelector(".wizUseQty").value)})).filter(r=>r.name&&r.buyQty>0&&r.useQty>0);
  if(!rows.length)return toast("Preencha pelo menos um insumo com quantidade comprada e uso no lanche.");
  if(rows.some(r=>r.buyPrice<=0))return toast("Informe o preço pago de cada insumo preenchido, senão o custo nasce errado.");
+ let p=db.products.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
+ if(!isLicensed()&&!p&&db.products.length>=DEMO.maxProducts)return demoLimit("produtos — na demonstração é só 1 burger");
+ if(!isLicensed()){const novos=rows.filter(r=>!db.ingredients.some(i=>i.name.trim().toLowerCase()===r.name.trim().toLowerCase())).length;
+  if(db.ingredients.length+novos>DEMO.maxIngredients)return demoLimit("ingredientes — na demonstração são até "+DEMO.maxIngredients)}
  const items=rows.map(r=>{const ing=upsertIngredient({id:uid(),name:r.name,type:r.name.toLowerCase().includes("caixa")||r.name.toLowerCase().includes("embalagem")?"Embalagem":"Ingrediente",unit:r.unit,qty:r.buyQty,price:r.buyPrice,yield:100,supplier:""});
   return{kind:"ing",ref:ing.id,qty:r.useQty}});
- let p=db.products.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
- if(!isLicensed()&&!p&&db.products.length>=DEMO.maxProducts)return demoLimit("produtos");
  if(p){p.type="Lanche";p.price=num($("wizPrice").value);p.items=items;p.updatedAt=todayISO()}
  else{p={id:uid(),name,type:"Lanche",price:num($("wizPrice").value),yieldQty:"",yieldUnit:"un",notes:"",channelPrices:{},salesMonth:"",updatedAt:todayISO(),items};db.products.push(p)}
  save();const c=calc(p),st=statusOf(p,c);
@@ -685,8 +688,8 @@ $("csvBtn").onclick=()=>{if(!isLicensed())return demoLimit("exportação CSV");c
    ...chs.flatMap(ch=>{const x=c.channels[ch.id];return[isFinite(x.suggested)?x.suggested.toFixed(2):"",x.profit.toFixed(2),isFinite(x.margin)?(x.margin*100).toFixed(1)+"%":""]}),
    isFinite(c.channels.balcao.cmv)?(c.channels.balcao.cmv*100).toFixed(1)+"%":"",c.combo&&isFinite(c.combo.maxDiscount)?(c.combo.maxDiscount*100).toFixed(1)+"%":"",isFinite(c.channels.balcao.be)?Math.ceil(c.channels.balcao.be):""])});
  download("precocerto-burger.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv;charset=utf-8")};
-$("backupBtn").onclick=()=>download("precocerto-burger-backup.json",JSON.stringify(db,null,2),"application/json");
-$("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=normalize(d);clearProd();save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
+$("backupBtn").onclick=()=>{if(!isLicensed())return demoLimit("backup e exportação");download("precocerto-burger-backup.json",JSON.stringify(db,null,2),"application/json")};
+$("restoreInput").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!isLicensed())return demoLimit("restaurar backup");f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=normalize(d);clearProd();save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
 
 
 /* ===== Fase 2: perfis, sincronização manual, XML, simulador, ABC, CMV real, estoque e entrada assistida ===== */
@@ -725,7 +728,7 @@ $("syncShare").onclick=async()=>{if(!isLicensed())return demoLimit("sincronizaç
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Sincronização PreçoCerto Burger"})}catch(e){}}
  else{$("syncExport").click();toast("Compartilhamento direto não disponível aqui; exportei o arquivo.")}};
 let pendingSync=null;
-$("syncInput").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+$("syncInput").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!isLicensed())return demoLimit("sincronização");
  f.text().then(t=>{const pkg=JSON.parse(t);const data=pkg.data||pkg;
   if(!Array.isArray(data.ingredients)||!Array.isArray(data.products))throw 0;
   pendingSync={pkg,data:normalize(data)};
@@ -873,7 +876,7 @@ function convertUnit(qty,from,to){from=String(from||"").toUpperCase();to=String(
  if(f==="ml"&&to==="L")return{qty:qty/1000,unit:to,ok:true};
  if(f==="L"&&to==="ml")return{qty:qty*1000,unit:to,ok:true};
  return{qty,unit:f,ok:false}}
-$("xmlInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+$("xmlInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!isLicensed())return demoLimit("importação de XML da nota");
  try{const doc=new DOMParser().parseFromString(await f.text(),"text/xml");
   if(doc.querySelector("parsererror"))throw 0;
   const emit=doc.getElementsByTagNameNS("*","emit")[0];const supplier=emit?xmlText(emit,"xNome"):"";
@@ -929,7 +932,8 @@ $("assistParse").onclick=()=>{const lines=$("assistText").value.split(/\n+/).map
  ${pendingAssist.map((i,n)=>`<tr><td><input type="checkbox" data-assist="${n}" checked></td><td><b>${esc(i.name)}</b></td><td>${i.qty.toLocaleString("pt-BR")} ${esc(i.unit)} por ${money(i.price)}</td><td>${money(ingUnitCost(i))}/${esc(i.unit)}</td></tr>`).join("")}
  </tbody></table></div><div class="actions"><button class="btn" id="assistConfirm" type="button">Confirmar itens marcados</button><button class="btn-ghost" id="assistCancel" type="button">Cancelar</button></div>`;
  $("assistCancel").onclick=()=>{pendingAssist=[];$("assistReview").innerHTML="";toast("Entrada assistida cancelada. Nada foi alterado.")};
- $("assistConfirm").onclick=()=>{let count=0;document.querySelectorAll("[data-assist]:checked").forEach(cb=>{upsertIngredient(pendingAssist[num(cb.dataset.assist)]);count++});
+ $("assistConfirm").onclick=()=>{if(!isLicensed()){const marcados=[...document.querySelectorAll("[data-assist]:checked")].map(cb=>pendingAssist[num(cb.dataset.assist)]);const novos=marcados.filter(x=>x&&!db.ingredients.some(i=>i.name.trim().toLowerCase()===x.name.trim().toLowerCase())).length;if(db.ingredients.length+novos>DEMO.maxIngredients)return demoLimit("ingredientes — na demonstração são até "+DEMO.maxIngredients)}
+   let count=0;document.querySelectorAll("[data-assist]:checked").forEach(cb=>{upsertIngredient(pendingAssist[num(cb.dataset.assist)]);count++});
   pendingAssist=[];$("assistReview").innerHTML="";save();toast(count+" item(ns) salvo(s) pela entrada assistida.")}};
 $("voiceBtn").onclick=()=>{const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Rec)return toast("Este navegador não oferece ditado por voz aqui. Use o teclado do celular no campo de texto, que também tem microfone.");
@@ -949,7 +953,7 @@ $("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;
    Limite honesto: sem servidor não há como contar ativações em outros
    aparelhos nem revogar chave compartilhada; a trava é a assinatura +
    nome da loja na tela/relatórios + limite da demonstração + termos. */
-const DEMO={maxProducts:3,maxIngredients:15};
+const DEMO={maxProducts:1,maxIngredients:10};
 const LICENSE_PUBKEY={kty:"EC",crv:"P-256",x:"iJb3nEDHf5rADyQ8vmHCOxw-4xY6SuJ6iQP49VoVtFs",y:"wOEW8WiyCVMbZkLaUKVvTcRbCips3QI7Ajnmy8LHhnc"};
 let license=null;
 try{license=JSON.parse(localStorage.getItem("precocerto-licenca"))||null}catch(e){license=null}
@@ -982,8 +986,8 @@ function renderLicense(){
  if(isLicensed()){banner.hidden=true;
   if(info)info.innerHTML=`<div class="alertitem green">✅ <b>Licenciado para ${esc(license.loja)}</b>${license.serial?` · serial ${esc(license.serial)}`:""} · até ${esc(license.aparelhos||2)} aparelhos · pagamento único, sem mensalidade.</div><p class="muted">Este aparelho foi ativado em ${fmtDate(license.activatedAt)}. Guarde sua chave de ativação: ela é a prova da compra para ativar no outro aparelho.</p>`;
  }else{banner.hidden=false;
-  banner.innerHTML=`<h2>Você está na demonstração gratuita</h2><p class="muted" style="margin:0 0 10px">Teste com até ${DEMO.maxProducts} produtos e ${DEMO.maxIngredients} ingredientes. Com a chave da compra, o programa completo é liberado nesta loja, com pagamento único — sem mensalidade, sem nuvem e sem suporte recorrente.</p><div class="actions" style="margin:0"><button class="btn-gold" type="button" onclick="openLicense()">Já comprei: ativar com chave</button><a href="venda.html" style="align-self:center;color:var(--gold);font-weight:700">Conhecer e comprar</a></div>`;
-  if(info)info.innerHTML=`<div class="alertitem">Demonstração gratuita ativa neste aparelho. Ative com a chave recebida na compra para liberar produtos e ingredientes ilimitados, exportação CSV e sincronização.</div>`}}
+  banner.innerHTML=`<h2>Demonstração grátis: só 1 burger</h2><p class="muted" style="margin:0 0 10px">É para espiar como a conta é feita: 1 burger, até ${DEMO.maxIngredients} ingredientes, sem combos e sem exportar. O teste de verdade é a compra com <b>garantia de reembolso de 7 dias</b>: acesso imediato ao programa completo, pagamento único, sem mensalidade, sem nuvem e sem suporte recorrente.</p><div class="actions" style="margin:0"><button class="btn-gold" type="button" onclick="openLicense()">Já comprei: ativar com chave</button><a href="venda.html" style="align-self:center;color:var(--gold);font-weight:700">Conhecer e comprar</a></div>`;
+  if(info)info.innerHTML=`<div class="alertitem">Demonstração de 1 burger ativa neste aparelho. Ative com a chave nominal recebida na compra para liberar o cardápio inteiro, combos, importação, exportação CSV, backup e sincronização — com garantia de reembolso de 7 dias.</div>`}}
 window.openLicense=openLicense;
 $("licenseOpen").onclick=openLicense;
 $("licenseClose").onclick=()=>$("licenseModal").classList.remove("open");

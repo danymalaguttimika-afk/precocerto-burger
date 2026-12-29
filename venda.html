@@ -7,203 +7,306 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="description" content="PreçoCerto Burger — programa de precificação para hamburguerias. Pagamento único, sem mensalidade: custo, preço por canal, margem e CMV no celular e no PC.">
-<title>PreçoCerto Burger — precifique sem vender no prejuízo</title>
+<meta name="description" content="PreçoCerto Burger — descubra quanto sobra em cada lanche. Teste a demonstração grátis; versão completa por pagamento único, sem mensalidade, com garantia de 7 dias.">
+<title>PreçoCerto Burger — descubra quanto sobra em cada lanche</title>
 <link rel="icon" href="icons/icon-192.png?v=2" type="image/png">
 <style>
-:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#faf5ed;--muted:#cbb9a3;--gold:#f3c251;--red:#c93a22;--green:#3fae6a;--border:#46382c}
-*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(900px 520px at 88% -8%,rgba(201,58,34,.2),transparent 62%),radial-gradient(700px 460px at -12% 24%,rgba(243,194,81,.08),transparent 60%),var(--bg)}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
-header{display:flex;align-items:center;gap:12px;padding:8px 0 20px}
-header img{width:56px;height:56px;border-radius:13px;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 1px rgba(243,194,81,.25)}
-header b{font-size:20px}header b span{color:var(--gold)}header small{display:block;color:var(--muted)}
-.hero{text-align:center;padding:26px 0 10px}
-.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 14px}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);font-size:clamp(16px,2.6vw,20px);max-width:720px;margin:0 auto 22px;line-height:1.5}
-.btn{display:inline-block;border:0;border-radius:14px;padding:15px 26px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;min-height:52px}
-.btn-gold{background:linear-gradient(180deg,#ffd970,var(--gold));color:#241a08;box-shadow:0 10px 26px rgba(243,194,81,.25)}
+:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#faf5ed;--muted:#d8c6ae;--gold:#f3c251;--red:#c93a22;--green:#3fae6a;--border:rgba(250,245,237,.13);--cream:#faf5ed;--ink:#241a08}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(900px 520px at 88% -8%,rgba(201,58,34,.18),transparent 62%),radial-gradient(700px 460px at -12% 20%,rgba(243,194,81,.07),transparent 60%),var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 20px 72px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 10px}
+header img{width:48px;height:48px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 1px rgba(243,194,81,.25)}
+header b{font-size:19px}header b span{color:var(--gold)}header small{display:block;color:var(--muted)}
+header .head-cta{margin-left:auto}
+.btn{display:inline-block;border:0;border-radius:14px;padding:16px 28px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;min-height:56px;text-align:center}
+.btn-gold{background:linear-gradient(180deg,#ffd970,var(--gold));color:var(--ink);box-shadow:0 10px 26px rgba(243,194,81,.22)}
 .btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
-.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.price{margin:30px auto 0;max-width:460px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--card);border:1px solid rgba(243,194,81,.45);border-radius:20px;padding:24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.35)}
-.price .from{color:var(--muted);text-decoration:line-through}
-.price .value{font-size:52px;font-weight:900;color:var(--gold);line-height:1.05}
-.price .once{color:var(--muted);margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:34px 0}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid rgba(243,194,81,.16);border-radius:16px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.24)}
-.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);line-height:1.55;margin:0}
-h2.sec{font-size:clamp(24px,4vw,34px);text-align:center;margin:44px 0 18px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:42px 0 56px}
+.eyebrow{letter-spacing:.14em;font-size:13px;font-weight:800;color:var(--gold);margin:0 0 14px}
+.hero h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+.hero h1 span{color:var(--gold)}
+.hero .sub{color:var(--muted);font-size:19px;line-height:1.55;max-width:560px;margin:0 0 26px}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.demo-link{color:var(--gold);font-weight:700;font-size:16px}
+.micro{color:var(--muted);font-size:14px;margin:14px 0 0;line-height:1.6}
+.micro b{color:var(--text)}
+.checkline{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:var(--muted);font-size:15px}
+.checkline span::before{content:"✓ ";color:var(--green);font-weight:900}
+.phone{position:relative;border:1px solid rgba(243,194,81,.4);border-radius:28px;overflow:hidden;background:#100c09;box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:9/16;width:min(340px,86vw);margin:auto}
+.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#100c09;position:relative;z-index:1}
+.phone .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2;cursor:pointer}
+.phone .video-poster.hide{display:none}
+.big-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:2px solid rgba(243,194,81,.85);background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px;z-index:3}
+.big-play.hide{display:none}
+.anim{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:14px;padding:26px;background:radial-gradient(420px 300px at 80% 0,rgba(201,58,34,.35),transparent 65%),linear-gradient(180deg,#241a12,#120d0a);text-align:center;z-index:2}
+.anim.show{display:flex}
+.anim .big{font-size:clamp(28px,7vw,42px);font-weight:900;line-height:1.05}.anim .big span{color:var(--gold)}
+.anim .line{color:var(--muted);line-height:1.5}
+.play-note{margin-top:10px;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}.play-note a{color:var(--gold);font-weight:700}
+h2.sec{font-size:clamp(26px,4vw,38px);margin:64px 0 10px;line-height:1.15}
 h2.sec span{color:var(--gold)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.sec-sub{color:var(--muted);font-size:17px;line-height:1.6;max-width:760px;margin:0 0 24px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.card h3{margin:0 0 8px;font-size:19px}.card p{color:var(--muted);line-height:1.6;margin:0}
+.pain{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.pain .card p{font-size:17px;color:var(--text)}
+.beforeafter{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch}
+.ba{border-radius:18px;padding:24px;border:1px solid var(--border);background:rgba(0,0,0,.16)}
+.ba.bad{border-color:rgba(201,58,34,.55)}.ba.good{border-color:rgba(63,174,106,.55)}
+.ba .tag{font-size:13px;letter-spacing:.12em;font-weight:800;color:var(--muted)}
+.ba .num{font-size:46px;font-weight:900;line-height:1.1}.ba.bad .num{color:#ff8a70}.ba.good .num{color:#7ee2a8}
+.ba p{color:var(--muted);line-height:1.6;margin:8px 0 0}
+.ba .bar{height:12px;border-radius:999px;background:#3a2c20;overflow:hidden;margin-top:16px}
+.ba .bar i{display:block;height:100%;border-radius:999px}
+.ba.bad .bar i{width:64%;background:linear-gradient(90deg,var(--red),#ff8a70)}
+.ba.good .bar i{width:100%;background:linear-gradient(90deg,var(--green),#7ee2a8)}
+.diff{align-self:center;text-align:center;background:rgba(243,194,81,.1);border:1px solid rgba(243,194,81,.45);border-radius:16px;padding:16px 14px}
+.diff b{display:block;font-size:26px;color:var(--gold)}
+.diff span{color:var(--muted);font-size:14px}
+.small{color:var(--muted);line-height:1.65;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid .num-badge{display:inline-flex;width:34px;height:34px;border-radius:10px;background:rgba(243,194,81,.14);color:var(--gold);font-weight:900;align-items:center;justify-content:center;margin-bottom:12px}
+.offer{background:var(--cream);color:var(--ink);border-radius:24px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.4);display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.offer h2{margin:0 0 8px;font-size:clamp(26px,3.6vw,36px);line-height:1.15}
+.offer .value{font-size:64px;font-weight:900;line-height:1.05}
+.offer .value small{font-size:20px;font-weight:800}
+.offer .once{font-weight:700;margin:4px 0 18px}
+.offer ul{list-style:none;padding:0;margin:0 0 20px;line-height:1.5}
+.offer ul li{padding:6px 0 6px 30px;position:relative}
+.offer ul li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:900}
+.offer .btn{width:100%}
+.offer .guarantee{margin:14px 0 0;line-height:1.6;font-size:15px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start;background:rgba(36,26,8,.06);border:1px solid rgba(36,26,8,.12);border-radius:16px;padding:16px}
+.step b.n{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center}
+.step p{margin:2px 0 0;line-height:1.55}
+.anchor-note{margin-top:16px;font-size:15px;line-height:1.65}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+table.cmp th,table.cmp td{padding:16px;text-align:left;line-height:1.5;vertical-align:top}
+table.cmp th{background:var(--card2);font-size:17px}
+table.cmp td{color:var(--muted);border-top:1px solid var(--border)}
+table.cmp td b{color:var(--text)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
 ul.clean{list-style:none;padding:0;margin:0;line-height:1.5}
 ul.clean li{padding:8px 0 8px 30px;position:relative;color:var(--muted)}
 ul.clean li b{color:var(--text)}
 ul.yes li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:900}
 ul.no li::before{content:"✕";position:absolute;left:4px;color:#ff8a70;font-weight:900}
-details{border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:10px 0;background:rgba(0,0,0,.14)}
-summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:32px}
-details p{color:var(--muted);line-height:1.6}
-footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margin-top:48px}
-#toast{position:fixed;left:16px;right:16px;bottom:20px;background:#000;color:#fff;border:1px solid var(--gold);padding:14px 16px;border-radius:12px;display:none;z-index:30;text-align:center}
-
-.trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px auto 0;max-width:900px}
-.trust span{border:1px solid rgba(243,194,81,.35);background:rgba(0,0,0,.22);border-radius:999px;padding:9px 14px;color:var(--muted);font-size:14px}
-.trust b{color:var(--gold)}
-.video-wrap{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px;align-items:center}
-.phone{position:relative;border:1px solid rgba(243,194,81,.4);border-radius:28px;overflow:hidden;background:#100c09;box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:9/16;max-height:620px;margin:auto;width:100%}
-.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#100c09;position:relative;z-index:1}
-.phone .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2}
-.phone .video-poster.hide{display:none}
-.anim{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:14px;padding:26px;background:radial-gradient(420px 300px at 80% 0,rgba(201,58,34,.35),transparent 65%),linear-gradient(180deg,#241a12,#120d0a);text-align:center}
-.anim.show{display:flex}
-.anim .big{font-size:clamp(28px,7vw,42px);font-weight:900;line-height:1.05}.anim .big span{color:var(--gold)}
-.anim .line{color:var(--muted);line-height:1.5}.anim .bars{display:grid;gap:9px;text-align:left;font-size:14px;color:var(--muted)}
-.bar{height:12px;border-radius:999px;background:#3a2c20;overflow:hidden}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold));width:var(--w);animation:grow 1.2s ease both}
-@keyframes grow{from{width:8%}to{width:var(--w)}}
-.play-note{margin-top:10px;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}.play-note a{color:var(--gold);font-weight:700}
-.big-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:2px solid rgba(243,194,81,.8);background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px;z-index:3}
-.big-play.hide{display:none}
-.proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ba{border-radius:16px;padding:20px;border:1px solid var(--border);background:rgba(0,0,0,.16)}
-.ba.bad{border-color:rgba(201,58,34,.55)}.ba.good{border-color:rgba(63,174,106,.55)}
-.ba .num{font-size:38px;font-weight:900}.ba.bad .num{color:#ff8a70}.ba.good .num{color:#7ee2a8}
-.ba p,.small{color:var(--muted);line-height:1.6}.small{font-size:14px}
-.founder{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}.founder img{width:84px;height:84px;border-radius:20px}
-.quote{font-size:20px;line-height:1.55}.quote b{color:var(--gold)}
-.placeholder{border-style:dashed;color:var(--muted)}
-.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none;gap:10px}
-.sticky-cta .btn{flex:1;text-align:center;padding:14px 10px}
-@media(max-width:760px){.video-wrap{grid-template-columns:1fr}.beforeafter{grid-template-columns:1fr}.sticky-cta{display:flex}.wrap{padding-bottom:104px}.founder{grid-template-columns:1fr;text-align:center}.founder img{margin:auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
+.founder{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}
+.founder img{width:84px;height:84px;border-radius:20px}
+.quote{font-size:20px;line-height:1.55;margin:0 0 8px}.quote b{color:var(--gold)}
+details{border:1px solid var(--border);border-radius:14px;padding:6px 18px;margin:10px 0;background:rgba(0,0,0,.14)}
+summary{cursor:pointer;font-weight:700;color:var(--gold);padding:12px 0}
+details p{color:var(--muted);line-height:1.65;margin:0 0 14px}
+.final{text-align:center;margin-top:56px}
+.final h2{font-size:clamp(26px,4vw,38px);margin:0 0 12px}
+footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.65;margin-top:52px}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;background:#000;color:#fff;border:1px solid var(--gold);padding:14px 16px;border-radius:12px;display:none;z-index:30;text-align:center;line-height:1.55}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;align-items:center;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(23,19,16,.94);border-top:1px solid var(--border)}
+.sticky-cta.show{display:flex}
+.sticky-cta .info{line-height:1.3}
+.sticky-cta .info b{font-size:18px;color:var(--gold)}
+.sticky-cta .info span{display:block;color:var(--muted);font-size:13px}
+.sticky-cta .btn{flex:1;padding:14px 10px;min-height:52px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:30px;padding:28px 0 40px}
+ .hero .btn{width:100%}
+ header .head-cta{display:none}
+ .beforeafter{grid-template-columns:1fr}
+ .diff{justify-self:center}
+ .offer{grid-template-columns:1fr;padding:26px 22px}
+ .founder{grid-template-columns:1fr;text-align:center}.founder img{margin:auto}
+ .wrap{padding-bottom:110px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<img src="icons/icon-192.png?v=2" alt="Logo PreçoCerto Burger" width="56" height="56">
+<img src="icons/icon-192.png?v=2" alt="Logo PreçoCerto Burger" width="48" height="48">
 <div><b>PreçoCerto <span>Burger</span></b><small>Precificação para hamburguerias</small></div>
+<a class="btn btn-ghost head-cta" href="./">Demonstração grátis</a>
 </header>
 
-<section class="hero">
-<h1>Você sabe quanto <span>sobra de verdade</span> em cada lanche?</h1>
-<p>O PreçoCerto Burger calcula custo, preço sugerido e sobra em reais no balcão, no WhatsApp e no iFood — e avisa quando um insumo sobe e começa a comer sua margem. Direto no celular e no PC, sem planilha quebrada.</p>
-<div class="trust" aria-label="Garantias e condições"><span><b>Pagamento único</b> R$ 97</span><span><b>Sem mensalidade</b></span><span><b>Teste por 7 dias</b> com garantia</span><span><b>Se não gostar, devolvemos seu dinheiro</b></span><span><b>Chave da sua loja</b></span></div>
-<div class="cta-row" style="margin-top:20px">
-<button class="btn btn-gold" id="buyBtn" type="button">Quero o PreçoCerto Burger</button>
-<a class="btn btn-ghost" href="./">Espiar a demonstração limitada</a>
+<main>
+<section class="hero" id="hero">
+<div>
+<p class="eyebrow">PARA DONOS DE HAMBURGUERIA E DELIVERY</p>
+<h1>Descubra <span>quanto sobra</span> em cada lanche</h1>
+<p class="sub">Calcule custo, preço e margem no balcão, no WhatsApp e no iFood — e ajuste antes de vender no prejuízo. Sem planilha quebrada e sem mensalidade.</p>
+<div class="cta-row">
+<a class="btn btn-gold" href="./">Testar a demonstração grátis</a>
+<a class="demo-link" href="#oferta">Ver a versão completa →</a>
 </div>
-<div class="price">
-<div class="from">de R$ 147,00</div>
-<div class="value">R$ 97,00</div>
-<div class="once">pagamento único · sem mensalidade · sem assinatura</div>
-<button class="btn btn-gold" id="buyBtn2" type="button" style="width:100%">Comprar e receber minha chave</button>
-<p style="color:var(--muted);font-size:14px;line-height:1.5"><b>Teste por 7 dias com garantia:</b> você paga agora, recebe a <b>chave de ativação</b> com o nome da sua loja e usa o programa completo no celular e no PC. Se não gostar ou não servir para sua loja, peça dentro de 7 dias e <b>devolvemos seu dinheiro</b>.</p>
+<p class="micro">Comece pelo seu <b>lanche mais vendido</b>: na demonstração você cadastra até 3 produtos e 15 ingredientes, <b>sem pagar nada</b>.</p>
+<div class="checkline"><span>Pagamento único</span><span>Sem mensalidade</span><span>Garantia de 7 dias</span></div>
 </div>
-</section>
-
-
-<h2 class="sec">Por que precificar certo <span>aumenta o faturamento com margem</span></h2>
-<section class="card video-wrap">
-<div><div class="phone">
-<video id="salesVideo" controls playsinline preload="metadata" poster="media/precocerto-precificacao-poster.jpg?v=20261229-3" aria-label="Vídeo explicando por que precificação melhora o faturamento"><source src="media/precocerto-precificacao.mp4?v=20261229-3" type="video/mp4"></video>
-<img class="video-poster" id="videoPoster" src="media/precocerto-precificacao-poster.jpg?v=20261229-3" alt="Capa do vídeo: por que precificar certo aumenta o faturamento com margem" width="540" height="960">
+<div>
+<div class="phone">
+<video id="salesVideo" controls playsinline preload="metadata" poster="media/precocerto-precificacao-poster.jpg?v=20261229-4" aria-label="Vídeo explicando por que precificação melhora o faturamento"><source src="media/precocerto-precificacao.mp4?v=20261229-4" type="video/mp4"></video>
+<img class="video-poster" id="videoPoster" src="media/precocerto-precificacao-poster.jpg?v=20261229-4" alt="Capa do vídeo: vender muito não é lucrar" width="540" height="960">
 <button class="big-play" id="bigPlay" type="button" aria-label="Assistir ao vídeo de 10 segundos">▶</button>
 <div class="anim" id="videoFallback" aria-hidden="true">
 <div class="big">Vender muito<br><span>não é lucrar</span></div>
-<div class="bars">
-<div>Insumo + embalagem<div class="bar"><i style="--w:42%"></i></div></div>
-<div>Taxa do app + cupom<div class="bar"><i style="--w:36%"></i></div></div>
-<div>Sobra real por lanche<div class="bar"><i style="--w:72%"></i></div></div>
-</div>
 <p class="line">Quando você enxerga a sobra por canal, ajusta o preço antes do prejuízo e transforma venda em faturamento com margem.</p>
 </div>
 </div>
-<p class="play-note" id="videoNote">Vídeo curto de 10 segundos — toque no play para assistir. Se não abrir no seu aparelho, <a href="media/precocerto-precificacao.mp4?v=20261229-3">abra o vídeo direto aqui</a>.</p></div>
-<div>
-<h3 style="font-size:26px;margin:0 0 12px">O problema não é só vender. É saber quanto sobra.</h3>
-<p class="small" style="font-size:17px">Um lanche pode sair toda hora e ainda apertar o caixa se o preço não cobrir insumo, embalagem, taxa do aplicativo, cupom, entrega grátis e custo fixo. O PreçoCerto Burger mostra a sobra em reais no balcão, no WhatsApp e no iFood para você corrigir preço, promoção e combo antes de vender no prejuízo.</p>
-<ul class="clean yes">
-<li><b>Preço por canal:</b> o mesmo lanche pode precisar de preço diferente no iFood e no balcão.</li>
-<li><b>Alerta de insumo:</b> quando o queijo sobe, você vê o impacto por lanche.</li>
-<li><b>Promoção com limite:</b> desconto máximo do combo sem furar sua meta.</li>
-</ul>
+<p class="play-note" id="videoNote">Vídeo de 10 segundos — toque no play. Se não abrir no seu aparelho, <a href="media/precocerto-precificacao.mp4?v=20261229-4">abra o vídeo direto aqui</a>.</p>
 <details><summary>Ler o roteiro do vídeo</summary><p>“Você pode vender muito e ainda perder dinheiro. Quando o preço não cobre insumo, embalagem, taxa do aplicativo e custo fixo, cada pedido aperta o caixa. Com precificação certa, você sabe quanto sobra no balcão, no WhatsApp e no iFood, ajusta antes do prejuízo e transforma venda em faturamento com margem. PreçoCerto Burger: preço certo, lucro visível.”</p></details>
 </div>
 </section>
 
-<h2 class="sec">Prova social honesta: <span>veja a conta, teste com garantia</span></h2>
-<p class="small" style="text-align:center;max-width:760px;margin:0 auto 18px">Sem depoimento inventado e sem número de cliente que não podemos provar. A prova aqui é a conta aberta e o teste por 7 dias com garantia: você usa o programa completo e, se não gostar, devolvemos seu dinheiro.</p>
-<div class="beforeafter">
-<div class="ba bad"><h3>Antes: preço no achismo</h3><div class="num">R$ 6,47</div><p><b>Exemplo ilustrativo:</b> lanche a R$ 29,90 no app, com R$ 11,40 de custo direto, R$ 1,20 de embalagem, taxa de 26,2% e cupom de R$ 3,00. Sobram R$ 6,47 antes de custo fixo e imposto — bem menos do que parece olhando só o preço.</p></div>
-<div class="ba good"><h3>Depois: preço calculado</h3><div class="num">R$ 10,16</div><p>No mesmo exemplo, ajustando o preço do app para R$ 34,90, a sobra sobe para R$ 10,16 antes de custo fixo e imposto. Não é promessa de resultado: é a conta que o programa mostra para você decidir.</p></div>
+<section aria-labelledby="dor">
+<h2 class="sec" id="dor">Isso acontece <span>na sua loja?</span></h2>
+<p class="sec-sub">Se você se reconheceu em alguma dessas situações, o problema pode não ser venda. Pode ser preço.</p>
+<div class="pain">
+<div class="card"><p>Você vende bem, mas no fim do mês <b>não sabe para onde foi o dinheiro</b>?</p></div>
+<div class="card"><p>Seu preço foi <b>copiado do concorrente</b>, sem saber seu custo real?</p></div>
+<div class="card"><p>Você cobra <b>o mesmo no balcão e no aplicativo</b>, mesmo pagando taxa no app?</p></div>
+<div class="card"><p>O queijo subiu e você <b>não sabe quanto perdeu</b> em cada lanche?</p></div>
 </div>
-<div class="proof" style="margin-top:14px">
-<div class="card"><h3>✓ Teste por 7 dias, programa completo</h3><p>Você paga, ativa com a chave da sua loja e usa tudo por 7 dias. Se não gostar, peça o reembolso dentro do prazo e devolvemos seu dinheiro.</p></div>
-<div class="card"><h3>🛡️ Devolvemos seu dinheiro</h3><p>Garantia de 7 dias a partir da compra: se o programa não servir para sua loja, o valor volta para você. Sem mensalidade para cancelar depois.</p></div>
-<div class="card"><h3>🔑 Licença da sua loja</h3><p>Chave de ativação com o nome da loja, para celular e PC. O nome aparece na tela e nos relatórios.</p></div>
-</div>
-<section class="card founder" style="margin-top:14px">
-<img src="icons/icon-192.png?v=2" alt="Logo PreçoCerto Burger" width="84" height="84">
-<div><p class="quote">“Feito a partir da dor real de montar uma hamburgueria: <b>preço bonito no cardápio não paga boleto se a margem estiver errada.</b>”</p><p class="small">PreçoCerto Burger — ferramenta de precificação para donos de hamburgueria e delivery que querem enxergar a sobra antes de vender.</p></div>
 </section>
-<div class="grid">
-<div class="card placeholder"><h3>Depoimentos reais entram aqui</h3><p>Espaço reservado para avaliações verdadeiras dos primeiros clientes, com nome da loja e autorização. Nada de depoimento fabricado.</p></div>
-<div class="card"><h3>Planilha quebra. Programa guia.</h3><p>Em vez de fórmula escondida, você cadastra insumo, ficha e canal; o programa recalcula e avisa quando algo sai da meta.</p></div>
-<div class="card"><h3>Sem custo parado</h3><p>Pagamento único, dados no seu aparelho e backup por arquivo. Você não fica refém de mensalidade para consultar seus preços.</p></div>
-</div>
 
-<h2 class="sec">O que ele faz <span>por você</span></h2>
-<div class="grid">
-<div class="card"><h3>🍔 Primeiro lanche em 5 minutos</h3><p>Cadastro guiado: insumo, quanto compra, quanto pagou e quanto vai no lanche. Custo e preço sugerido aparecem na hora.</p></div>
-<div class="card"><h3>📱 Preço certo por canal</h3><p>Balcão, WhatsApp/motoboy, iFood Básico, iFood Entrega e outro app, com taxa, cupom, campanha e entrega grátis. Sobra em reais em cada canal.</p></div>
-<div class="card"><h3>🔔 Revisar hoje</h3><p>Histórico de preço dos insumos com alerta de impacto em reais por lanche, insumo desatualizado e produto abaixo da meta.</p></div>
-<div class="card"><h3>🧾 Ficha técnica completa</h3><p>Lanches, combos com desconto máximo sem furar a meta, preparos/sub-receitas com rendimento e adicionais precificados.</p></div>
-<div class="card"><h3>📊 Gestão sem complicação</h3><p>Simulador “e se o queijo subir?”, engenharia de cardápio, CMV real do mês, estoque leve e lista de compras.</p></div>
-<div class="card"><h3>👨‍🍳 Ficha da cozinha</h3><p>Montagem para imprimir, só com quantidades — sem mostrar custo nem preço para a equipe.</p></div>
+<section aria-labelledby="conta">
+<h2 class="sec" id="conta">Veja a conta <span>antes de comprar</span></h2>
+<p class="sec-sub">Sem depoimento inventado e sem número de cliente que não podemos provar. A prova aqui é a conta aberta — e a demonstração gratuita para você fazer a sua.</p>
+<div class="beforeafter">
+<div class="ba bad"><span class="tag">ANTES · PREÇO NO ACHISMO</span><div class="num">R$ 6,47</div><p>de sobra por lanche vendido no app a R$ 29,90</p><div class="bar"><i></i></div></div>
+<div class="diff"><b>+R$ 3,69</b><span>por lanche<br>no exemplo</span></div>
+<div class="ba good"><span class="tag">DEPOIS · PREÇO CALCULADO</span><div class="num">R$ 10,16</div><p>de sobra ajustando o preço do app para R$ 34,90</p><div class="bar"><i></i></div></div>
 </div>
+<p class="small" style="margin-top:14px"><b>Exemplo ilustrativo:</b> custo direto de R$ 11,40, embalagem de R$ 1,20, taxa de aplicativo de 26,2% e cupom de R$ 3,00, antes de custo fixo e imposto. Não é promessa de resultado — é a conta que o programa mostra para você decidir. E pense no tamanho do vazamento: numa loja que vende 25 lanches por dia, errar só R$ 0,80 por lanche representa <b>R$ 480 em 24 dias de venda</b>.</p>
+</section>
 
-<h2 class="sec">Transparência total: <span>o que entra e o que não entra</span></h2>
+<section aria-labelledby="beneficios">
+<h2 class="sec" id="beneficios">O que ele resolve <span>no dia a dia</span></h2>
+<div class="grid">
+<div class="card"><span class="num-badge">1</span><h3>Preço certo por canal</h3><p>Balcão, WhatsApp/motoboy, iFood Básico, iFood Entrega e outro app, com taxa, cupom, campanha e entrega grátis. Você vê a sobra em reais em cada canal.</p></div>
+<div class="card"><span class="num-badge">2</span><h3>Alerta quando o insumo sobe</h3><p>Histórico de preço com a tela “Revisar hoje”: quanto cada lanche perdeu de margem, insumo desatualizado e produto abaixo da meta.</p></div>
+<div class="card"><span class="num-badge">3</span><h3>Combo sem furar a meta</h3><p>Desconto máximo do combo sem entrar no prejuízo, ficha técnica completa, preparos com rendimento e adicionais precificados.</p></div>
+</div>
+<p class="sec-sub" style="margin-top:26px"><b style="color:var(--text)">Método Ficha Real:</b> não é só somar pão, carne e queijo. O programa junta a ficha do lanche, o aproveitamento, a embalagem, os custos fixos da loja, as taxas e a sua margem para mostrar o preço que faz sentido cobrar.</p>
+<div class="grid">
+<div class="card"><h3>Passo 1 — Cadastre os insumos</h3><p>Quanto compra, quanto pagou e quanto vai no lanche. O primeiro lanche leva cerca de 5 minutos no cadastro guiado.</p></div>
+<div class="card"><h3>Passo 2 — Monte a ficha</h3><p>Lanches, combos, preparos/sub-receitas e adicionais, do jeito que sua cozinha monta.</p></div>
+<div class="card"><h3>Passo 3 — Veja o preço certo</h3><p>Custo, lucro, margem, CMV e preço sugerido para balcão e aplicativo, com semáforo de meta.</p></div>
+</div>
+</section>
+
+<section aria-labelledby="oferta-titulo" id="oferta" style="margin-top:64px">
+<div class="offer">
+<div>
+<h2 id="oferta-titulo">Versão completa, sem mensalidade</h2>
+<p style="margin:0 0 14px;line-height:1.6">Você não paga para testar: a demonstração é gratuita. Os R$ 97 são o <b>pagamento único</b> da versão completa, para a sua loja usar no celular e no PC.</p>
+<div class="value">R$ 97<small>,00</small></div>
+<p class="once">uma única vez · sem assinatura · sem renovação</p>
+<ul>
+<li>Programa completo, produtos e ingredientes ilimitados</li>
+<li>Chave de ativação com o nome da sua loja — 1 loja, até 2 aparelhos</li>
+<li>Guia rápido de início e checklist dos custos que comem a margem</li>
+<li>Importação de Excel/CSV e XML de nota, exportação CSV e backup</li>
+</ul>
+<button class="btn btn-gold" id="buyBtn" type="button">Comprar e receber minha chave</button>
+<p class="guarantee"><b>Garantia de 7 dias:</b> compre, use o programa completo e decida com calma. Se dentro de 7 dias ele não servir para a sua loja, peça o reembolso e <b>devolvemos seu dinheiro</b>.</p>
+</div>
+<div>
+<div class="steps">
+<div class="step"><b class="n">1</b><div><b>Pague uma única vez</b><p>Sem mensalidade para continuar usando a versão comprada.</p></div></div>
+<div class="step"><b class="n">2</b><div><b>Receba sua chave</b><p>Chave de ativação com o nome da sua loja, que aparece na tela e nos relatórios.</p></div></div>
+<div class="step"><b class="n">3</b><div><b>Ative e precifique</b><p>No celular e no PC da loja. Comece pelo lanche mais vendido.</p></div></div>
+</div>
+<p class="anchor-note"><b>Por que R$ 97?</b> É o preço de uma planilha premium, mas em forma de programa guiado para hamburgueria. Compare com o custo de um erro repetido: R$ 0,80 de margem perdida em 600 lanches no mês são R$ 480. A decisão é sua — e a demonstração gratuita existe para você conferir antes.</p>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="demo-completa">
+<h2 class="sec" id="demo-completa">Demonstração grátis <span>× versão completa</span></h2>
+<p class="sec-sub">Teste antes, compre se fizer sentido e ainda tenha a garantia de 7 dias. Nessa ordem.</p>
+<table class="cmp">
+<tr><th>Demonstração gratuita</th><th>Versão completa — R$ 97 único</th></tr>
+<tr><td>Até <b>3 produtos</b> e <b>15 ingredientes</b></td><td>Produtos e ingredientes <b>ilimitados</b></td></tr>
+<tr><td>Para testar com o <b>lanche mais vendido</b></td><td>Para precificar o <b>cardápio inteiro</b> da loja</td></tr>
+<tr><td>Sem pagamento e sem compromisso</td><td>Chave da sua loja, celular + PC, <b>garantia de 7 dias</b></td></tr>
+<tr><td>Sem exportar CSV nem sincronizar</td><td>CSV, backup, sincronização por arquivo e XML de nota</td></tr>
+</table>
+<p style="margin-top:20px"><a class="btn btn-ghost" href="./">Testar a demonstração grátis</a></p>
+</section>
+
+<section aria-labelledby="recursos">
+<h2 class="sec" id="recursos">E ainda tem <span>gestão sem complicação</span></h2>
+<div class="grid">
+<div class="card"><h3>Simulador “e se subir?”</h3><p>Veja o impacto de um aumento de insumo em custo, margem e preço antes de aplicar qualquer mudança.</p></div>
+<div class="card"><h3>Engenharia de cardápio</h3><p>Qual lanche é estrela, qual é cavalo de batalha e qual está comendo sua margem.</p></div>
+<div class="card"><h3>CMV real do mês</h3><p>Compare o CMV que a ficha prevê com o CMV real da loja e enxergue o vazamento em reais.</p></div>
+<div class="card"><h3>Estoque leve e compras</h3><p>Quantidade mínima, validade, contagem e lista de compras copiável para o fornecedor.</p></div>
+<div class="card"><h3>Ficha da cozinha</h3><p>Montagem para imprimir, só com quantidades — sem mostrar custo nem preço para a equipe.</p></div>
+<div class="card"><h3>Perfis da loja</h3><p>Dono, Gerente e Cozinha no mesmo aparelho. A cozinha não vê custo nem preço.</p></div>
+</div>
+</section>
+
+<section class="card founder" style="margin-top:44px" aria-label="Origem do PreçoCerto Burger">
+<img src="icons/icon-192.png?v=2" alt="" width="84" height="84">
+<div><p class="quote">“Feito a partir da dor real de montar uma hamburgueria: <b>preço bonito no cardápio não paga boleto se a margem estiver errada.</b>”</p><p class="small" style="margin:0">PreçoCerto Burger — ferramenta de precificação para quem quer enxergar a sobra antes de vender. Quando houver depoimentos reais de clientes, eles entram aqui com nome da loja e autorização. Nada de depoimento fabricado.</p></div>
+</section>
+
+<section aria-labelledby="transparencia">
+<h2 class="sec" id="transparencia">Transparência total: <span>o que entra e o que não entra</span></h2>
+<p class="sec-sub">Produto de pagamento único tem regra clara. Você sabe exatamente o que está comprando antes de pagar.</p>
 <div class="cols">
 <div class="card"><h3>✓ Está incluído</h3><ul class="clean yes">
 <li><b>Programa completo</b> instalável no celular e utilizável no PC</li>
 <li><b>Licença para 1 loja</b>, ativação em até 2 aparelhos (celular + PC)</li>
 <li>Produtos e ingredientes <b>ilimitados</b> após a ativação</li>
+<li><b>Guia rápido de início</b> e checklist de custos esquecidos</li>
 <li>Importação de <b>Excel/CSV e XML de nota fiscal</b>, com revisão</li>
 <li>Exportação <b>CSV</b>, backup e sincronização por arquivo</li>
-<li>Perfis <b>Dono, Gerente e Cozinha</b> neste aparelho</li>
-<li><b>Garantia de 7 dias</b></li>
+<li><b>Garantia de reembolso de 7 dias</b></li>
 </ul></div>
 <div class="card"><h3>✕ Não está incluído</h3><ul class="clean no">
 <li><b>Sem mensalidade</b> — e, por isso, <b>sem nuvem</b>: os dados ficam no seu aparelho</li>
-<li><b>Sem suporte recorrente</b> nem implantação acompanhada</li>
-<li><b>Sem promessa de atualização</b>: você compra a versão entregue</li>
+<li><b>Sem suporte recorrente</b>, consultoria ou implantação acompanhada</li>
+<li><b>Sem promessa de atualização</b>: você compra a versão entregue, do jeito demonstrado</li>
 <li>Não é PDV, não recebe pedidos e não emite nota fiscal</li>
 <li>Licença de <b>uma loja</b>: proibido revender, distribuir ou compartilhar a chave</li>
 </ul></div>
 </div>
+</section>
 
-<h2 class="sec">Perguntas <span>frequentes</span></h2>
-<details><summary>Preciso pagar todo mês?</summary><p>Não. É pagamento único pela licença da sua loja, como comprar uma planilha premium — só que em forma de programa, no celular e no PC.</p></details>
-<details><summary>Como recebo e ativo?</summary><p>Depois da compra, você recebe uma chave de ativação com o nome da sua loja. Abre o programa, toca em “Já comprei: ativar com chave”, cola a chave e pronto. Vale para até 2 aparelhos da mesma loja.</p></details>
-<details><summary>Como funciona o teste de 7 dias?</summary><p>Você compra e já usa o programa completo, com a chave da sua loja. Se dentro de 7 dias não gostar ou não servir para sua loja, pede o reembolso e devolvemos seu dinheiro. Antes de comprar, dá para espiar uma demonstração limitada (até 3 produtos e 15 ingredientes); o acesso completo é pago na hora e protegido por essa garantia.</p></details>
+<section aria-labelledby="faq">
+<h2 class="sec" id="faq">Perguntas <span>frequentes</span></h2>
+<details><summary>Então é um teste de 7 dias por R$ 97?</summary><p>Não. Você testa antes, na demonstração gratuita. Os R$ 97 são o pagamento único da versão completa. Os 7 dias são a <b>garantia de reembolso</b>: se depois de comprar você entender que o programa não serve para a sua loja, pede o reembolso dentro do prazo e devolvemos seu dinheiro.</p></details>
+<details><summary>Preciso pagar todo mês?</summary><p>Não. É pagamento único pela licença da sua loja, como comprar uma planilha premium — só que em forma de programa, no celular e no PC. Sem assinatura, sem renovação e sem cobrança escondida.</p></details>
+<details><summary>Já uso uma planilha. Por que trocar?</summary><p>Se a sua planilha já considera ficha técnica, aproveitamento, embalagem, custos fixos, taxas do aplicativo e margem desejada, continue com ela. O PreçoCerto Burger é para quem quer essa estrutura pronta para hamburgueria, sem montar fórmula do zero e sem quebrar a planilha ao mexer.</p></details>
+<details><summary>Não sei meus custos. Consigo usar?</summary><p>Comece pelo lanche mais vendido e pelos ingredientes principais. Você não precisa cadastrar a loja inteira de uma vez: o cadastro guiado mostra a primeira conta em poucos minutos, e o guia rápido indica o que levantar primeiro.</p></details>
+<details><summary>Como recebo e ativo?</summary><p>Depois da compra, você recebe uma chave de ativação com o nome da sua loja. Abre o programa, toca em “Já comprei: ativar com chave”, cola a chave e pronto. Vale para até 2 aparelhos da mesma loja, por exemplo celular e PC.</p></details>
 <details><summary>Meus dados ficam onde?</summary><p>No seu aparelho/navegador, sem nuvem e sem mensalidade. Use o botão de backup do Painel de vez em quando e guarde o arquivo em local seguro — o backup é responsabilidade da loja.</p></details>
 <details><summary>Serve para quem vende no iFood?</summary><p>Sim. Os canais iFood Básico e iFood Entrega já vêm com taxas de referência editáveis, incluindo cupom, campanha e entrega grátis que você paga. Confira as taxas do seu contrato e ajuste nos Ajustes.</p></details>
-<details><summary>E se eu não gostar?</summary><p>É para isso que serve o teste com garantia: dentro de 7 dias da compra, peça o reembolso e devolvemos seu dinheiro.</p></details>
+<details><summary>Tem suporte e atualizações incluídos?</summary><p>Não é um produto com suporte contínuo, consultoria ou promessa de atualizações — por isso ele custa R$ 97 uma única vez. Ele acompanha guia rápido e checklist para você usar por conta própria, e a demonstração com a garantia existem para você decidir com clareza.</p></details>
+<details><summary>Ele garante que vou lucrar mais?</summary><p>Nenhuma ferramenta pode garantir lucro, porque isso depende dos seus custos, preços, vendas e operação. O que o PreçoCerto Burger faz é mostrar os números com clareza, para você parar de precificar no chute e decidir com base no custo real.</p></details>
+</section>
 
-<div class="cta-row" style="margin-top:36px">
-<button class="btn btn-gold" id="buyBtn3" type="button">Comprar por R$ 97,00 — pagamento único</button>
-<a class="btn btn-ghost" href="./">Espiar a demonstração</a>
+<section class="final" id="final">
+<h2>Teste grátis. Compre se fizer sentido.</h2>
+<p class="sec-sub" style="margin:0 auto 24px">Comece pelo seu lanche mais vendido na demonstração gratuita. Se a conta abrir seus olhos, libere a versão completa por <b style="color:var(--text)">R$ 97, pagamento único</b>, com garantia de 7 dias.</p>
+<div class="cta-row" style="justify-content:center">
+<a class="btn btn-gold" href="./">Testar a demonstração grátis</a>
+<button class="btn btn-ghost" id="buyBtn2" type="button">Quero a versão completa — R$ 97 único</button>
 </div>
+<p class="micro">Sem mensalidade · Sem assinatura escondida · Garantia de reembolso de 7 dias</p>
+</section>
+</main>
 
 <footer>
 PreçoCerto Burger · Licença de uso para uma loja · Proibida a revenda ou distribuição<br>
-O programa ajuda a calcular custos e preços; a decisão final de preço é da loja.
+O programa ajuda a calcular custos e preços; a decisão final de preço é da loja. Resultados dependem da operação de cada hamburgueria.
 </footer>
 </div>
-<div class="sticky-cta"><button class="btn btn-gold" id="buyBtnSticky" type="button">Testar 7 dias por R$ 97</button><a class="btn btn-ghost" href="./">Demonstração</a></div>
-<div id="toast"></div>
+<div class="sticky-cta" id="stickyCta"><div class="info"><b>R$ 97 único</b><span>sem mensalidade · garantia de 7 dias</span></div><button class="btn btn-gold" id="buyBtnSticky" type="button">Quero o meu</button></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
 "use strict";
 /* Canal de venda: preencher com o link de checkout aprovado pelo dono.
@@ -212,12 +315,12 @@ const CHECKOUT_URL="";
 function buy(){
  if(CHECKOUT_URL){location.href=CHECKOUT_URL;return}
  const t=document.getElementById("toast");
- t.textContent="As vendas abrem em breve. O teste é assim: você paga, usa o programa completo por 7 dias e, se não gostar, devolvemos seu dinheiro. Enquanto isso, espie a demonstração limitada.";
- t.style.display="block";setTimeout(()=>t.style.display="none",5200)}
-["buyBtn","buyBtn2","buyBtn3","buyBtnSticky"].forEach(id=>document.getElementById(id).onclick=buy);
+ t.innerHTML="As vendas abrem em breve — nenhum pagamento foi iniciado. Enquanto isso, <b>teste a demonstração gratuita</b> com o seu lanche mais vendido. Na abertura: R$ 97 em pagamento único, sem mensalidade, com garantia de reembolso de 7 dias.";
+ t.style.display="block";setTimeout(()=>t.style.display="none",6000)}
+["buyBtn","buyBtn2","buyBtnSticky"].forEach(id=>document.getElementById(id).onclick=buy);
 
 const v=document.getElementById("salesVideo"),fb=document.getElementById("videoFallback"),note=document.getElementById("videoNote"),bp=document.getElementById("bigPlay"),poster=document.getElementById("videoPoster");
-function showFallback(){if(fb){fb.classList.add("show");fb.setAttribute("aria-hidden","false")}if(bp)bp.classList.add("hide");if(poster)poster.classList.add("hide");if(note)note.innerHTML='O vídeo não carregou neste aparelho. <a href="media/precocerto-precificacao.mp4?v=20261229-3">Abra o vídeo direto aqui</a> ou leia o roteiro ao lado.'}
+function showFallback(){if(fb){fb.classList.add("show");fb.setAttribute("aria-hidden","false")}if(bp)bp.classList.add("hide");if(poster)poster.classList.add("hide");if(note)note.innerHTML='O vídeo não carregou neste aparelho. <a href="media/precocerto-precificacao.mp4?v=20261229-4">Abra o vídeo direto aqui</a> ou leia o roteiro abaixo.'}
 if(v){
  v.addEventListener("error",showFallback,true);
  if(bp)bp.onclick=()=>{bp.classList.add("hide");if(poster)poster.classList.add("hide");v.play().catch(()=>{bp.classList.remove("hide")})};
@@ -226,13 +329,26 @@ if(v){
  v.addEventListener("pause",()=>{if(bp&&!v.ended)bp.classList.remove("hide")});
  v.addEventListener("ended",()=>{if(bp)bp.classList.remove("hide")});
 }
+/* Sticky só no celular, depois do hero e fora da oferta/CTA final. */
+const sticky=document.getElementById("stickyCta");
+if(sticky&&"IntersectionObserver" in window){
+ let heroVisible=true,offerVisible=false,finalVisible=false;
+ const update=()=>{sticky.classList.toggle("show",window.innerWidth<=860&&!heroVisible&&!offerVisible&&!finalVisible)};
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.target.id==="hero")heroVisible=e.isIntersecting;
+  if(e.target.id==="oferta")offerVisible=e.isIntersecting;
+  if(e.target.id==="final")finalVisible=e.isIntersecting;
+ });update()},{threshold:.12});
+ ["hero","oferta","final"].forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
+ window.addEventListener("resize",update);
+}
 /* Página de venda fora do cache: força o aparelho a buscar a versão nova
    do service worker e recarrega uma única vez quando ele assume. */
 if("serviceWorker" in navigator){
  navigator.serviceWorker.addEventListener("controllerchange",()=>{
   try{
-   if(!sessionStorage.getItem("pcb-venda-refresh")){
-    sessionStorage.setItem("pcb-venda-refresh","1");
+   if(!sessionStorage.getItem("pcb-venda-refresh-v2")){
+    sessionStorage.setItem("pcb-venda-refresh-v2","1");
     location.reload();
    }
   }catch(e){}

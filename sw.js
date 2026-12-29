@@ -1,5 +1,5 @@
-const CACHE = "precocerto-burger-v10";
-const ASSETS = ["./", "index.html", "venda.html", "manifest.webmanifest", "icons/icon-192.png?v=2", "icons/icon-512.png?v=2", "icons/icon-maskable-512.png?v=2"];
+const CACHE = "precocerto-burger-v11";
+const ASSETS = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png?v=2", "icons/icon-512.png?v=2", "icons/icon-maskable-512.png?v=2"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(ASSETS.map(a => c.add(a)))).then(() => self.skipWaiting()));
 });
@@ -9,15 +9,16 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (e.request.headers.get("range") || url.pathname.endsWith(".mp4")) return;
-  const isAppPage = e.request.mode === "navigate" && (url.pathname.endsWith("/") || url.pathname.endsWith("/index.html") || url.pathname.endsWith("/venda.html"));
+  /* Página de venda e mídia sempre da rede: nunca servir versão antiga
+     guardada no aparelho. */
+  if (e.request.headers.get("range") || url.pathname.endsWith(".mp4") || url.pathname.endsWith("/venda.html") || url.pathname.includes("/media/")) return;
+  const isAppPage = e.request.mode === "navigate" && (url.pathname.endsWith("/") || url.pathname.endsWith("/index.html"));
   if (isAppPage) {
     e.respondWith(fetch(e.request).then(r => {
       const copy = r.clone();
-      const page = url.pathname.endsWith("/venda.html") ? "venda.html" : "index.html";
-      caches.open(CACHE).then(c => c.put(page, copy));
+      caches.open(CACHE).then(c => c.put("index.html", copy));
       return r;
-    }).catch(() => caches.match(url.pathname.endsWith("/venda.html") ? "venda.html" : "index.html")));
+    }).catch(() => caches.match("index.html")));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {

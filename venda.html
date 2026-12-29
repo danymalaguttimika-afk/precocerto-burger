@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171310">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="description" content="PreçoCerto Burger — programa de precificação para hamburguerias. Pagamento único, sem mensalidade: custo, preço por canal, margem e CMV no celular e no PC.">
 <title>PreçoCerto Burger — precifique sem vender no prejuízo</title>
 <link rel="icon" href="icons/icon-192.png?v=2" type="image/png">
@@ -49,7 +52,9 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 .trust b{color:var(--gold)}
 .video-wrap{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:22px;align-items:center}
 .phone{position:relative;border:1px solid rgba(243,194,81,.4);border-radius:28px;overflow:hidden;background:#100c09;box-shadow:0 24px 60px rgba(0,0,0,.45);aspect-ratio:9/16;max-height:620px;margin:auto;width:100%}
-.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#100c09}
+.phone video{width:100%;height:100%;object-fit:cover;display:block;background:#100c09;position:relative;z-index:1}
+.phone .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:2}
+.phone .video-poster.hide{display:none}
 .anim{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:14px;padding:26px;background:radial-gradient(420px 300px at 80% 0,rgba(201,58,34,.35),transparent 65%),linear-gradient(180deg,#241a12,#120d0a);text-align:center}
 .anim.show{display:flex}
 .anim .big{font-size:clamp(28px,7vw,42px);font-weight:900;line-height:1.05}.anim .big span{color:var(--gold)}
@@ -57,7 +62,7 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 .bar{height:12px;border-radius:999px;background:#3a2c20;overflow:hidden}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold));width:var(--w);animation:grow 1.2s ease both}
 @keyframes grow{from{width:8%}to{width:var(--w)}}
 .play-note{margin-top:10px;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}.play-note a{color:var(--gold);font-weight:700}
-.big-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:2px solid rgba(243,194,81,.8);background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.big-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:2px solid rgba(243,194,81,.8);background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px;z-index:3}
 .big-play.hide{display:none}
 .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ba{border-radius:16px;padding:20px;border:1px solid var(--border);background:rgba(0,0,0,.16)}
@@ -102,7 +107,8 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 <h2 class="sec">Por que precificar certo <span>aumenta o faturamento com margem</span></h2>
 <section class="card video-wrap">
 <div><div class="phone">
-<video id="salesVideo" controls playsinline preload="metadata" poster="media/precocerto-precificacao-poster.jpg" src="media/precocerto-precificacao.mp4" aria-label="Vídeo explicando por que precificação melhora o faturamento"></video>
+<video id="salesVideo" controls playsinline preload="metadata" poster="media/precocerto-precificacao-poster.jpg?v=20261229-3" aria-label="Vídeo explicando por que precificação melhora o faturamento"><source src="media/precocerto-precificacao.mp4?v=20261229-3" type="video/mp4"></video>
+<img class="video-poster" id="videoPoster" src="media/precocerto-precificacao-poster.jpg?v=20261229-3" alt="Capa do vídeo: por que precificar certo aumenta o faturamento com margem" width="540" height="960">
 <button class="big-play" id="bigPlay" type="button" aria-label="Assistir ao vídeo de 10 segundos">▶</button>
 <div class="anim" id="videoFallback" aria-hidden="true">
 <div class="big">Vender muito<br><span>não é lucrar</span></div>
@@ -114,7 +120,7 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 <p class="line">Quando você enxerga a sobra por canal, ajusta o preço antes do prejuízo e transforma venda em faturamento com margem.</p>
 </div>
 </div>
-<p class="play-note" id="videoNote">Vídeo curto de 10 segundos — toque no play para assistir. Se não abrir no seu aparelho, <a href="media/precocerto-precificacao.mp4">abra o vídeo direto aqui</a>.</p></div>
+<p class="play-note" id="videoNote">Vídeo curto de 10 segundos — toque no play para assistir. Se não abrir no seu aparelho, <a href="media/precocerto-precificacao.mp4?v=20261229-3">abra o vídeo direto aqui</a>.</p></div>
 <div>
 <h3 style="font-size:26px;margin:0 0 12px">O problema não é só vender. É saber quanto sobra.</h3>
 <p class="small" style="font-size:17px">Um lanche pode sair toda hora e ainda apertar o caixa se o preço não cobrir insumo, embalagem, taxa do aplicativo, cupom, entrega grátis e custo fixo. O PreçoCerto Burger mostra a sobra em reais no balcão, no WhatsApp e no iFood para você corrigir preço, promoção e combo antes de vender no prejuízo.</p>
@@ -210,14 +216,28 @@ function buy(){
  t.style.display="block";setTimeout(()=>t.style.display="none",5200)}
 ["buyBtn","buyBtn2","buyBtn3","buyBtnSticky"].forEach(id=>document.getElementById(id).onclick=buy);
 
-const v=document.getElementById("salesVideo"),fb=document.getElementById("videoFallback"),note=document.getElementById("videoNote"),bp=document.getElementById("bigPlay");
-function showFallback(){if(fb){fb.classList.add("show");fb.setAttribute("aria-hidden","false")}if(bp)bp.classList.add("hide");if(note)note.innerHTML='O vídeo não carregou neste aparelho. <a href="media/precocerto-precificacao.mp4">Abra o vídeo direto aqui</a> ou leia o roteiro ao lado.'}
+const v=document.getElementById("salesVideo"),fb=document.getElementById("videoFallback"),note=document.getElementById("videoNote"),bp=document.getElementById("bigPlay"),poster=document.getElementById("videoPoster");
+function showFallback(){if(fb){fb.classList.add("show");fb.setAttribute("aria-hidden","false")}if(bp)bp.classList.add("hide");if(poster)poster.classList.add("hide");if(note)note.innerHTML='O vídeo não carregou neste aparelho. <a href="media/precocerto-precificacao.mp4?v=20261229-3">Abra o vídeo direto aqui</a> ou leia o roteiro ao lado.'}
 if(v){
- v.addEventListener("error",showFallback);
- if(bp)bp.onclick=()=>{bp.classList.add("hide");v.play().catch(()=>{bp.classList.remove("hide")})};
- v.addEventListener("play",()=>{if(bp)bp.classList.add("hide")});
+ v.addEventListener("error",showFallback,true);
+ if(bp)bp.onclick=()=>{bp.classList.add("hide");if(poster)poster.classList.add("hide");v.play().catch(()=>{bp.classList.remove("hide")})};
+ if(poster)poster.onclick=()=>{if(bp)bp.click()};
+ v.addEventListener("play",()=>{if(bp)bp.classList.add("hide");if(poster)poster.classList.add("hide")});
  v.addEventListener("pause",()=>{if(bp&&!v.ended)bp.classList.remove("hide")});
  v.addEventListener("ended",()=>{if(bp)bp.classList.remove("hide")});
+}
+/* Página de venda fora do cache: força o aparelho a buscar a versão nova
+   do service worker e recarrega uma única vez quando ele assume. */
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  try{
+   if(!sessionStorage.getItem("pcb-venda-refresh")){
+    sessionStorage.setItem("pcb-venda-refresh","1");
+    location.reload();
+   }
+  }catch(e){}
+ });
+ navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body>

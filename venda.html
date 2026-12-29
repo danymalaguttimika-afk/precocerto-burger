@@ -56,7 +56,9 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 .anim .line{color:var(--muted);line-height:1.5}.anim .bars{display:grid;gap:9px;text-align:left;font-size:14px;color:var(--muted)}
 .bar{height:12px;border-radius:999px;background:#3a2c20;overflow:hidden}.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--gold));width:var(--w);animation:grow 1.2s ease both}
 @keyframes grow{from{width:8%}to{width:var(--w)}}
-.play-note{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(0,0,0,.72);border:1px solid rgba(243,194,81,.4);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--muted);text-align:center}
+.play-note{margin-top:10px;font-size:14px;color:var(--muted);text-align:center;line-height:1.5}.play-note a{color:var(--gold);font-weight:700}
+.big-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:2px solid rgba(243,194,81,.8);background:rgba(0,0,0,.55);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.big-play.hide{display:none}
 .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
 .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ba{border-radius:16px;padding:20px;border:1px solid var(--border);background:rgba(0,0,0,.16)}
 .ba.bad{border-color:rgba(201,58,34,.55)}.ba.good{border-color:rgba(63,174,106,.55)}
@@ -82,27 +84,26 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 <section class="hero">
 <h1>Você sabe quanto <span>sobra de verdade</span> em cada lanche?</h1>
 <p>O PreçoCerto Burger calcula custo, preço sugerido e sobra em reais no balcão, no WhatsApp e no iFood — e avisa quando um insumo sobe e começa a comer sua margem. Direto no celular e no PC, sem planilha quebrada.</p>
-<div class="trust" aria-label="Garantias e condições"><span><b>Pagamento único</b> R$ 97</span><span><b>Sem mensalidade</b></span><span><b>Garantia de 7 dias</b></span><span><b>Demonstração grátis</b></span><span><b>Chave da sua loja</b></span></div>
+<div class="trust" aria-label="Garantias e condições"><span><b>Pagamento único</b> R$ 97</span><span><b>Sem mensalidade</b></span><span><b>Teste por 7 dias</b> com garantia</span><span><b>Se não gostar, devolvemos seu dinheiro</b></span><span><b>Chave da sua loja</b></span></div>
 <div class="cta-row" style="margin-top:20px">
 <button class="btn btn-gold" id="buyBtn" type="button">Quero o PreçoCerto Burger</button>
-<a class="btn btn-ghost" href="./">Testar a demonstração grátis</a>
+<a class="btn btn-ghost" href="./">Espiar a demonstração limitada</a>
 </div>
 <div class="price">
 <div class="from">de R$ 147,00</div>
 <div class="value">R$ 97,00</div>
 <div class="once">pagamento único · sem mensalidade · sem assinatura</div>
 <button class="btn btn-gold" id="buyBtn2" type="button" style="width:100%">Comprar e receber minha chave</button>
-<p style="color:var(--muted);font-size:14px;line-height:1.5">Após a compra você recebe uma <b>chave de ativação</b> com o nome da sua loja, para ativar no celular e no PC. Garantia de 7 dias: se não servir para sua loja, devolvemos o valor.</p>
+<p style="color:var(--muted);font-size:14px;line-height:1.5"><b>Teste por 7 dias com garantia:</b> você paga agora, recebe a <b>chave de ativação</b> com o nome da sua loja e usa o programa completo no celular e no PC. Se não gostar ou não servir para sua loja, peça dentro de 7 dias e <b>devolvemos seu dinheiro</b>.</p>
 </div>
 </section>
 
 
 <h2 class="sec">Por que precificar certo <span>aumenta o faturamento com margem</span></h2>
 <section class="card video-wrap">
-<div class="phone">
-<video id="salesVideo" controls playsinline preload="none" poster="icons/icon-512.png?v=2" aria-label="Vídeo explicando por que precificação melhora o faturamento">
-<source src="media/precocerto-precificacao.mp4" type="video/mp4">
-</video>
+<div><div class="phone">
+<video id="salesVideo" controls playsinline preload="metadata" poster="media/precocerto-precificacao-poster.jpg" src="media/precocerto-precificacao.mp4" aria-label="Vídeo explicando por que precificação melhora o faturamento"></video>
+<button class="big-play" id="bigPlay" type="button" aria-label="Assistir ao vídeo de 10 segundos">▶</button>
 <div class="anim" id="videoFallback" aria-hidden="true">
 <div class="big">Vender muito<br><span>não é lucrar</span></div>
 <div class="bars">
@@ -112,8 +113,8 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 </div>
 <p class="line">Quando você enxerga a sobra por canal, ajusta o preço antes do prejuízo e transforma venda em faturamento com margem.</p>
 </div>
-<div class="play-note" id="videoNote">Toque no play: vídeo curto de 10 segundos. Se ele ainda não carregar, a explicação animada aparece aqui.</div>
 </div>
+<p class="play-note" id="videoNote">Vídeo curto de 10 segundos — toque no play para assistir. Se não abrir no seu aparelho, <a href="media/precocerto-precificacao.mp4">abra o vídeo direto aqui</a>.</p></div>
 <div>
 <h3 style="font-size:26px;margin:0 0 12px">O problema não é só vender. É saber quanto sobra.</h3>
 <p class="small" style="font-size:17px">Um lanche pode sair toda hora e ainda apertar o caixa se o preço não cobrir insumo, embalagem, taxa do aplicativo, cupom, entrega grátis e custo fixo. O PreçoCerto Burger mostra a sobra em reais no balcão, no WhatsApp e no iFood para você corrigir preço, promoção e combo antes de vender no prejuízo.</p>
@@ -126,15 +127,15 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 </div>
 </section>
 
-<h2 class="sec">Prova social honesta: <span>veja a conta, teste grátis</span></h2>
-<p class="small" style="text-align:center;max-width:760px;margin:0 auto 18px">Sem depoimento inventado e sem número de cliente que não podemos provar. A prova aqui é a conta aberta, a demonstração gratuita e a garantia de 7 dias.</p>
+<h2 class="sec">Prova social honesta: <span>veja a conta, teste com garantia</span></h2>
+<p class="small" style="text-align:center;max-width:760px;margin:0 auto 18px">Sem depoimento inventado e sem número de cliente que não podemos provar. A prova aqui é a conta aberta e o teste por 7 dias com garantia: você usa o programa completo e, se não gostar, devolvemos seu dinheiro.</p>
 <div class="beforeafter">
 <div class="ba bad"><h3>Antes: preço no achismo</h3><div class="num">R$ 6,47</div><p><b>Exemplo ilustrativo:</b> lanche a R$ 29,90 no app, com R$ 11,40 de custo direto, R$ 1,20 de embalagem, taxa de 26,2% e cupom de R$ 3,00. Sobram R$ 6,47 antes de custo fixo e imposto — bem menos do que parece olhando só o preço.</p></div>
 <div class="ba good"><h3>Depois: preço calculado</h3><div class="num">R$ 10,16</div><p>No mesmo exemplo, ajustando o preço do app para R$ 34,90, a sobra sobe para R$ 10,16 antes de custo fixo e imposto. Não é promessa de resultado: é a conta que o programa mostra para você decidir.</p></div>
 </div>
 <div class="proof" style="margin-top:14px">
-<div class="card"><h3>✓ Teste antes de pagar</h3><p>Monte até 3 produtos e 15 ingredientes na demonstração gratuita e veja custo, preço sugerido e sobra por canal.</p></div>
-<div class="card"><h3>🛡️ Garantia de 7 dias</h3><p>Se não servir para sua loja, peça reembolso dentro do prazo. Sem mensalidade para cancelar depois.</p></div>
+<div class="card"><h3>✓ Teste por 7 dias, programa completo</h3><p>Você paga, ativa com a chave da sua loja e usa tudo por 7 dias. Se não gostar, peça o reembolso dentro do prazo e devolvemos seu dinheiro.</p></div>
+<div class="card"><h3>🛡️ Devolvemos seu dinheiro</h3><p>Garantia de 7 dias a partir da compra: se o programa não servir para sua loja, o valor volta para você. Sem mensalidade para cancelar depois.</p></div>
 <div class="card"><h3>🔑 Licença da sua loja</h3><p>Chave de ativação com o nome da loja, para celular e PC. O nome aparece na tela e nos relatórios.</p></div>
 </div>
 <section class="card founder" style="margin-top:14px">
@@ -180,14 +181,14 @@ footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margi
 <h2 class="sec">Perguntas <span>frequentes</span></h2>
 <details><summary>Preciso pagar todo mês?</summary><p>Não. É pagamento único pela licença da sua loja, como comprar uma planilha premium — só que em forma de programa, no celular e no PC.</p></details>
 <details><summary>Como recebo e ativo?</summary><p>Depois da compra, você recebe uma chave de ativação com o nome da sua loja. Abre o programa, toca em “Já comprei: ativar com chave”, cola a chave e pronto. Vale para até 2 aparelhos da mesma loja.</p></details>
-<details><summary>Posso testar antes?</summary><p>Pode. A demonstração gratuita permite montar até 3 produtos e 15 ingredientes e ver custo, preço sugerido e sobra por canal. Seus dados são mantidos quando você ativar.</p></details>
+<details><summary>Como funciona o teste de 7 dias?</summary><p>Você compra e já usa o programa completo, com a chave da sua loja. Se dentro de 7 dias não gostar ou não servir para sua loja, pede o reembolso e devolvemos seu dinheiro. Antes de comprar, dá para espiar uma demonstração limitada (até 3 produtos e 15 ingredientes); o acesso completo é pago na hora e protegido por essa garantia.</p></details>
 <details><summary>Meus dados ficam onde?</summary><p>No seu aparelho/navegador, sem nuvem e sem mensalidade. Use o botão de backup do Painel de vez em quando e guarde o arquivo em local seguro — o backup é responsabilidade da loja.</p></details>
 <details><summary>Serve para quem vende no iFood?</summary><p>Sim. Os canais iFood Básico e iFood Entrega já vêm com taxas de referência editáveis, incluindo cupom, campanha e entrega grátis que você paga. Confira as taxas do seu contrato e ajuste nos Ajustes.</p></details>
-<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia a partir da compra. Se o programa não servir para sua loja, peça o reembolso nesse prazo.</p></details>
+<details><summary>E se eu não gostar?</summary><p>É para isso que serve o teste com garantia: dentro de 7 dias da compra, peça o reembolso e devolvemos seu dinheiro.</p></details>
 
 <div class="cta-row" style="margin-top:36px">
 <button class="btn btn-gold" id="buyBtn3" type="button">Comprar por R$ 97,00 — pagamento único</button>
-<a class="btn btn-ghost" href="./">Testar grátis primeiro</a>
+<a class="btn btn-ghost" href="./">Espiar a demonstração</a>
 </div>
 
 <footer>
@@ -195,7 +196,7 @@ PreçoCerto Burger · Licença de uso para uma loja · Proibida a revenda ou dis
 O programa ajuda a calcular custos e preços; a decisão final de preço é da loja.
 </footer>
 </div>
-<div class="sticky-cta"><button class="btn btn-gold" id="buyBtnSticky" type="button">Comprar por R$ 97</button><a class="btn btn-ghost" href="./">Testar grátis</a></div>
+<div class="sticky-cta"><button class="btn btn-gold" id="buyBtnSticky" type="button">Testar 7 dias por R$ 97</button><a class="btn btn-ghost" href="./">Demonstração</a></div>
 <div id="toast"></div>
 <script>
 "use strict";
@@ -205,13 +206,19 @@ const CHECKOUT_URL="";
 function buy(){
  if(CHECKOUT_URL){location.href=CHECKOUT_URL;return}
  const t=document.getElementById("toast");
- t.textContent="As vendas abrem em breve. Enquanto isso, teste a demonstração gratuita — seus dados são mantidos após a ativação.";
+ t.textContent="As vendas abrem em breve. O teste é assim: você paga, usa o programa completo por 7 dias e, se não gostar, devolvemos seu dinheiro. Enquanto isso, espie a demonstração limitada.";
  t.style.display="block";setTimeout(()=>t.style.display="none",5200)}
 ["buyBtn","buyBtn2","buyBtn3","buyBtnSticky"].forEach(id=>document.getElementById(id).onclick=buy);
 
-const v=document.getElementById("salesVideo"),fb=document.getElementById("videoFallback"),note=document.getElementById("videoNote");
-function showFallback(){if(fb){fb.classList.add("show");fb.setAttribute("aria-hidden","false")}if(v)v.style.display="none";if(note)note.textContent="Explicação animada leve — o vídeo completo entra nesta mesma área."}
-if(v){v.addEventListener("error",showFallback,true);v.querySelector("source")?.addEventListener("error",showFallback);setTimeout(()=>{if(v.readyState===0&&v.networkState===3)showFallback()},3500)}
+const v=document.getElementById("salesVideo"),fb=document.getElementById("videoFallback"),note=document.getElementById("videoNote"),bp=document.getElementById("bigPlay");
+function showFallback(){if(fb){fb.classList.add("show");fb.setAttribute("aria-hidden","false")}if(bp)bp.classList.add("hide");if(note)note.innerHTML='O vídeo não carregou neste aparelho. <a href="media/precocerto-precificacao.mp4">Abra o vídeo direto aqui</a> ou leia o roteiro ao lado.'}
+if(v){
+ v.addEventListener("error",showFallback);
+ if(bp)bp.onclick=()=>{bp.classList.add("hide");v.play().catch(()=>{bp.classList.remove("hide")})};
+ v.addEventListener("play",()=>{if(bp)bp.classList.add("hide")});
+ v.addEventListener("pause",()=>{if(bp&&!v.ended)bp.classList.remove("hide")});
+ v.addEventListener("ended",()=>{if(bp)bp.classList.remove("hide")});
+}
 </script>
 </body>
 </html>

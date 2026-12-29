@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<meta name="description" content="PreçoCerto Burger — programa de precificação para hamburguerias. Pagamento único, sem mensalidade: custo, preço por canal, margem e CMV no celular e no PC.">
+<title>PreçoCerto Burger — precifique sem vender no prejuízo</title>
+<link rel="icon" href="icons/icon-192.png?v=2" type="image/png">
+<style>
+:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#faf5ed;--muted:#cbb9a3;--gold:#f3c251;--red:#c93a22;--green:#3fae6a;--border:#46382c}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);background:radial-gradient(900px 520px at 88% -8%,rgba(201,58,34,.2),transparent 62%),radial-gradient(700px 460px at -12% 24%,rgba(243,194,81,.08),transparent 60%),var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;align-items:center;gap:12px;padding:8px 0 20px}
+header img{width:56px;height:56px;border-radius:13px;box-shadow:0 6px 18px rgba(0,0,0,.4),0 0 0 1px rgba(243,194,81,.25)}
+header b{font-size:20px}header b span{color:var(--gold)}header small{display:block;color:var(--muted)}
+.hero{text-align:center;padding:26px 0 10px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 14px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:clamp(16px,2.6vw,20px);max-width:720px;margin:0 auto 22px;line-height:1.5}
+.btn{display:inline-block;border:0;border-radius:14px;padding:15px 26px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;min-height:52px}
+.btn-gold{background:linear-gradient(180deg,#ffd970,var(--gold));color:#241a08;box-shadow:0 10px 26px rgba(243,194,81,.25)}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.price{margin:30px auto 0;max-width:460px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent),var(--card);border:1px solid rgba(243,194,81,.45);border-radius:20px;padding:24px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.price .from{color:var(--muted);text-decoration:line-through}
+.price .value{font-size:52px;font-weight:900;color:var(--gold);line-height:1.05}
+.price .once{color:var(--muted);margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:34px 0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid rgba(243,194,81,.16);border-radius:16px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.24)}
+.card h3{margin:0 0 8px;font-size:18px}.card p{color:var(--muted);line-height:1.55;margin:0}
+h2.sec{font-size:clamp(24px,4vw,34px);text-align:center;margin:44px 0 18px}
+h2.sec span{color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+ul.clean{list-style:none;padding:0;margin:0;line-height:1.5}
+ul.clean li{padding:8px 0 8px 30px;position:relative;color:var(--muted)}
+ul.clean li b{color:var(--text)}
+ul.yes li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:900}
+ul.no li::before{content:"✕";position:absolute;left:4px;color:#ff8a70;font-weight:900}
+details{border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin:10px 0;background:rgba(0,0,0,.14)}
+summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:32px}
+details p{color:var(--muted);line-height:1.6}
+footer{color:var(--muted);text-align:center;font-size:14px;line-height:1.6;margin-top:48px}
+#toast{position:fixed;left:16px;right:16px;bottom:20px;background:#000;color:#fff;border:1px solid var(--gold);padding:14px 16px;border-radius:12px;display:none;z-index:30;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<img src="icons/icon-192.png?v=2" alt="Logo PreçoCerto Burger" width="56" height="56">
+<div><b>PreçoCerto <span>Burger</span></b><small>Precificação para hamburguerias</small></div>
+</header>
+
+<section class="hero">
+<h1>Você sabe quanto <span>sobra de verdade</span> em cada lanche?</h1>
+<p>O PreçoCerto Burger calcula custo, preço sugerido e sobra em reais no balcão, no WhatsApp e no iFood — e avisa quando um insumo sobe e começa a comer sua margem. Direto no celular e no PC, sem planilha quebrada.</p>
+<div class="cta-row">
+<button class="btn btn-gold" id="buyBtn" type="button">Quero o PreçoCerto Burger</button>
+<a class="btn btn-ghost" href="./">Testar a demonstração grátis</a>
+</div>
+<div class="price">
+<div class="from">de R$ 147,00</div>
+<div class="value">R$ 97,00</div>
+<div class="once">pagamento único · sem mensalidade · sem assinatura</div>
+<button class="btn btn-gold" id="buyBtn2" type="button" style="width:100%">Comprar e receber minha chave</button>
+<p style="color:var(--muted);font-size:14px;line-height:1.5">Após a compra você recebe uma <b>chave de ativação</b> com o nome da sua loja, para ativar no celular e no PC. Garantia de 7 dias: se não servir para sua loja, devolvemos o valor.</p>
+</div>
+</section>
+
+<h2 class="sec">O que ele faz <span>por você</span></h2>
+<div class="grid">
+<div class="card"><h3>🍔 Primeiro lanche em 5 minutos</h3><p>Cadastro guiado: insumo, quanto compra, quanto pagou e quanto vai no lanche. Custo e preço sugerido aparecem na hora.</p></div>
+<div class="card"><h3>📱 Preço certo por canal</h3><p>Balcão, WhatsApp/motoboy, iFood Básico, iFood Entrega e outro app, com taxa, cupom, campanha e entrega grátis. Sobra em reais em cada canal.</p></div>
+<div class="card"><h3>🔔 Revisar hoje</h3><p>Histórico de preço dos insumos com alerta de impacto em reais por lanche, insumo desatualizado e produto abaixo da meta.</p></div>
+<div class="card"><h3>🧾 Ficha técnica completa</h3><p>Lanches, combos com desconto máximo sem furar a meta, preparos/sub-receitas com rendimento e adicionais precificados.</p></div>
+<div class="card"><h3>📊 Gestão sem complicação</h3><p>Simulador “e se o queijo subir?”, engenharia de cardápio, CMV real do mês, estoque leve e lista de compras.</p></div>
+<div class="card"><h3>👨‍🍳 Ficha da cozinha</h3><p>Montagem para imprimir, só com quantidades — sem mostrar custo nem preço para a equipe.</p></div>
+</div>
+
+<h2 class="sec">Transparência total: <span>o que entra e o que não entra</span></h2>
+<div class="cols">
+<div class="card"><h3>✓ Está incluído</h3><ul class="clean yes">
+<li><b>Programa completo</b> instalável no celular e utilizável no PC</li>
+<li><b>Licença para 1 loja</b>, ativação em até 2 aparelhos (celular + PC)</li>
+<li>Produtos e ingredientes <b>ilimitados</b> após a ativação</li>
+<li>Importação de <b>Excel/CSV e XML de nota fiscal</b>, com revisão</li>
+<li>Exportação <b>CSV</b>, backup e sincronização por arquivo</li>
+<li>Perfis <b>Dono, Gerente e Cozinha</b> neste aparelho</li>
+<li><b>Garantia de 7 dias</b></li>
+</ul></div>
+<div class="card"><h3>✕ Não está incluído</h3><ul class="clean no">
+<li><b>Sem mensalidade</b> — e, por isso, <b>sem nuvem</b>: os dados ficam no seu aparelho</li>
+<li><b>Sem suporte recorrente</b> nem implantação acompanhada</li>
+<li><b>Sem promessa de atualização</b>: você compra a versão entregue</li>
+<li>Não é PDV, não recebe pedidos e não emite nota fiscal</li>
+<li>Licença de <b>uma loja</b>: proibido revender, distribuir ou compartilhar a chave</li>
+</ul></div>
+</div>
+
+<h2 class="sec">Perguntas <span>frequentes</span></h2>
+<details><summary>Preciso pagar todo mês?</summary><p>Não. É pagamento único pela licença da sua loja, como comprar uma planilha premium — só que em forma de programa, no celular e no PC.</p></details>
+<details><summary>Como recebo e ativo?</summary><p>Depois da compra, você recebe uma chave de ativação com o nome da sua loja. Abre o programa, toca em “Já comprei: ativar com chave”, cola a chave e pronto. Vale para até 2 aparelhos da mesma loja.</p></details>
+<details><summary>Posso testar antes?</summary><p>Pode. A demonstração gratuita permite montar até 3 produtos e 15 ingredientes e ver custo, preço sugerido e sobra por canal. Seus dados são mantidos quando você ativar.</p></details>
+<details><summary>Meus dados ficam onde?</summary><p>No seu aparelho/navegador, sem nuvem e sem mensalidade. Use o botão de backup do Painel de vez em quando e guarde o arquivo em local seguro — o backup é responsabilidade da loja.</p></details>
+<details><summary>Serve para quem vende no iFood?</summary><p>Sim. Os canais iFood Básico e iFood Entrega já vêm com taxas de referência editáveis, incluindo cupom, campanha e entrega grátis que você paga. Confira as taxas do seu contrato e ajuste nos Ajustes.</p></details>
+<details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia a partir da compra. Se o programa não servir para sua loja, peça o reembolso nesse prazo.</p></details>
+
+<div class="cta-row" style="margin-top:36px">
+<button class="btn btn-gold" id="buyBtn3" type="button">Comprar por R$ 97,00 — pagamento único</button>
+<a class="btn btn-ghost" href="./">Testar grátis primeiro</a>
+</div>
+
+<footer>
+PreçoCerto Burger · Licença de uso para uma loja · Proibida a revenda ou distribuição<br>
+O programa ajuda a calcular custos e preços; a decisão final de preço é da loja.
+</footer>
+</div>
+<div id="toast"></div>
+<script>
+"use strict";
+/* Canal de venda: preencher com o link de checkout aprovado pelo dono.
+   Enquanto estiver vazio, nenhum pagamento é iniciado. */
+const CHECKOUT_URL="";
+function buy(){
+ if(CHECKOUT_URL){location.href=CHECKOUT_URL;return}
+ const t=document.getElementById("toast");
+ t.textContent="As vendas abrem em breve. Enquanto isso, teste a demonstração gratuita — seus dados são mantidos após a ativação.";
+ t.style.display="block";setTimeout(()=>t.style.display="none",5200)}
+["buyBtn","buyBtn2","buyBtn3"].forEach(id=>document.getElementById(id).onclick=buy);
+</script>
+</body>
+</html>

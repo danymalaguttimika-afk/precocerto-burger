@@ -42,3 +42,25 @@ Fase 2:
 - Engenharia de cardápio/ABC com mix de vendas manual.
 - CMV real mensal comparado ao CMV teórico das fichas.
 - Estoque leve com quantidade, mínimo, validade, contagem e lista de compras.
+
+Versão vendável (pagamento único):
+
+- Modelo: venda única por loja, estilo planilha premium. Sem mensalidade,
+  sem nuvem, sem atualização prometida e sem suporte recorrente.
+- Demonstração gratuita no próprio programa: até 3 produtos e 15
+  ingredientes, sem exportar CSV nem sincronizar.
+- Ativação por chave assinada digitalmente (ECDSA) com nome da loja,
+  serial e número de aparelhos; sem a chave privada do vendedor não é
+  possível forjar uma chave válida. Nome da loja da licença aparece na
+  tela, na ficha da cozinha e no CSV.
+- Limite honesto: sem servidor não há contagem global de ativações nem
+  revogação de chave compartilhada. A proteção é assinatura + marca da
+  loja + limite da demonstração + termos de uso (uma loja, proibido
+  revender/distribuir).
+- Usuários que já usavam o programa antes da trava (ex.: Burguer House)
+  são reconhecidos como licença "fundador" e não são bloqueados.
+- Página de venda em `venda.html` (preço sugerido de lançamento:
+  R$ 97,00 único). O botão de compra só inicia pagamento quando
+  `CHECKOUT_URL` for preenchido com o canal aprovado pelo dono.
+- O gerador de chaves e a chave privada ficam fora deste repositório,
+  em pasta privada do vendedor. Nunca publicar a chave privada.

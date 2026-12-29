@@ -140,6 +140,9 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 .smallinput{padding:8px;min-height:38px}
 @media(max-width:640px){header{flex-wrap:wrap}.profilebar label{display:none}.profilebar select{max-width:112px;font-size:13px}#installBtn{margin-left:auto}nav.tabs button{font-size:11px}}
 @media(min-width:900px){#tab-gestao.active{grid-template-columns:minmax(0,1fr)}body[data-role="cozinha"] nav.tabs{display:flex}}
+.licbanner{border:1px solid rgba(243,194,81,.55);background:linear-gradient(135deg,rgba(201,58,34,.16),rgba(243,194,81,.08)),var(--card);border-radius:16px;padding:16px;margin:0 0 14px}
+.licbanner h2{margin:0 0 6px;font-size:18px}.lickey{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
+.terms{font-size:14px;line-height:1.55}.terms li{margin:6px 0}
 @media print{
  body{background:#fff;padding:0}header,nav.tabs,#toast,main{display:none!important}
  .modal{position:static;display:block;background:#fff;padding:0}.modalbox{box-shadow:none;border:0;max-height:none;overflow:visible;padding:0}
@@ -155,6 +158,7 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <button id="installBtn" class="btn-gold" hidden>Baixar o app</button>
 </header>
 <main>
+<div class="licbanner" id="licenseBanner" hidden></div>
 <section id="tab-painel" class="active finance-only">
 <div class="card highlight" id="onboardingCard"><h2>Monte seu 1º lanche em 5 minutos</h2>
 <p class="muted">Preencha só o essencial. O programa cadastra os insumos, monta a ficha técnica e já mostra custo, preço sugerido e sobra por canal. Você pode editar tudo depois.</p>
@@ -290,6 +294,17 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <div class="actions"><button class="btn" id="setSave">Salvar ajustes</button></div>
 <p class="muted">Os dados ficam salvos neste aparelho/navegador. Faça backup de vez em quando pelo Painel.</p></div>
 
+<div class="card owner-only"><h2>Licença e termos de uso</h2>
+<div id="licenseInfo"></div>
+<div class="actions"><button class="btn-gold" id="licenseOpen" type="button">Ativar com chave</button></div>
+<details><summary>Termos de uso (resumo)</summary><ul class="terms">
+<li>Licença de uso para <b>uma única loja</b>, nos aparelhos indicados na chave de ativação (em geral celular + PC).</li>
+<li>Pagamento único pela versão entregue: <b>sem mensalidade, sem nuvem, sem atualização prometida e sem suporte recorrente</b>.</li>
+<li>Proibido revender, distribuir, compartilhar a chave ou ceder o programa a outra loja.</li>
+<li>Os dados ficam salvos neste aparelho/navegador. Backup é responsabilidade da loja: use o botão de backup no Painel.</li>
+<li>O programa ajuda a calcular custos e preços; a decisão final de preço é da loja. Taxas de aplicativos e impostos devem ser conferidos no contrato/regime da loja.</li>
+</ul></details></div>
+
 <div class="card owner-only"><h2>Perfis e permissões neste aparelho</h2>
 <p class="muted"><b>Dono</b> vê e altera tudo. <b>Gerente</b> cadastra insumos, produtos, estoque e gestão, mas não altera ajustes, perfis nem sincronização. <b>Cozinha</b> vê só fichas de montagem e contagem de estoque, sem custo nem preço. PIN é uma trava simples neste aparelho, não substitui senha da conta nem protege contra quem tem acesso total ao celular.</p>
 <div class="row3"><div><label>Nome do perfil</label><input id="profileName" placeholder="Ex.: Maria, Equipe noite"></div>
@@ -311,6 +326,14 @@ input[type=range]{padding:0;accent-color:var(--gold)}
 <div class="modal" id="kitchenModal" role="dialog" aria-modal="true"><div class="modalbox">
 <div class="kitchensheet" id="kitchenSheet"></div>
 <div class="actions"><button class="btn-gold" id="kitchenPrint">Imprimir ficha</button><button class="btn-ghost" id="kitchenClose">Fechar</button></div>
+</div></div>
+<div class="modal" id="licenseModal" role="dialog" aria-modal="true"><div class="modalbox">
+<h2>Ativar o PreçoCerto Burger</h2>
+<p class="muted">Cole a chave de ativação recebida na compra. A licença é para <b>uma loja</b>, nos aparelhos indicados na chave, com pagamento único: sem mensalidade, sem nuvem e sem suporte recorrente. O nome da loja da licença aparece na tela e nos relatórios.</p>
+<label>Chave de ativação</label>
+<textarea id="licenseKeyInput" class="lickey" placeholder="PCB1...." autocomplete="off" spellcheck="false"></textarea>
+<div class="actions"><button class="btn-gold" id="licenseActivate" type="button">Ativar neste aparelho</button><button class="btn-ghost" id="licenseClose" type="button">Continuar na demonstração</button></div>
+<p class="muted">Demonstração gratuita: até 3 produtos e 15 ingredientes, sem exportar CSV nem sincronizar. Seus dados de demonstração são mantidos após a ativação.</p>
 </div></div>
 <div id="toast"></div>
 <script>
@@ -334,7 +357,7 @@ function normalize(d){
  if(!d||!Array.isArray(d.ingredients)||!Array.isArray(d.products))d={ingredients:[],products:[],settings:{}};
  d.settings=d.settings||{};
  const s=d.settings;
- if(s.biz===undefined)s.biz="Burguer House";
+ if(s.biz===undefined)s.biz="Minha hamburgueria";
  if(s.fixed===undefined)s.fixed=0;
  if(!num(s.items))s.items=500;
  if(s.counterFee===undefined)s.counterFee=3;
@@ -352,7 +375,7 @@ function normalize(d){
  if(!d.access||!Array.isArray(d.access.profiles)||!d.access.profiles.length)d.access={profiles:[{id:"perfil-dono",name:"Dono",role:"dono",pinHash:""},{id:"perfil-gerente",name:"Gerente",role:"gerente",pinHash:""},{id:"perfil-cozinha",name:"Cozinha",role:"cozinha",pinHash:""}]};
  return d}
 let db;
-try{db=JSON.parse(localStorage.getItem("precocerto-burger-v1"))||null}catch(e){db=null}
+let hadDb=false;try{const rawDb=localStorage.getItem("precocerto-burger-v1");hadDb=!!rawDb;db=JSON.parse(rawDb)||null}catch(e){db=null}
 db=normalize(db);
 function deviceId(){try{let id=localStorage.getItem("precocerto-device");if(!id){id=uid();localStorage.setItem("precocerto-device",id)}return id}catch(e){return "aparelho"}}
 function save(){db.meta=db.meta||{};db.meta.updatedAt=todayISO();db.meta.deviceId=deviceId();localStorage.setItem("precocerto-burger-v1",JSON.stringify(db));render()}
@@ -432,7 +455,7 @@ function reviewItems(){
  return items}
 
 function render(){
- applyProfile(false);
+ applyProfile(false);renderLicense();
  $("bizName").textContent=db.settings.biz||"Minha hamburgueria";
  $("onboardingCard").style.display=(window.__showWizard||!db.products.length)?"":"none";
  const calcs=db.products.map(p=>({p,c:calc(p),st:statusOf(p,calc(p))}));
@@ -479,7 +502,7 @@ function upsertIngredient(data){
   data.updatedAt=now;db.ingredients[db.ingredients.indexOf(old)]=data}
  else{data.history=[{date:now,qty:data.qty,price:data.price,yield:data.yield,unitCost}];data.updatedAt=now;db.ingredients.push(data)}
  return data}
-$("ingSave").onclick=()=>{const name=$("ingName").value.trim();if(!name||num($("ingQty").value)<=0)return toast("Preencha nome e quantidade comprada.");
+$("ingSave").onclick=()=>{const name=$("ingName").value.trim();if(!name||num($("ingQty").value)<=0)return toast("Preencha nome e quantidade comprada.");if(!isLicensed()&&!$("ingId").value&&db.ingredients.length>=DEMO.maxIngredients&&!db.ingredients.some(i=>i.name.trim().toLowerCase()===name.toLowerCase()))return demoLimit("ingredientes");
  upsertIngredient({id:$("ingId").value||uid(),name,type:$("ingType").value,unit:$("ingUnit").value,qty:num($("ingQty").value),price:num($("ingPrice").value),yield:num($("ingYield").value)||100,supplier:$("ingSupplier").value.trim()});
  clearIng();save();toast("Ingrediente salvo. Histórico de preço atualizado.")};
 function clearIng(){$("ingId").value="";$("ingName").value="";$("ingQty").value="";$("ingPrice").value="";$("ingYield").value=100;$("ingSupplier").value=""}
@@ -592,6 +615,7 @@ function preview(){const items=readItems();if(!items.length){$("prodPreview").te
 $("prodSave").onclick=()=>{const name=$("prodName").value.trim(),items=readItems();
  if(!name)return toast("Dê um nome ao produto.");if(!items.length)return toast("Adicione pelo menos um item na ficha técnica.");
  if($("prodType").value==="Preparo/sub-receita"&&num($("prodYieldQty").value)<=0)return toast("Preparo precisa do rendimento: quanto a receita rende.");
+ if(!isLicensed()&&!$("prodId").value&&db.products.length>=DEMO.maxProducts)return demoLimit("produtos");
  const data={id:$("prodId").value||uid(),name,type:$("prodType").value,price:num($("prodPrice").value),yieldQty:$("prodYieldQty").value,yieldUnit:$("prodYieldUnit").value,notes:$("prodNotes").value.trim(),channelPrices:readChannelPrices(),items};
  data.updatedAt=todayISO();const ix=db.products.findIndex(x=>x.id===data.id);if(ix>=0){data.salesMonth=db.products[ix].salesMonth||"";db.products[ix]=data}else db.products.push(data);
  clearProd();save();toast("Produto salvo.")};
@@ -611,6 +635,7 @@ window.kitchenSheet=id=>{const p=db.products.find(x=>x.id===id);if(!p)return;
  $("kitchenSheet").innerHTML=`<p class="muted" style="margin:0">${esc(db.settings.biz||"")} · Ficha da cozinha</p><h2>${esc(p.name)}</h2>
  <p class="muted">${esc(p.type)}${p.type==="Preparo/sub-receita"?` · Rendimento da receita: ${esc(p.yieldQty)} ${esc(p.yieldUnit)}`:""}</p>
  <table><thead><tr><th>Item</th><th>Quantidade</th></tr></thead><tbody>${rows||`<tr><td colspan="2">Sem itens na ficha.</td></tr>`}</tbody></table>
+ ${licenseStore()?`<p class="muted" style="margin-top:16px">Licenciado para ${esc(licenseStore())} · PreçoCerto Burger</p>`:`<p class="muted" style="margin-top:16px">Demonstração · PreçoCerto Burger</p>`}
  ${p.notes?`<h3 style="margin-top:16px">Modo de preparo / montagem</h3><p style="white-space:pre-wrap">${esc(p.notes)}</p>`:`<p class="muted" style="margin-top:16px">Sem modo de preparo cadastrado. Edite o produto para adicionar a montagem.</p>`}`;
  $("kitchenModal").classList.add("open")};
 $("kitchenClose").onclick=()=>$("kitchenModal").classList.remove("open");
@@ -637,6 +662,7 @@ $("wizSave").onclick=()=>{
  const items=rows.map(r=>{const ing=upsertIngredient({id:uid(),name:r.name,type:r.name.toLowerCase().includes("caixa")||r.name.toLowerCase().includes("embalagem")?"Embalagem":"Ingrediente",unit:r.unit,qty:r.buyQty,price:r.buyPrice,yield:100,supplier:""});
   return{kind:"ing",ref:ing.id,qty:r.useQty}});
  let p=db.products.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
+ if(!isLicensed()&&!p&&db.products.length>=DEMO.maxProducts)return demoLimit("produtos");
  if(p){p.type="Lanche";p.price=num($("wizPrice").value);p.items=items;p.updatedAt=todayISO()}
  else{p={id:uid(),name,type:"Lanche",price:num($("wizPrice").value),yieldQty:"",yieldUnit:"un",notes:"",channelPrices:{},salesMonth:"",updatedAt:todayISO(),items};db.products.push(p)}
  save();const c=calc(p),st=statusOf(p,c);
@@ -644,7 +670,7 @@ $("wizSave").onclick=()=>{
  document.querySelector("#tab-painel .card:nth-child(3)").scrollIntoView({behavior:"smooth"})};
 
 $("setSave").onclick=()=>{
- const s=db.settings;s.biz=$("setBiz").value.trim()||"Minha hamburgueria";s.fixed=num($("setFixed").value);s.items=num($("setItems").value)||1;s.tax=num($("setTax").value);s.margin=num($("setMargin").value);s.rounding=$("setRounding").value;
+ const s=db.settings;s.biz=licenseStore()||$("setBiz").value.trim()||"Minha hamburgueria";if(licenseStore()&&$("setBiz").value.trim()&&$("setBiz").value.trim()!==licenseStore())toast("O nome da loja é o da licença: "+licenseStore()+". Para trocar, é preciso uma nova chave.");s.fixed=num($("setFixed").value);s.items=num($("setItems").value)||1;s.tax=num($("setTax").value);s.margin=num($("setMargin").value);s.rounding=$("setRounding").value;
  s.categoryTargets={};document.querySelectorAll("[data-cat-target]").forEach(el=>{if(el.value!=="")s.categoryTargets[el.dataset.catTarget]=num(el.value)});
  document.querySelectorAll("[data-ch]").forEach(el=>{const ch=s.channels.find(c=>c.id===el.dataset.ch);if(!ch)return;
   ch[el.dataset.field]=el.dataset.field==="target"?(el.value===""?"":num(el.value)):num(el.value)});
@@ -652,8 +678,8 @@ $("setSave").onclick=()=>{
  save();toast("Ajustes salvos. Preços recalculados por canal.")};
 
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$("csvBtn").onclick=()=>{const chs=db.settings.channels;
- const rows=[["Produto","Tipo","Status","Custo direto","Custo fixo/item","Preço atual",...chs.flatMap(ch=>[`Sugerido ${ch.name}`,`Sobra ${ch.name}`,`Margem ${ch.name}`]),"CMV balcão","Desconto máximo combo","Ponto de equilíbrio balcão (itens/mês)"]];
+$("csvBtn").onclick=()=>{if(!isLicensed())return demoLimit("exportação CSV");const chs=db.settings.channels;
+ const rows=[["PreçoCerto Burger — licenciado para",licenseStore()||db.settings.biz||""],["Produto","Tipo","Status","Custo direto","Custo fixo/item","Preço atual",...chs.flatMap(ch=>[`Sugerido ${ch.name}`,`Sobra ${ch.name}`,`Margem ${ch.name}`]),"CMV balcão","Desconto máximo combo","Ponto de equilíbrio balcão (itens/mês)"]];
  db.products.forEach(p=>{const c=calc(p),st=statusOf(p,c);
   rows.push([p.name,p.type,st.label,c.direct.toFixed(2),c.fixedPer.toFixed(2),num(p.price).toFixed(2),
    ...chs.flatMap(ch=>{const x=c.channels[ch.id];return[isFinite(x.suggested)?x.suggested.toFixed(2):"",x.profit.toFixed(2),isFinite(x.margin)?(x.margin*100).toFixed(1)+"%":""]}),
@@ -694,8 +720,8 @@ window.setProfilePin=async id=>{if(currentRole()!=="dono")return;const p=db.acce
 
 /* Sincronização manual local-first (sem nuvem automática) */
 function syncPackage(){return{app:"precocerto-burger",version:2,exportedAt:todayISO(),deviceId:deviceId(),data:db}}
-$("syncExport").onclick=()=>{download("precocerto-sincronizacao.json",JSON.stringify(syncPackage(),null,2),"application/json");toast("Arquivo de sincronização exportado. Importe no outro aparelho.")};
-$("syncShare").onclick=async()=>{const file=new File([JSON.stringify(syncPackage(),null,2)],"precocerto-sincronizacao.json",{type:"application/json"});
+$("syncExport").onclick=()=>{if(!isLicensed())return demoLimit("sincronização");download("precocerto-sincronizacao.json",JSON.stringify(syncPackage(),null,2),"application/json");toast("Arquivo de sincronização exportado. Importe no outro aparelho.")};
+$("syncShare").onclick=async()=>{if(!isLicensed())return demoLimit("sincronização");const file=new File([JSON.stringify(syncPackage(),null,2)],"precocerto-sincronizacao.json",{type:"application/json"});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Sincronização PreçoCerto Burger"})}catch(e){}}
  else{$("syncExport").click();toast("Compartilhamento direto não disponível aqui; exportei o arquivo.")}};
 let pendingSync=null;
@@ -915,6 +941,64 @@ $("voiceBtn").onclick=()=>{const Rec=window.SpeechRecognition||window.webkitSpee
 $("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;
  const img=$("photoPreview");img.src=URL.createObjectURL(f);img.style.display="block";
  toast("Foto aberta só para conferência neste aparelho. Dite ou digite os itens e revise antes de salvar.")};
+
+
+/* Licença vendável (pagamento único, sem servidor):
+   chave assinada digitalmente (ECDSA) com loja, serial e nº de aparelhos.
+   Sem a chave privada do vendedor não dá para forjar uma chave válida.
+   Limite honesto: sem servidor não há como contar ativações em outros
+   aparelhos nem revogar chave compartilhada; a trava é a assinatura +
+   nome da loja na tela/relatórios + limite da demonstração + termos. */
+const DEMO={maxProducts:3,maxIngredients:15};
+const LICENSE_PUBKEY={kty:"EC",crv:"P-256",x:"iJb3nEDHf5rADyQ8vmHCOxw-4xY6SuJ6iQP49VoVtFs",y:"wOEW8WiyCVMbZkLaUKVvTcRbCips3QI7Ajnmy8LHhnc"};
+let license=null;
+try{license=JSON.parse(localStorage.getItem("precocerto-licenca"))||null}catch(e){license=null}
+let demoMarker=false;try{demoMarker=localStorage.getItem("precocerto-demo")==="1";if(!hadDb&&!license)localStorage.setItem("precocerto-demo","1")}catch(e){}
+if(!license&&hadDb&&!demoMarker){license={type:"fundador",loja:db.settings.biz||"Minha hamburgueria",aparelhos:4,activatedAt:todayISO(),deviceId:deviceId()};
+ try{localStorage.setItem("precocerto-licenca",JSON.stringify(license))}catch(e){}}
+const isLicensed=()=>!!license;
+const licenseStore=()=>license?license.loja:"";
+function demoLimit(what){toast(`Demonstração: limite de ${what} atingido. Ative com a chave da compra para liberar o programa completo.`);openLicense();return false}
+function openLicense(){$("licenseModal").classList.add("open");setTimeout(()=>$("licenseKeyInput").focus(),50)}
+function b64urlToBytes(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const bin=atob(t);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
+async function verifyLicenseKey(key){
+ const parts=String(key||"").trim().split(".");
+ if(parts.length!==3||parts[0]!=="PCB1")throw new Error("formato");
+ const payload=JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1])));
+ if(!payload||payload.v!==1||!payload.loja)throw new Error("dados");
+ const pub=await crypto.subtle.importKey("jwk",LICENSE_PUBKEY,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+ const ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},pub,b64urlToBytes(parts[2]),b64urlToBytes(parts[1]));
+ if(!ok)throw new Error("assinatura");
+ return payload}
+async function activateLicense(key){
+ const payload=await verifyLicenseKey(key);
+ license={type:"compra",loja:payload.loja,serial:payload.serial||"",aparelhos:payload.aparelhos||2,emitida:payload.emitida||"",key:String(key).trim(),activatedAt:todayISO(),deviceId:deviceId()};
+ try{localStorage.setItem("precocerto-licenca",JSON.stringify(license));localStorage.removeItem("precocerto-demo")}catch(e){}
+ db.settings.biz=payload.loja;save();
+ $("licenseModal").classList.remove("open");
+ toast(`✅ PreçoCerto Burger ativado para ${payload.loja}. Obrigado pela compra!`)}
+function renderLicense(){
+ const banner=$("licenseBanner"),info=$("licenseInfo");if(!banner)return;
+ if(isLicensed()){banner.hidden=true;
+  if(info)info.innerHTML=`<div class="alertitem green">✅ <b>Licenciado para ${esc(license.loja)}</b>${license.serial?` · serial ${esc(license.serial)}`:""} · até ${esc(license.aparelhos||2)} aparelhos · pagamento único, sem mensalidade.</div><p class="muted">Este aparelho foi ativado em ${fmtDate(license.activatedAt)}. Guarde sua chave de ativação: ela é a prova da compra para ativar no outro aparelho.</p>`;
+ }else{banner.hidden=false;
+  banner.innerHTML=`<h2>Você está na demonstração gratuita</h2><p class="muted" style="margin:0 0 10px">Teste com até ${DEMO.maxProducts} produtos e ${DEMO.maxIngredients} ingredientes. Com a chave da compra, o programa completo é liberado nesta loja, com pagamento único — sem mensalidade, sem nuvem e sem suporte recorrente.</p><div class="actions" style="margin:0"><button class="btn-gold" type="button" onclick="openLicense()">Já comprei: ativar com chave</button><a href="venda.html" style="align-self:center;color:var(--gold);font-weight:700">Conhecer e comprar</a></div>`;
+  if(info)info.innerHTML=`<div class="alertitem">Demonstração gratuita ativa neste aparelho. Ative com a chave recebida na compra para liberar produtos e ingredientes ilimitados, exportação CSV e sincronização.</div>`}}
+window.openLicense=openLicense;
+$("licenseOpen").onclick=openLicense;
+$("licenseClose").onclick=()=>$("licenseModal").classList.remove("open");
+$("licenseModal").addEventListener("click",e=>{if(e.target===$("licenseModal"))$("licenseModal").classList.remove("open")});
+$("licenseActivate").onclick=async()=>{const key=$("licenseKeyInput").value.trim();
+ if(!key)return toast("Cole a chave de ativação recebida na compra.");
+ try{await activateLicense(key)}catch(e){toast("Chave inválida. Confira se copiou a chave inteira, sem espaços no meio.")}};
+/* Revalida a chave salva e aceita ativação por link ?chave=PCB1... */
+(async()=>{const fromUrl=new URLSearchParams(location.search).get("chave");
+ if(fromUrl&&!isLicensed()){try{await activateLicense(fromUrl);history.replaceState(null,"",location.pathname)}catch(e){toast("A chave do link não é válida.")}return}
+ if(license&&license.type==="compra"&&license.key){
+  try{const payload=await verifyLicenseKey(license.key);
+   if(payload.loja!==license.loja)throw new Error("loja");
+  }catch(e){license=null;try{localStorage.removeItem("precocerto-licenca")}catch(err){}render();
+   toast("A licença salva não passou na conferência e o programa voltou para a demonstração.")}}})();
 
 /* Instalação PWA: um toque + confirmação do Android.
    Depois de instalado, não aparece nada: o botão é removido da tela,

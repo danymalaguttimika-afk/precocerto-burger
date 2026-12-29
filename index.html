@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171310">
-<meta name="description" content="PreçoCerto Burger — precificação para hamburguerias: custo, preço sugerido, lucro e margem.">
+<meta name="description" content="PreçoCerto Burger — precificação para hamburguerias: custo, preço sugerido por canal, lucro e margem.">
 <title>PreçoCerto Burger</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png?v=2">
 <style>
-:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#faf5ed;--muted:#cbb9a3;--gold:#f3c251;--red:#c93a22;--green:#3fae6a;--border:#46382c;--input:#171310;--sidebar:232px}
+:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#faf5ed;--muted:#cbb9a3;--gold:#f3c251;--red:#c93a22;--green:#3fae6a;--yellow:#e8b93e;--border:#46382c;--input:#171310;--sidebar:232px}
 *{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(201,58,34,.16),transparent 60%),var(--bg);color:var(--text)}
 header{position:sticky;top:0;z-index:6;background:rgba(23,19,16,.97);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:12px;min-width:0}
 .logo{width:52px;height:52px;flex:0 0 auto;border-radius:12px;object-fit:cover}h1{font-size:20px;margin:0;line-height:1.1;white-space:nowrap}h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main{width:100%;max-width:980px;margin:0 auto;padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
 button{font:inherit;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:44px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .btn{background:var(--red);color:#fff}.btn-gold{background:var(--gold);color:#241a08}.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}.btn-small{padding:7px 10px;font-size:13px;min-height:36px}
 #installBtn{margin-left:auto;white-space:nowrap;flex:0 0 auto}
 #installBtn[hidden]{display:none!important}
@@ -26,36 +26,56 @@ nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#120e0b;bor
 nav.tabs button{background:none;color:var(--muted);border-radius:0;padding:13px 2px;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}nav.tabs button.active{color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
 section{display:none;min-width:0}section.active{display:block}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 14px;min-width:0;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.card.highlight{border-color:rgba(243,194,81,.55);background:linear-gradient(180deg,rgba(243,194,81,.08),transparent),var(--card)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .metric{background:var(--card2);border:1px solid rgba(243,194,81,.12);border-radius:14px;padding:14px;min-width:0}.metric b{display:block;font-size:22px;color:var(--gold);overflow-wrap:anywhere}.metric span{color:var(--muted);font-size:13px}
 label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
-input,select{width:100%;min-width:0;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);font:inherit;min-height:44px}
+input,select,textarea{width:100%;min-width:0;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);font:inherit;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+input[type=checkbox]{width:auto;min-height:auto;accent-color:var(--gold)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.02em}
-.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border-radius:10px}.scroll table{min-width:620px}#tab-painel .scroll table{min-width:880px}
-.ok{color:var(--green);font-weight:700}.warn{color:#ff8a70;font-weight:700}.muted{color:var(--muted)}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;border-radius:10px}.scroll table{min-width:620px}#tab-painel .scroll table{min-width:920px}
+.ok{color:var(--green);font-weight:700}.warn{color:#ff8a70;font-weight:700}.attention{color:var(--yellow);font-weight:700}.muted{color:var(--muted)}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid var(--border)}
+.badge.green{background:rgba(63,174,106,.16);color:#7fe0a5}.badge.yellow{background:rgba(232,185,62,.16);color:#ffd970}.badge.red{background:rgba(201,58,34,.2);color:#ff9a82}.badge.gray{background:var(--card2);color:var(--muted)}
 .itemrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(90px,1fr) auto;gap:8px;margin:8px 0}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:#000;color:#fff;border:1px solid var(--gold);padding:13px 16px;border-radius:12px;display:none;z-index:9;text-align:center}
+.wizrow{display:grid;grid-template-columns:minmax(0,1.5fr) 76px 1fr 1fr 1fr;gap:8px;margin:8px 0;align-items:end}
+.wizrow label{margin-top:0}
+.channelbox{border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;background:rgba(0,0,0,.14)}
+.channelbox h4{margin:0 0 4px;font-size:15px}
+.alertitem{border-left:4px solid var(--yellow);background:rgba(232,185,62,.08);border-radius:10px;padding:10px 12px;margin:8px 0}
+.alertitem.red{border-left-color:var(--red);background:rgba(201,58,34,.1)}
+.alertitem.green{border-left-color:var(--green);background:rgba(63,174,106,.09)}
+details{margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+summary{cursor:pointer;font-weight:700;color:var(--gold);min-height:32px}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.modalbox{background:var(--card);border:1px solid var(--border);border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.kitchensheet{background:#fff;color:#171310;border-radius:12px;padding:20px}
+.kitchensheet h2{color:#171310}.kitchensheet table{color:#171310}.kitchensheet th,.kitchensheet td{border-bottom:1px solid #ddd}.kitchensheet .muted{color:#555}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:#000;color:#fff;border:1px solid var(--gold);padding:13px 16px;border-radius:12px;display:none;z-index:30;text-align:center}
 h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions>*{max-width:100%}
-/* Celular */
+.filebtn{margin:0;padding:11px 16px;border-radius:12px;font-weight:700;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:640px){
  header{padding:10px 12px;gap:10px}.logo{width:44px;height:44px;border-radius:10px}h1{font-size:18px}.sub{font-size:12px;max-width:42vw}
  #installBtn{padding:9px 11px;font-size:13px}
  main{padding:12px 10px calc(92px + env(safe-area-inset-bottom))}
  .card{padding:14px;border-radius:14px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{padding:12px}.metric b{font-size:19px}
- .row{grid-template-columns:1fr}
+ .row,.row3{grid-template-columns:1fr}
  .itemrow{grid-template-columns:minmax(0,1fr) 92px auto;gap:6px}
- .actions button,.actions label{flex:1 1 150px;text-align:center}
+ .wizrow{grid-template-columns:minmax(0,1fr) 70px;gap:6px}
+ .actions button,.actions label{flex:1 1 150px;text-align:center;justify-content:center}
  nav.tabs button{font-size:12px;padding:12px 1px}
  #toast{left:10px;right:10px}
+ .modal{align-items:flex-end;padding:8px}.modalbox{padding:14px}
 }
 @media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.sub{display:none}h1{font-size:17px}}
-/* Tablet */
 @media(min-width:641px) and (max-width:899px){
  main{max-width:820px;padding:20px 18px 104px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-/* PC / desktop: menu lateral, tela larga e painéis lado a lado */
 @media(min-width:900px){
  body{padding-left:var(--sidebar)}
  header{padding:16px 28px}.logo{width:58px;height:58px}h1{font-size:24px}.sub{font-size:14px}
@@ -69,15 +89,21 @@ h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:w
  section.active{display:grid;gap:18px;align-items:start}
  #tab-painel.active{grid-template-columns:minmax(0,1fr)}
  #tab-ingredientes.active,#tab-produtos.active{grid-template-columns:minmax(380px,520px) minmax(0,1fr)}
- #tab-ajustes.active{grid-template-columns:minmax(0,760px);justify-content:center}
- #tab-ingredientes .card,#tab-produtos .card{margin-bottom:0;position:sticky;top:104px}
- #tab-ingredientes .card:last-child,#tab-produtos .card:last-child{position:static}
+ #tab-ajustes.active{grid-template-columns:minmax(0,860px);justify-content:center}
+ #tab-ingredientes .card,#tab-produtos .card{margin-bottom:0}
+ #tab-ingredientes>.card:first-child,#tab-produtos>.card:first-child{position:sticky;top:104px}
  .scroll table{min-width:0}#tab-painel .scroll table{min-width:980px}
  th,td{padding:11px 8px}
  #toast{left:auto;right:28px;bottom:28px;max-width:440px}
+ .modal{align-items:center}
 }
 @media(min-width:1500px){main{max-width:1480px}}
 @media(hover:hover){button:hover{filter:brightness(1.07)}}
+@media print{
+ body{background:#fff;padding:0}header,nav.tabs,#toast,main{display:none!important}
+ .modal{position:static;display:block;background:#fff;padding:0}.modalbox{box-shadow:none;border:0;max-height:none;overflow:visible;padding:0}
+ .modal .actions{display:none!important}.kitchensheet{border-radius:0}
+}
 </style>
 </head>
 <body>
@@ -88,13 +114,27 @@ h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:w
 </header>
 <main>
 <section id="tab-painel" class="active">
-<div class="card"><h2>Painel</h2><p class="muted">1. Cadastre ingredientes e embalagens. 2. Monte a ficha técnica dos lanches e combos. 3. Veja custo, preço sugerido, lucro e margem.</p>
+<div class="card highlight" id="onboardingCard"><h2>Monte seu 1º lanche em 5 minutos</h2>
+<p class="muted">Preencha só o essencial. O programa cadastra os insumos, monta a ficha técnica e já mostra custo, preço sugerido e sobra por canal. Você pode editar tudo depois.</p>
+<div class="row"><div><label>Nome do lanche</label><input id="wizName" placeholder="Ex.: Smash da Casa"></div>
+<div><label>Preço que você pensa em cobrar (R$)</label><input id="wizPrice" type="number" step="any" min="0" placeholder="Ex.: 24,90"></div></div>
+<div id="wizRows"></div>
+<div class="actions"><button class="btn-ghost btn-small" id="wizAdd" type="button">+ Adicionar insumo</button><button class="btn-gold" id="wizSave" type="button">Criar lanche e ver o preço</button></div>
+<p class="muted">Em cada linha: o que você compra, quanto vem na compra, quanto pagou e quanto vai em 1 lanche. Use a mesma unidade: se compra em kg, o uso também é em kg (180 g = 0,18 kg).</p></div>
+
+<div class="card"><h2>Painel</h2><p class="muted">Custo vivo, preço por canal e alertas para não vender no prejuízo.</p>
 <div class="grid" id="metrics"></div>
-<div class="actions"><button class="btn-ghost" id="csvBtn">Exportar CSV</button><button class="btn-ghost" id="backupBtn">Backup dos dados</button><label class="btn-ghost" style="margin:0;padding:11px 16px;border-radius:12px;font-weight:700;color:var(--text);cursor:pointer">Restaurar backup<input id="restoreInput" type="file" accept="application/json" hidden></label></div></div>
-<div class="card"><h3>Produtos e margem</h3><div class="scroll"><table><thead><tr><th>Produto</th><th>Custo direto</th><th>Preço atual</th><th>Sugerido balcão</th><th>Sugerido app</th><th>Lucro balcão</th><th>Margem</th><th>CMV</th><th>Ponto de equilíbrio</th></tr></thead><tbody id="dashBody"></tbody></table></div><p class="muted" id="dashEmpty">Nenhum produto ainda. Cadastre ingredientes e depois monte a primeira ficha técnica.</p></div>
+<div class="actions"><button class="btn-gold" id="wizToggle">Montar lanche rápido</button><button class="btn-ghost" id="csvBtn">Exportar CSV</button><button class="btn-ghost" id="backupBtn">Backup dos dados</button><label class="btn-ghost filebtn">Restaurar backup<input id="restoreInput" type="file" accept="application/json" hidden></label></div></div>
+
+<div class="card"><h3>Revisar hoje</h3><div id="reviewToday"></div></div>
+
+<div class="card"><h3>Produtos, status e margem</h3><div class="scroll"><table><thead><tr><th>Produto</th><th>Status</th><th>Custo direto</th><th>Preço atual</th><th>Sugerido balcão</th><th>Sugerido iFood Entrega</th><th>Sobra balcão</th><th>Margem</th><th>CMV</th><th>Desconto máx. combo</th><th>Ponto de equilíbrio</th></tr></thead><tbody id="dashBody"></tbody></table></div><p class="muted" id="dashEmpty">Nenhum produto ainda. Use o passo rápido acima ou cadastre ingredientes e monte a primeira ficha técnica.</p></div>
+
+<div class="card"><h3>Sobra em reais por canal</h3><p class="muted">Quanto sobra por item vendido em cada canal, já descontando custo, custo fixo rateado, taxas, cupom, campanha e entrega grátis configurados nos Ajustes.</p><div class="scroll"><table><thead id="channelHead"></thead><tbody id="channelBody"></tbody></table></div></div>
 </section>
 
 <section id="tab-ingredientes">
+<div>
 <div class="card"><h2>Ingredientes e embalagens</h2>
 <input type="hidden" id="ingId">
 <label>Nome</label><input id="ingName" placeholder="Ex.: Blend de carne, pão brioche, caixa do lanche">
@@ -102,23 +142,39 @@ h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:w
 <div><label>Unidade</label><select id="ingUnit"><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="un">unidade</option></select></div></div>
 <div class="row"><div><label>Quantidade comprada</label><input id="ingQty" type="number" step="any" min="0" placeholder="Ex.: 5"></div>
 <div><label>Preço pago (R$)</label><input id="ingPrice" type="number" step="any" min="0" placeholder="Ex.: 150,00"></div></div>
-<label>Aproveitamento (%) — 100 se não há perda</label><input id="ingYield" type="number" step="any" min="1" max="100" value="100">
-<div class="actions"><button class="btn" id="ingSave">Salvar ingrediente</button><button class="btn-ghost" id="ingClear">Limpar</button></div></div>
-<div class="card"><div class="scroll"><table><thead><tr><th>Nome</th><th>Compra</th><th>Custo por unidade</th><th></th></tr></thead><tbody id="ingBody"></tbody></table></div></div>
+<div class="row"><div><label>Aproveitamento (%) — 100 se não há perda</label><input id="ingYield" type="number" step="any" min="1" max="100" value="100"></div>
+<div><label>Fornecedor (opcional)</label><input id="ingSupplier" placeholder="Ex.: Atacadão, distribuidora..."></div></div>
+<div class="actions"><button class="btn" id="ingSave">Salvar ingrediente</button><button class="btn-ghost" id="ingClear">Limpar</button></div>
+<p class="muted">Ao mudar o preço de um insumo já cadastrado, o programa guarda o histórico e mostra o impacto nos lanches em “Revisar hoje”.</p></div>
+
+<div class="card"><h3>Importar do Excel ou CSV</h3>
+<p class="muted">Envie uma planilha de ingredientes com colunas como nome, unidade, quantidade, preço e aproveitamento. Nada entra direto: você revisa a lista antes de confirmar.</p>
+<div class="actions"><label class="btn-gold filebtn">Escolher planilha<input id="importInput" type="file" accept=".csv,.xlsx,.xls,text/csv" hidden></label></div>
+<div id="importReview"></div></div>
+</div>
+<div class="card"><div class="scroll"><table><thead><tr><th>Nome</th><th>Compra atual</th><th>Custo por unidade</th><th>Última atualização</th><th></th></tr></thead><tbody id="ingBody"></tbody></table></div></div>
 </section>
 
 <section id="tab-produtos">
-<div class="card"><h2>Lanches, combos e revendas</h2>
+<div class="card"><h2>Lanches, combos, preparos e adicionais</h2>
 <input type="hidden" id="prodId">
-<label>Nome do produto</label><input id="prodName" placeholder="Ex.: Smash da Casa, Combo Casal, Coca lata">
-<div class="row"><div><label>Tipo</label><select id="prodType"><option>Lanche</option><option>Combo</option><option>Acompanhamento</option><option>Bebida/revenda</option><option>Outro</option></select></div>
+<label>Nome do produto</label><input id="prodName" placeholder="Ex.: Smash da Casa, Molho da Casa, Bacon extra, Combo Casal">
+<div class="row"><div><label>Tipo / categoria</label><select id="prodType"><option>Lanche</option><option>Combo</option><option>Preparo/sub-receita</option><option>Adicional</option><option>Acompanhamento</option><option>Bebida/revenda</option><option>Outro</option></select></div>
 <div><label>Preço de venda atual (R$)</label><input id="prodPrice" type="number" step="any" min="0" placeholder="Ex.: 24,90"></div></div>
-<h3 style="margin-top:18px">Ficha técnica</h3><p class="muted">Adicione ingredientes, embalagens ou outros produtos (para combos). Use a mesma unidade do cadastro: kg com kg, unidade com unidade.</p>
+<div class="row"><div><label>Se for preparo: rende quanto?</label><input id="prodYieldQty" type="number" step="any" min="0" placeholder="Ex.: 500"></div>
+<div><label>Unidade do rendimento</label><select id="prodYieldUnit"><option value="un">unidade</option><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option></select></div></div>
+<p class="muted">Preparo/sub-receita: cadastre a receita inteira (ex.: 1 panela de molho) e quanto ela rende (ex.: 500 ml). Na ficha do lanche, você usa só a quantidade por lanche (ex.: 30 ml) e o custo sai proporcional. Adicional: cadastre como produto próprio para precificar bacon, queijo, ovo e outros extras.</p>
+<h3 style="margin-top:18px">Ficha técnica</h3><p class="muted">Adicione ingredientes, embalagens, preparos ou outros produtos (para combos). Use a mesma unidade do cadastro: kg com kg, ml com ml, unidade com unidade.</p>
 <div id="itemRows"></div>
 <button class="btn-ghost btn-small" id="addItem">+ Adicionar item</button>
+<details><summary>Preço diferente por canal (opcional)</summary>
+<p class="muted">Se o preço muda no iFood ou no WhatsApp, informe aqui. Em branco, vale o preço de venda atual para todos os canais.</p>
+<div id="channelPriceRows"></div></details>
+<label>Modo de preparo / montagem (aparece na ficha da cozinha, sem custos)</label>
+<textarea id="prodNotes" placeholder="Ex.: 1. Selar o pão. 2. Chapa quente, smash 90 segundos de cada lado. 3. Queijo por cima e tampar 20 segundos..."></textarea>
 <p id="prodPreview" class="muted"></p>
 <div class="actions"><button class="btn" id="prodSave">Salvar produto</button><button class="btn-ghost" id="prodClear">Limpar</button></div></div>
-<div class="card"><div class="scroll"><table><thead><tr><th>Produto</th><th>Custo</th><th>Sugerido balcão/app</th><th></th></tr></thead><tbody id="prodBody"></tbody></table></div></div>
+<div class="card"><div class="scroll"><table><thead><tr><th>Produto</th><th>Status</th><th>Custo</th><th>Sugerido balcão / iFood Entrega</th><th></th></tr></thead><tbody id="prodBody"></tbody></table></div></div>
 </section>
 
 <section id="tab-ajustes">
@@ -127,10 +183,19 @@ h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:w
 <div class="row"><div><label>Custos fixos por mês (R$)</label><input id="setFixed" type="number" step="any" min="0"></div>
 <div><label>Itens vendidos por mês (estimativa)</label><input id="setItems" type="number" step="any" min="1"></div></div>
 <p class="muted">Custos fixos: aluguel, energia, internet, funcionários e outras despesas mensais. Eles são rateados por item vendido.</p>
-<div class="row"><div><label>Taxa balcão/cartão (%)</label><input id="setCounterFee" type="number" step="any" min="0"></div>
-<div><label>Taxa aplicativo/delivery (%)</label><input id="setAppFee" type="number" step="any" min="0"></div></div>
 <div class="row"><div><label>Impostos (%)</label><input id="setTax" type="number" step="any" min="0"></div>
-<div><label>Margem de lucro desejada (%)</label><input id="setMargin" type="number" step="any" min="0"></div></div>
+<div><label>Margem de lucro desejada geral (%)</label><input id="setMargin" type="number" step="any" min="0"></div></div>
+<label>Arredondamento comercial do preço sugerido</label>
+<select id="setRounding"><option value="none">Sem arredondar (preço exato)</option><option value="0.90">Terminar em ,90</option><option value="0.99">Terminar em ,99</option><option value="0.50">De 0,50 em 0,50</option><option value="1">Real inteiro</option></select>
+
+<h3 style="margin-top:22px">Meta de margem por categoria (%)</h3>
+<p class="muted">Em branco, vale a margem geral. Bebida e adicional costumam aguentar meta maior; combo, menor.</p>
+<div id="categoryTargets" class="row"></div>
+
+<h3 style="margin-top:22px">Canais de venda</h3>
+<p class="muted">Taxa do canal, cupom médio, campanha, custo de entrega grátis por pedido e meta própria do canal. Referência iFood: Básico cerca de 15,2% e Entrega cerca de 26,2% somando comissão e pagamento, mais mensalidade — confira seu contrato e ajuste.</p>
+<div id="channelSettings"></div>
+
 <div class="actions"><button class="btn" id="setSave">Salvar ajustes</button></div>
 <p class="muted">Os dados ficam salvos neste aparelho/navegador. Faça backup de vez em quando pelo Painel.</p></div>
 </section>
@@ -138,99 +203,351 @@ h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:w
 <nav class="tabs">
 <button data-tab="painel" class="active">Painel</button><button data-tab="ingredientes">Ingredientes</button><button data-tab="produtos">Produtos</button><button data-tab="ajustes">Ajustes</button>
 </nav>
+<div class="modal" id="kitchenModal" role="dialog" aria-modal="true"><div class="modalbox">
+<div class="kitchensheet" id="kitchenSheet"></div>
+<div class="actions"><button class="btn-gold" id="kitchenPrint">Imprimir ficha</button><button class="btn-ghost" id="kitchenClose">Fechar</button></div>
+</div></div>
 <div id="toast"></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const money=v=>isFinite(v)?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"—";
 const pct=v=>isFinite(v)?(v*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"—";
-const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
+const num=v=>{const n=parseFloat(String(v??"").replace(/\s/g,"").replace(",","."));return isFinite(n)?n:0};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const todayISO=()=>new Date().toISOString();
+const fmtDate=iso=>{if(!iso)return"—";const d=new Date(iso);return isNaN(d)?"—":d.toLocaleDateString("pt-BR")};
+const CATEGORIES=["Lanche","Combo","Preparo/sub-receita","Adicional","Acompanhamento","Bebida/revenda","Outro"];
+function defaultChannels(s){s=s||{};return[
+ {id:"balcao",name:"Balcão",fee:num(s.counterFee??3),coupon:0,campaign:0,delivery:0,perOrder:0,target:""},
+ {id:"whatsapp",name:"WhatsApp / motoboy",fee:0,coupon:0,campaign:0,delivery:0,perOrder:0,target:""},
+ {id:"ifoodBasico",name:"iFood Básico",fee:15.2,coupon:0,campaign:0,delivery:0,perOrder:0,target:""},
+ {id:"ifoodEntrega",name:"iFood Entrega",fee:26.2,coupon:0,campaign:0,delivery:0,perOrder:0,target:""},
+ {id:"outroApp",name:"Outro app",fee:num(s.appFee??20),coupon:0,campaign:0,delivery:0,perOrder:0,target:""}]}
+function normalize(d){
+ if(!d||!Array.isArray(d.ingredients)||!Array.isArray(d.products))d={ingredients:[],products:[],settings:{}};
+ d.settings=d.settings||{};
+ const s=d.settings;
+ if(s.biz===undefined)s.biz="Burguer House";
+ if(s.fixed===undefined)s.fixed=0;
+ if(!num(s.items))s.items=500;
+ if(s.counterFee===undefined)s.counterFee=3;
+ if(s.appFee===undefined)s.appFee=20;
+ if(s.tax===undefined)s.tax=0;
+ if(s.margin===undefined)s.margin=20;
+ if(!s.rounding)s.rounding="0.90";
+ if(!s.categoryTargets||typeof s.categoryTargets!=="object")s.categoryTargets={};
+ if(!Array.isArray(s.channels)||!s.channels.length)s.channels=defaultChannels(s);
+ else{const defs=defaultChannels(s);s.channels=defs.map(def=>{const old=s.channels.find(c=>c.id===def.id)||{};return{...def,...old,name:def.name}})}
+ d.ingredients.forEach(i=>{if(!Array.isArray(i.history))i.history=[];if(!i.updatedAt)i.updatedAt=i.history.length?i.history[i.history.length-1].date:null;if(i.supplier===undefined)i.supplier=""});
+ d.products.forEach(p=>{if(!Array.isArray(p.items))p.items=[];if(p.yieldQty===undefined)p.yieldQty="";if(!p.yieldUnit)p.yieldUnit="un";if(p.notes===undefined)p.notes="";if(!p.channelPrices||typeof p.channelPrices!=="object")p.channelPrices={}});
+ return d}
 let db;
 try{db=JSON.parse(localStorage.getItem("precocerto-burger-v1"))||null}catch(e){db=null}
-if(!db||!Array.isArray(db.ingredients))db={ingredients:[],products:[],settings:{biz:"Burguer House",fixed:0,items:500,counterFee:3,appFee:20,tax:0,margin:20}};
+db=normalize(db);
 function save(){localStorage.setItem("precocerto-burger-v1",JSON.stringify(db));render()}
-function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4600)}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id==="tab-"+b.dataset.tab));window.scrollTo(0,0)});
+function goTab(name){document.querySelector(`nav.tabs button[data-tab="${name}"]`).click()}
 
 function ingUnitCost(i){const usable=num(i.qty)*(num(i.yield)||100)/100;return usable>0?num(i.price)/usable:NaN}
-function productCost(p,seen){seen=seen||new Set();if(seen.has(p.id))return NaN;seen.add(p.id);let total=0;
+function batchCost(p,seen){seen=seen||new Set();if(seen.has(p.id))return NaN;seen.add(p.id);let total=0;
  for(const it of p.items||[]){let c=NaN;
   if(it.kind==="ing"){const i=db.ingredients.find(x=>x.id===it.ref);if(i)c=ingUnitCost(i)}
-  else{const q=db.products.find(x=>x.id===it.ref);if(q)c=productCost(q,new Set(seen))}
+  else{const q=db.products.find(x=>x.id===it.ref);if(q)c=unitCostOfProduct(q,new Set(seen))}
   if(!isFinite(c))return NaN;total+=c*num(it.qty)}
  return total}
+function yieldQtyOf(p){return p.type==="Preparo/sub-receita"&&num(p.yieldQty)>0?num(p.yieldQty):1}
+function unitCostOfProduct(p,seen){const b=batchCost(p,seen);return isFinite(b)?b/yieldQtyOf(p):NaN}
+function productCost(p){return unitCostOfProduct(p)}
+function roundCommercial(v){if(!isFinite(v))return NaN;const mode=db.settings.rounding;
+ if(mode==="none"||!mode)return v;
+ if(mode==="0.90"||mode==="0.99"){const cents=mode==="0.90"?0.90:0.99;let r=Math.floor(v)+cents;if(r<v-0.000001)r+=1;return Math.round(r*100)/100}
+ const step=num(mode);if(step>0)return Math.ceil(v/step-0.000001)*step;
+ return v}
+function targetMargin(p,channel){
+ if(channel&&channel.target!==""&&channel.target!==null&&channel.target!==undefined&&isFinite(num(channel.target)))return num(channel.target)/100;
+ const ct=db.settings.categoryTargets[p.type];
+ if(ct!==""&&ct!==null&&ct!==undefined&&isFinite(num(ct)))return num(ct)/100;
+ return num(db.settings.margin)/100}
+function channelPrice(p,channel){const v=p.channelPrices?p.channelPrices[channel.id]:"";return v!==""&&v!==null&&v!==undefined&&num(v)>0?num(v):num(p.price)}
+function calcChannel(p,channel,direct,fixedPer){
+ const s=db.settings,target=targetMargin(p,channel);
+ const ded=(num(channel.fee)+num(channel.coupon)+num(channel.campaign))/100+num(s.tax)/100;
+ const extra=fixedPer+num(channel.delivery)+num(channel.perOrder);
+ const den=1-ded-target;
+ const suggestedExact=den>0&&isFinite(direct)?(direct+extra)/den:NaN;
+ const suggested=roundCommercial(suggestedExact);
+ const price=channelPrice(p,channel);
+ const profit=price*(1-ded)-direct-extra;
+ const contribution=price*(1-ded)-direct-num(channel.delivery)-num(channel.perOrder);
+ return{channel,target,ded,extra,suggestedExact,suggested,price,profit,margin:price>0?profit/price:NaN,cmv:price>0?direct/price:NaN,be:contribution>0?num(s.fixed)/contribution:NaN}}
+function comboInfo(p,calcObj){
+ if(p.type!=="Combo")return null;
+ let sum=0,has=false;
+ for(const it of p.items||[]){if(it.kind!=="prod")continue;const q=db.products.find(x=>x.id===it.ref);if(q&&num(q.price)>0){sum+=num(q.price)*num(it.qty);has=true}}
+ if(!has||sum<=0)return null;
+ const floor=calcObj.channels.balcao?calcObj.channels.balcao.suggestedExact:NaN;
+ return{sum,floor,currentDiscount:1-num(p.price)/sum,maxDiscount:isFinite(floor)?1-floor/sum:NaN}}
 function calc(p){const s=db.settings,direct=productCost(p),fixedPer=num(s.items)>0?num(s.fixed)/num(s.items):0;
- const mk=fee=>{const f=num(fee)/100,t=num(s.tax)/100,m=num(s.margin)/100,den=1-f-t-m;
-  const suggested=den>0&&isFinite(direct)?(direct+fixedPer)/den:NaN;
-  const price=num(p.price),profit=price*(1-f-t)-direct-fixedPer;
-  const contribution=price*(1-f-t)-direct;
-  return{suggested,profit,margin:price>0?profit/price:NaN,cmv:price>0?direct/price:NaN,be:contribution>0?num(s.fixed)/contribution:NaN}};
- return{direct,fixedPer,counter:mk(s.counterFee),app:mk(s.appFee)}}
+ const channels={};s.channels.forEach(ch=>channels[ch.id]=calcChannel(p,ch,direct,fixedPer));
+ const out={direct,fixedPer,channels,counter:channels.balcao,app:channels.ifoodEntrega};
+ out.combo=comboInfo(p,out);return out}
+function statusOf(p,c){
+ const ch=c.channels.balcao;if(!ch||!isFinite(ch.margin)||num(p.price)<=0)return{cls:"gray",label:"Sem preço",icon:"⚪"};
+ if(ch.profit<0)return{cls:"red",label:"Prejuízo",icon:"🔴"};
+ if(ch.margin>=ch.target)return{cls:"green",label:"Na meta",icon:"🟢"};
+ if(ch.margin>=ch.target-0.05)return{cls:"yellow",label:"Atenção",icon:"🟡"};
+ return{cls:"red",label:"Abaixo da meta",icon:"🔴"}}
+function usageOfIngredient(ingId,p,mult,seen){mult=mult||1;seen=seen||new Set();if(seen.has(p.id))return 0;seen.add(p.id);let total=0;
+ for(const it of p.items||[]){
+  if(it.kind==="ing"&&it.ref===ingId)total+=num(it.qty)*mult;
+  else if(it.kind==="prod"){const q=db.products.find(x=>x.id===it.ref);if(q)total+=usageOfIngredient(ingId,q,mult*num(it.qty)/yieldQtyOf(q),new Set(seen))}}
+ return total}
+function reviewItems(){
+ const items=[],now=Date.now();
+ db.ingredients.forEach(i=>{
+  const hist=i.history||[];
+  if(hist.length>=2){const prev=hist[hist.length-2],cur=hist[hist.length-1];
+   const delta=num(cur.unitCost)-num(prev.unitCost);
+   if(Math.abs(delta)>0.000001){const impacts=db.products.map(p=>({p,impact:delta*usageOfIngredient(i.id,p)})).filter(x=>Math.abs(x.impact)>0.004).sort((a,b)=>Math.abs(b.impact)-Math.abs(a.impact));
+    if(impacts.length)items.push({cls:delta>0?"red":"green",html:`<b>${esc(i.name)}</b> ${delta>0?"subiu":"caiu"} de ${money(num(prev.unitCost))} para ${money(num(cur.unitCost))}/${esc(i.unit)}. Impacto maior: <b>${esc(impacts[0].p.name)}</b> ${impacts[0].impact>0?"+":""}${money(impacts[0].impact)} por item. <button class="btn-ghost btn-small" onclick="editIng('${i.id}');goTab('ingredientes')">Conferir</button>`})}}
+  const updated=i.updatedAt?new Date(i.updatedAt).getTime():0;
+  if(!updated||now-updated>30*86400000)items.push({cls:"",html:`<b>${esc(i.name)}</b> está sem atualização de preço ${updated?"há mais de 30 dias":"registrada"}. Preço velho é margem falsa. <button class="btn-ghost btn-small" onclick="editIng('${i.id}');goTab('ingredientes')">Atualizar</button>`})});
+ db.products.forEach(p=>{const c=calc(p),st=statusOf(p,c);
+  if(st.cls==="red"&&num(p.price)>0)items.push({cls:"red",html:`<b>${esc(p.name)}</b> está ${st.label.toLowerCase()} no balcão: sobra ${money(c.channels.balcao.profit)} (${pct(c.channels.balcao.margin)}), meta ${pct(c.channels.balcao.target)}. Sugerido: <b>${money(c.channels.balcao.suggested)}</b>. <button class="btn-ghost btn-small" onclick="editProd('${p.id}');goTab('produtos')">Ajustar</button>`})});
+ return items}
 
 function render(){
  $("bizName").textContent=db.settings.biz||"Minha hamburgueria";
- const calcs=db.products.map(p=>({p,c:calc(p)}));
- const below=calcs.filter(x=>isFinite(x.c.counter.margin)&&x.c.counter.margin<num(db.settings.margin)/100).length;
+ $("onboardingCard").style.display=(window.__showWizard||!db.products.length)?"":"none";
+ const calcs=db.products.map(p=>({p,c:calc(p),st:statusOf(p,calc(p))}));
+ const below=calcs.filter(x=>x.st.cls==="red"&&num(x.p.price)>0).length;
+ const review=reviewItems();
  $("metrics").innerHTML=
   `<div class="metric"><b>${db.ingredients.length}</b><span>ingredientes e embalagens</span></div>
    <div class="metric"><b>${db.products.length}</b><span>produtos precificados</span></div>
-   <div class="metric"><b>${money(calcs.length?calcs[0].c.fixedPer:0)}</b><span>custo fixo por item</span></div>
-   <div class="metric"><b>${below}</b><span>produtos abaixo da margem meta</span></div>`;
+   <div class="metric"><b>${money(db.settings.items>0?num(db.settings.fixed)/num(db.settings.items):0)}</b><span>custo fixo por item</span></div>
+   <div class="metric"><b>${below}</b><span>produtos em alerta de margem</span></div>`;
+ $("reviewToday").innerHTML=review.length?review.slice(0,12).map(r=>`<div class="alertitem ${r.cls}">${r.html}</div>`).join(""):`<div class="alertitem green">✅ Nada urgente hoje. Preços atualizados e nenhum produto em alerta de margem.</div>`;
  $("dashEmpty").style.display=calcs.length?"none":"block";
- $("dashBody").innerHTML=calcs.map(({p,c})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}</span></td><td>${money(c.direct)}</td><td>${money(num(p.price))}</td><td>${money(c.counter.suggested)}</td><td>${money(c.app.suggested)}</td><td class="${c.counter.profit>=0?"ok":"warn"}">${money(c.counter.profit)}</td><td class="${c.counter.margin>=num(db.settings.margin)/100?"ok":"warn"}">${pct(c.counter.margin)}</td><td>${pct(c.counter.cmv)}</td><td>${isFinite(c.counter.be)?Math.ceil(c.counter.be)+" itens/mês":"—"}</td></tr>`).join("");
- $("ingBody").innerHTML=db.ingredients.map(i=>`<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.type)}</span></td><td>${i.qty} ${i.unit} por ${money(num(i.price))}<br><span class="muted">aproveitamento ${i.yield}%</span></td><td>${money(ingUnitCost(i))}/${i.unit}</td><td><button class="btn-ghost btn-small" onclick="editIng('${i.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delIng('${i.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Nenhum ingrediente cadastrado.</td></tr>`;
- $("prodBody").innerHTML=calcs.map(({p,c})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}</span></td><td>${money(c.direct)}</td><td>${money(c.counter.suggested)} / ${money(c.app.suggested)}</td><td><button class="btn-ghost btn-small" onclick="editProd('${p.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delProd('${p.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Nenhum produto cadastrado.</td></tr>`;
- const s=db.settings;$("setBiz").value=s.biz;$("setFixed").value=s.fixed;$("setItems").value=s.items;$("setCounterFee").value=s.counterFee;$("setAppFee").value=s.appFee;$("setTax").value=s.tax;$("setMargin").value=s.margin;
- refreshItemOptions();preview();
+ $("dashBody").innerHTML=calcs.map(({p,c,st})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}${p.type==="Preparo/sub-receita"?` · rende ${esc(p.yieldQty||1)} ${esc(p.yieldUnit)}`:""}</span></td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td>${money(c.direct)}${p.type==="Preparo/sub-receita"?`<span class="muted">/${esc(p.yieldUnit)}</span>`:""}</td><td>${money(num(p.price))}</td><td>${money(c.channels.balcao.suggested)}</td><td>${money(c.channels.ifoodEntrega.suggested)}</td><td class="${c.channels.balcao.profit>=0?"ok":"warn"}">${money(c.channels.balcao.profit)}</td><td class="${c.channels.balcao.margin>=c.channels.balcao.target?"ok":c.channels.balcao.profit>=0?"attention":"warn"}">${pct(c.channels.balcao.margin)}<br><span class="muted">meta ${pct(c.channels.balcao.target)}</span></td><td>${pct(c.channels.balcao.cmv)}</td><td>${c.combo?`máx. ${pct(c.combo.maxDiscount)}<br><span class="muted">atual ${pct(c.combo.currentDiscount)} de ${money(c.combo.sum)}</span>`:"—"}</td><td>${isFinite(c.channels.balcao.be)?Math.ceil(c.channels.balcao.be)+" itens/mês":"—"}</td></tr>`).join("");
+ $("channelHead").innerHTML=`<tr><th>Produto</th>${db.settings.channels.map(ch=>`<th>${esc(ch.name)}<br><span class="muted">sobra · sugerido</span></th>`).join("")}</tr>`;
+ $("channelBody").innerHTML=calcs.length?calcs.map(({p,c})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">preço ${money(num(p.price))}</span></td>${db.settings.channels.map(ch=>{const x=c.channels[ch.id];return`<td class="${x.profit>=0?"ok":"warn"}">${money(x.profit)}<br><span class="muted">${pct(x.margin)} · sug. ${money(x.suggested)}</span></td>`}).join("")}</tr>`).join(""):`<tr><td colspan="6" class="muted">Cadastre um produto para ver a sobra por canal.</td></tr>`;
+ $("ingBody").innerHTML=db.ingredients.map(i=>{const h=i.history||[];const last=h[h.length-1],prev=h[h.length-2];
+  const trend=prev&&last?(num(last.unitCost)>num(prev.unitCost)?` <span class="warn">▲ subiu</span>`:num(last.unitCost)<num(prev.unitCost)?` <span class="ok">▼ caiu</span>`:""):"";
+  return`<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.type)}${i.supplier?" · "+esc(i.supplier):""}</span></td><td>${i.qty} ${i.unit} por ${money(num(i.price))}<br><span class="muted">aproveitamento ${i.yield}%</span></td><td>${money(ingUnitCost(i))}/${i.unit}${trend}</td><td>${fmtDate(i.updatedAt)}<br><span class="muted">${h.length} registro(s) de preço</span></td><td><button class="btn-ghost btn-small" onclick="editIng('${i.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delIng('${i.id}')">Excluir</button></td></tr>`}).join("")||`<tr><td colspan="5" class="muted">Nenhum ingrediente cadastrado.</td></tr>`;
+ $("prodBody").innerHTML=calcs.map(({p,c,st})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}${p.type==="Preparo/sub-receita"?` · rende ${esc(p.yieldQty||1)} ${esc(p.yieldUnit)}`:""}${c.combo?` · desconto máx. ${pct(c.combo.maxDiscount)}`:""}</span></td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td>${money(c.direct)}</td><td>${money(c.channels.balcao.suggested)} / ${money(c.channels.ifoodEntrega.suggested)}</td><td><button class="btn-ghost btn-small" onclick="kitchenSheet('${p.id}')">Ficha cozinha</button> <button class="btn-ghost btn-small" onclick="editProd('${p.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delProd('${p.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">Nenhum produto cadastrado.</td></tr>`;
+ const s=db.settings;$("setBiz").value=s.biz;$("setFixed").value=s.fixed;$("setItems").value=s.items;$("setTax").value=s.tax;$("setMargin").value=s.margin;$("setRounding").value=s.rounding||"0.90";
+ $("categoryTargets").innerHTML=CATEGORIES.map(cat=>`<div><label>${esc(cat)} (%)</label><input data-cat-target="${esc(cat)}" type="number" step="any" min="0" placeholder="geral" value="${s.categoryTargets[cat]??""}"></div>`).join("");
+ $("channelSettings").innerHTML=s.channels.map(ch=>`<div class="channelbox"><h4>${esc(ch.name)}</h4>
+  <div class="row3"><div><label>Taxa do canal (%)</label><input data-ch="${ch.id}" data-field="fee" type="number" step="any" min="0" value="${ch.fee}"></div>
+  <div><label>Cupom médio (%)</label><input data-ch="${ch.id}" data-field="coupon" type="number" step="any" min="0" value="${ch.coupon}"></div>
+  <div><label>Campanha (%)</label><input data-ch="${ch.id}" data-field="campaign" type="number" step="any" min="0" value="${ch.campaign}"></div></div>
+  <div class="row3"><div><label>Entrega grátis que você paga (R$/pedido)</label><input data-ch="${ch.id}" data-field="delivery" type="number" step="any" min="0" value="${ch.delivery}"></div>
+  <div><label>Outro custo por pedido (R$)</label><input data-ch="${ch.id}" data-field="perOrder" type="number" step="any" min="0" value="${ch.perOrder}"></div>
+  <div><label>Meta de margem do canal (%)</label><input data-ch="${ch.id}" data-field="target" type="number" step="any" min="0" placeholder="categoria/geral" value="${ch.target??""}"></div></div></div>`).join("");
+ renderChannelPriceRows();refreshItemOptions();preview();
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderChannelPriceRows(){
+ const current={};document.querySelectorAll("[data-channel-price]").forEach(el=>current[el.dataset.channelPrice]=el.value);
+ $("channelPriceRows").innerHTML=db.settings.channels.map(ch=>`<div class="row"><div><label>${esc(ch.name)} (R$)</label><input data-channel-price="${ch.id}" type="number" step="any" min="0" placeholder="igual ao preço atual" value="${current[ch.id]??""}"></div></div>`).join("");
+ document.querySelectorAll("[data-channel-price]").forEach(el=>el.oninput=preview)}
 
+function upsertIngredient(data){
+ const ix=db.ingredients.findIndex(x=>x.id===data.id);
+ const old=ix>=0?db.ingredients[ix]:db.ingredients.find(x=>x.name.trim().toLowerCase()===data.name.trim().toLowerCase());
+ const unitCost=ingUnitCost(data),now=todayISO();
+ if(old){data.id=old.id;data.history=Array.isArray(old.history)?old.history:[];
+  const last=data.history[data.history.length-1];
+  if(!last||Math.abs(num(last.unitCost)-unitCost)>0.000001||num(last.price)!==num(data.price)||num(last.qty)!==num(data.qty))
+   data.history.push({date:now,qty:data.qty,price:data.price,yield:data.yield,unitCost});
+  data.updatedAt=now;db.ingredients[db.ingredients.indexOf(old)]=data}
+ else{data.history=[{date:now,qty:data.qty,price:data.price,yield:data.yield,unitCost}];data.updatedAt=now;db.ingredients.push(data)}
+ return data}
 $("ingSave").onclick=()=>{const name=$("ingName").value.trim();if(!name||num($("ingQty").value)<=0)return toast("Preencha nome e quantidade comprada.");
- const data={id:$("ingId").value||uid(),name,type:$("ingType").value,unit:$("ingUnit").value,qty:num($("ingQty").value),price:num($("ingPrice").value),yield:num($("ingYield").value)||100};
- const ix=db.ingredients.findIndex(x=>x.id===data.id);if(ix>=0)db.ingredients[ix]=data;else db.ingredients.push(data);
- clearIng();save();toast("Ingrediente salvo.")};
-function clearIng(){$("ingId").value="";$("ingName").value="";$("ingQty").value="";$("ingPrice").value="";$("ingYield").value=100}
+ upsertIngredient({id:$("ingId").value||uid(),name,type:$("ingType").value,unit:$("ingUnit").value,qty:num($("ingQty").value),price:num($("ingPrice").value),yield:num($("ingYield").value)||100,supplier:$("ingSupplier").value.trim()});
+ clearIng();save();toast("Ingrediente salvo. Histórico de preço atualizado.")};
+function clearIng(){$("ingId").value="";$("ingName").value="";$("ingQty").value="";$("ingPrice").value="";$("ingYield").value=100;$("ingSupplier").value=""}
 $("ingClear").onclick=clearIng;
-window.editIng=id=>{const i=db.ingredients.find(x=>x.id===id);if(!i)return;$("ingId").value=i.id;$("ingName").value=i.name;$("ingType").value=i.type;$("ingUnit").value=i.unit;$("ingQty").value=i.qty;$("ingPrice").value=i.price;$("ingYield").value=i.yield;window.scrollTo(0,0)};
+window.editIng=id=>{const i=db.ingredients.find(x=>x.id===id);if(!i)return;$("ingId").value=i.id;$("ingName").value=i.name;$("ingType").value=i.type;$("ingUnit").value=i.unit;$("ingQty").value=i.qty;$("ingPrice").value=i.price;$("ingYield").value=i.yield;$("ingSupplier").value=i.supplier||"";window.scrollTo(0,0)};
 window.delIng=id=>{if(db.products.some(p=>(p.items||[]).some(it=>it.kind==="ing"&&it.ref===id)))return toast("Este ingrediente está numa ficha técnica. Remova da ficha antes de excluir.");
- if(confirm("Excluir este ingrediente?")){db.ingredients=db.ingredients.filter(x=>x.id!==id);save()}};
+ if(confirm("Excluir este ingrediente e seu histórico?")){db.ingredients=db.ingredients.filter(x=>x.id!==id);save()}};
+
+/* Importação Excel/CSV com revisão */
+let pendingImport=[];
+function parseCSV(text){
+ const first=text.split(/\r?\n/)[0]||"";const delim=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?";":",";
+ const rows=[];let row=[],cell="",quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else quoted=false}else cell+=c}
+  else if(c==='"')quoted=true;
+  else if(c===delim){row.push(cell);cell=""}
+  else if(c==="\n"){row.push(cell);rows.push(row);row=[];cell=""}
+  else if(c!=="\r")cell+=c}
+ if(cell||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(r=>r.some(x=>String(x).trim()))}
+async function unzipEntry(buf,name){
+ const view=new DataView(buf);let eocd=-1;
+ for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
+ if(eocd<0)throw new Error("zip");
+ const count=view.getUint16(eocd+10,true);let off=view.getUint32(eocd+16,true);const dec=new TextDecoder();
+ for(let n=0;n<count;n++){if(view.getUint32(off,true)!==0x02014b50)break;
+  const method=view.getUint16(off+10,true),compSize=view.getUint32(off+20,true),nameLen=view.getUint16(off+28,true),extraLen=view.getUint16(off+30,true),commentLen=view.getUint16(off+32,true),localOff=view.getUint32(off+42,true);
+  const fname=dec.decode(new Uint8Array(buf,off+46,nameLen));
+  if(fname===name){const lNameLen=view.getUint16(localOff+26,true),lExtraLen=view.getUint16(localOff+28,true),start=localOff+30+lNameLen+lExtraLen;
+   const comp=new Uint8Array(buf,start,compSize);
+   if(method===0)return dec.decode(comp);
+   const stream=new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+   return await new Response(stream).text()}
+  off+=46+nameLen+extraLen+commentLen}
+ return null}
+async function parseXLSX(file){
+ const buf=await file.arrayBuffer();
+ const sharedXml=await unzipEntry(buf,"xl/sharedStrings.xml");
+ const shared=[];if(sharedXml){const doc=new DOMParser().parseFromString(sharedXml,"text/xml");
+  doc.querySelectorAll("si").forEach(si=>shared.push([...si.querySelectorAll("t")].map(t=>t.textContent).join("")))}
+ let sheetXml=await unzipEntry(buf,"xl/worksheets/sheet1.xml");
+ if(!sheetXml)throw new Error("sheet");
+ const doc=new DOMParser().parseFromString(sheetXml,"text/xml");const rows=[];
+ doc.querySelectorAll("row").forEach(r=>{const cells=[];
+  r.querySelectorAll("c").forEach(c=>{const ref=c.getAttribute("r")||"";const col=ref.replace(/[0-9]/g,"");let idx=0;for(const ch of col)idx=idx*26+(ch.charCodeAt(0)-64);idx--;
+   const t=c.getAttribute("t");let v="";
+   if(t==="s")v=shared[num(c.querySelector("v")?.textContent)]||"";
+   else if(t==="inlineStr")v=[...c.querySelectorAll("t")].map(x=>x.textContent).join("");
+   else v=c.querySelector("v")?.textContent||"";
+   cells[idx]=v});
+  rows.push(cells.map(x=>x??""))});
+ return rows.filter(r=>r.some(x=>String(x).trim()))}
+function rowsToIngredients(rows){
+ if(!rows.length)return[];
+ const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+ const header=rows[0].map(norm);
+ const find=(...keys)=>header.findIndex(h=>keys.some(k=>h.includes(k)));
+ let ix={name:find("nome","ingrediente","produto","item"),type:find("tipo","categoria"),unit:find("unidade","un"),qty:find("quantidade","qtd","compra"),price:find("preco","valor","custo"),yield:find("aproveitamento","rendimento"),supplier:find("fornecedor")};
+ let start=1;
+ if(ix.name<0){ix={name:0,type:-1,unit:1,qty:2,price:3,yield:4,supplier:-1};start=0}
+ const out=[];
+ for(let r=start;r<rows.length;r++){const row=rows[r];const name=String(row[ix.name]||"").trim();if(!name)continue;
+  let unit=String(ix.unit>=0?row[ix.unit]:"un").trim().toLowerCase();
+  if(unit.startsWith("quilo")||unit==="kgs")unit="kg";else if(unit.startsWith("grama"))unit="g";else if(unit.startsWith("litro"))unit="L";else if(unit.startsWith("unid")||unit==="und")unit="un";else if(!["kg","g","l","ml","un"].includes(unit))unit="un";if(unit==="l")unit="L";
+  const qty=num(row[ix.qty])||1,price=num(String(row[ix.price]||"").replace(/[R$\s]/g,""));
+  let y=num(row[ix.yield])||100;if(y>0&&y<=1)y=y*100;
+  out.push({id:uid(),name,type:ix.type>=0&&String(row[ix.type]).trim()?String(row[ix.type]).trim():"Ingrediente",unit,qty,price,yield:Math.min(100,y),supplier:ix.supplier>=0?String(row[ix.supplier]||"").trim():""})}
+ return out}
+$("importInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{let rows;
+  if(/\.xlsx$/i.test(f.name))rows=await parseXLSX(f);
+  else if(/\.xls$/i.test(f.name)){toast("Arquivo .xls antigo: salve como .xlsx ou CSV e tente de novo.");return}
+  else rows=parseCSV(await f.text());
+  pendingImport=rowsToIngredients(rows);
+  if(!pendingImport.length){$("importReview").innerHTML=`<div class="alertitem red">Não encontrei ingredientes nessa planilha. Confira se há colunas de nome, quantidade e preço.</div>`;return}
+  $("importReview").innerHTML=`<h4>Revisar importação (${pendingImport.length} itens)</h4><p class="muted">Desmarque o que não quer importar. Nome igual ao já cadastrado atualiza o preço e entra no histórico.</p>
+   <div class="scroll"><table><thead><tr><th></th><th>Nome</th><th>Compra</th><th>Custo/un.</th></tr></thead><tbody>
+   ${pendingImport.map((i,n)=>`<tr><td><input type="checkbox" data-import="${n}" checked></td><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.type)}</span></td><td>${i.qty} ${i.unit} por ${money(i.price)}</td><td>${money(ingUnitCost(i))}/${i.unit}</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="actions"><button class="btn" id="importConfirm">Confirmar importação</button><button class="btn-ghost" id="importCancel">Cancelar</button></div>`;
+  $("importConfirm").onclick=()=>{let count=0;document.querySelectorAll("[data-import]:checked").forEach(cb=>{upsertIngredient(pendingImport[num(cb.dataset.import)]);count++});
+   pendingImport=[];$("importReview").innerHTML="";save();toast(count+" ingrediente(s) importado(s).")};
+  $("importCancel").onclick=()=>{pendingImport=[];$("importReview").innerHTML="";toast("Importação cancelada. Nada foi alterado.")};
+ }catch(err){$("importReview").innerHTML=`<div class="alertitem red">Não consegui ler essa planilha. Tente salvar como .xlsx ou CSV e enviar de novo.</div>`}};
 
 function itemOptions(sel){let h=`<option value="">Selecione…</option>`;
- h+=db.ingredients.map(i=>`<option value="ing:${i.id}" ${sel==="ing:"+i.id?"selected":""}>${esc(i.name)} (${i.unit})</option>`).join("");
- h+=db.products.filter(p=>p.id!==$("prodId").value).map(p=>`<option value="prod:${p.id}" ${sel==="prod:"+p.id?"selected":""}>Produto: ${esc(p.name)}</option>`).join("");
+ const groups=[["Ingredientes e embalagens",db.ingredients.map(i=>({v:"ing:"+i.id,label:`${i.name} (${i.unit})`}))],
+  ["Preparos/sub-receitas",db.products.filter(p=>p.type==="Preparo/sub-receita"&&p.id!==$("prodId").value).map(p=>({v:"prod:"+p.id,label:`${p.name} (${p.yieldUnit})`}))],
+  ["Adicionais",db.products.filter(p=>p.type==="Adicional"&&p.id!==$("prodId").value).map(p=>({v:"prod:"+p.id,label:p.name}))],
+  ["Produtos (combos)",db.products.filter(p=>p.type!=="Preparo/sub-receita"&&p.type!=="Adicional"&&p.id!==$("prodId").value).map(p=>({v:"prod:"+p.id,label:p.name}))]];
+ groups.forEach(([label,opts])=>{if(opts.length)h+=`<optgroup label="${label}">`+opts.map(o=>`<option value="${o.v}" ${sel===o.v?"selected":""}>${esc(o.label)}</option>`).join("")+"</optgroup>"});
  return h}
 function addItemRow(sel,qty){const d=document.createElement("div");d.className="itemrow";
- d.innerHTML=`<select class="itRef">${itemOptions(sel||"")}</select><input class="itQty" type="number" step="any" min="0" placeholder="Qtd." value="${qty??""}"><button class="btn-ghost btn-small" type="button">✕</button>`;
+ d.innerHTML=`<select class="itRef">${itemOptions(sel||"")}</select><input class="itQty" type="number" step="any" min="0" placeholder="Qtd." value="${qty??""}"><button class="btn-ghost btn-small" type="button" aria-label="Remover item">✕</button>`;
  d.querySelector("button").onclick=()=>{d.remove();preview()};
  d.querySelectorAll("select,input").forEach(el=>el.oninput=preview);
  $("itemRows").appendChild(d)}
 function refreshItemOptions(){document.querySelectorAll(".itRef").forEach(s=>{const v=s.value;s.innerHTML=itemOptions(v)})}
 $("addItem").onclick=()=>addItemRow();
 function readItems(){return[...document.querySelectorAll(".itemrow")].map(r=>{const v=r.querySelector(".itRef").value;if(!v)return null;const[kind,ref]=v.split(":");return{kind,ref,qty:num(r.querySelector(".itQty").value)}}).filter(x=>x&&x.qty>0)}
+function readChannelPrices(){const out={};document.querySelectorAll("[data-channel-price]").forEach(el=>{if(el.value!=="")out[el.dataset.channelPrice]=num(el.value)});return out}
 function preview(){const items=readItems();if(!items.length){$("prodPreview").textContent="";return}
- const tmp={id:$("prodId").value||"tmp",name:$("prodName").value,price:num($("prodPrice").value),items};
- const c=calc(tmp);$("prodPreview").textContent=`Custo direto: ${money(c.direct)} · Sugerido balcão: ${money(c.counter.suggested)} · Sugerido app: ${money(c.app.suggested)} · Lucro no preço atual (balcão): ${money(c.counter.profit)} (${pct(c.counter.margin)})`}
-$("prodPrice").oninput=preview;$("prodName").oninput=preview;
+ const tmp={id:$("prodId").value||"tmp",name:$("prodName").value,type:$("prodType").value,price:num($("prodPrice").value),yieldQty:$("prodYieldQty").value,yieldUnit:$("prodYieldUnit").value,channelPrices:readChannelPrices(),items};
+ const c=calc(tmp),st=statusOf(tmp,c);
+ let txt=`${st.icon} ${st.label} · Custo direto: ${money(c.direct)}${tmp.type==="Preparo/sub-receita"?"/"+tmp.yieldUnit:""} · Sugerido balcão: ${money(c.channels.balcao.suggested)} · WhatsApp: ${money(c.channels.whatsapp.suggested)} · iFood Básico: ${money(c.channels.ifoodBasico.suggested)} · iFood Entrega: ${money(c.channels.ifoodEntrega.suggested)} · Sobra no preço atual: balcão ${money(c.channels.balcao.profit)} (${pct(c.channels.balcao.margin)}), iFood Entrega ${money(c.channels.ifoodEntrega.profit)} (${pct(c.channels.ifoodEntrega.margin)})`;
+ if(c.combo)txt+=` · Combo: itens somam ${money(c.combo.sum)}, desconto atual ${pct(c.combo.currentDiscount)}, desconto máximo sem furar a meta ${pct(c.combo.maxDiscount)}`;
+ $("prodPreview").textContent=txt}
+["prodPrice","prodName","prodType","prodYieldQty","prodYieldUnit"].forEach(id=>$(id).oninput=preview);
 $("prodSave").onclick=()=>{const name=$("prodName").value.trim(),items=readItems();
  if(!name)return toast("Dê um nome ao produto.");if(!items.length)return toast("Adicione pelo menos um item na ficha técnica.");
- const data={id:$("prodId").value||uid(),name,type:$("prodType").value,price:num($("prodPrice").value),items};
+ if($("prodType").value==="Preparo/sub-receita"&&num($("prodYieldQty").value)<=0)return toast("Preparo precisa do rendimento: quanto a receita rende.");
+ const data={id:$("prodId").value||uid(),name,type:$("prodType").value,price:num($("prodPrice").value),yieldQty:$("prodYieldQty").value,yieldUnit:$("prodYieldUnit").value,notes:$("prodNotes").value.trim(),channelPrices:readChannelPrices(),items};
  const ix=db.products.findIndex(x=>x.id===data.id);if(ix>=0)db.products[ix]=data;else db.products.push(data);
  clearProd();save();toast("Produto salvo.")};
-function clearProd(){$("prodId").value="";$("prodName").value="";$("prodPrice").value="";$("itemRows").innerHTML="";addItemRow();preview()}
+function clearProd(){$("prodId").value="";$("prodName").value="";$("prodPrice").value="";$("prodYieldQty").value="";$("prodNotes").value="";document.querySelectorAll("[data-channel-price]").forEach(el=>el.value="");$("itemRows").innerHTML="";addItemRow();preview()}
 $("prodClear").onclick=clearProd;
-window.editProd=id=>{const p=db.products.find(x=>x.id===id);if(!p)return;$("prodId").value=p.id;$("prodName").value=p.name;$("prodType").value=p.type;$("prodPrice").value=p.price;$("itemRows").innerHTML="";(p.items||[]).forEach(it=>addItemRow(it.kind+":"+it.ref,it.qty));if(!p.items||!p.items.length)addItemRow();preview();window.scrollTo(0,0)};
-window.delProd=id=>{if(db.products.some(p=>p.id!==id&&(p.items||[]).some(it=>it.kind==="prod"&&it.ref===id)))return toast("Este produto faz parte de um combo. Remova do combo antes de excluir.");
+window.editProd=id=>{const p=db.products.find(x=>x.id===id);if(!p)return;$("prodId").value=p.id;$("prodName").value=p.name;$("prodType").value=p.type;$("prodPrice").value=p.price;$("prodYieldQty").value=p.yieldQty||"";$("prodYieldUnit").value=p.yieldUnit||"un";$("prodNotes").value=p.notes||"";
+ document.querySelectorAll("[data-channel-price]").forEach(el=>el.value=(p.channelPrices&&p.channelPrices[el.dataset.channelPrice])??"");
+ $("itemRows").innerHTML="";(p.items||[]).forEach(it=>addItemRow(it.kind+":"+it.ref,it.qty));if(!p.items||!p.items.length)addItemRow();preview();window.scrollTo(0,0)};
+window.delProd=id=>{if(db.products.some(p=>p.id!==id&&(p.items||[]).some(it=>it.kind==="prod"&&it.ref===id)))return toast("Este item faz parte de outra ficha/combo. Remova de lá antes de excluir.");
  if(confirm("Excluir este produto?")){db.products=db.products.filter(x=>x.id!==id);save()}};
 
-$("setSave").onclick=()=>{db.settings={biz:$("setBiz").value.trim()||"Minha hamburgueria",fixed:num($("setFixed").value),items:num($("setItems").value)||1,counterFee:num($("setCounterFee").value),appFee:num($("setAppFee").value),tax:num($("setTax").value),margin:num($("setMargin").value)};save();toast("Ajustes salvos.")};
+/* Ficha da cozinha: quantidades e montagem, sem custo nem preço */
+window.kitchenSheet=id=>{const p=db.products.find(x=>x.id===id);if(!p)return;
+ const rows=(p.items||[]).map(it=>{
+  if(it.kind==="ing"){const i=db.ingredients.find(x=>x.id===it.ref);return i?`<tr><td><b>${esc(i.name)}</b></td><td>${esc(it.qty)} ${esc(i.unit)}</td></tr>`:""}
+  const q=db.products.find(x=>x.id===it.ref);return q?`<tr><td><b>${esc(q.name)}</b> <span class="muted">(${esc(q.type)})</span></td><td>${esc(it.qty)} ${q.type==="Preparo/sub-receita"?esc(q.yieldUnit):"un"}</td></tr>`:""}).join("");
+ $("kitchenSheet").innerHTML=`<p class="muted" style="margin:0">${esc(db.settings.biz||"")} · Ficha da cozinha</p><h2>${esc(p.name)}</h2>
+ <p class="muted">${esc(p.type)}${p.type==="Preparo/sub-receita"?` · Rendimento da receita: ${esc(p.yieldQty)} ${esc(p.yieldUnit)}`:""}</p>
+ <table><thead><tr><th>Item</th><th>Quantidade</th></tr></thead><tbody>${rows||`<tr><td colspan="2">Sem itens na ficha.</td></tr>`}</tbody></table>
+ ${p.notes?`<h3 style="margin-top:16px">Modo de preparo / montagem</h3><p style="white-space:pre-wrap">${esc(p.notes)}</p>`:`<p class="muted" style="margin-top:16px">Sem modo de preparo cadastrado. Edite o produto para adicionar a montagem.</p>`}`;
+ $("kitchenModal").classList.add("open")};
+$("kitchenClose").onclick=()=>$("kitchenModal").classList.remove("open");
+$("kitchenModal").addEventListener("click",e=>{if(e.target===$("kitchenModal"))$("kitchenModal").classList.remove("open")});
+$("kitchenPrint").onclick=()=>window.print();
+
+/* Onboarding rápido: 1 lanche em 5 minutos */
+const WIZ_PRESET=[["Pão brioche","un",12,"",1],["Blend de carne","kg",5,"",0.18],["Queijo","kg",1,"",0.04],["Molho/maionese","kg",1,"",0.03],["Caixa/embalagem do lanche","un",50,"",1]];
+function wizRow(name,unit,buyQty,buyPrice,useQty){const d=document.createElement("div");d.className="wizrow";
+ d.innerHTML=`<div><label>Insumo</label><input class="wizName" value="${esc(name||"")}" placeholder="Nome do insumo"></div>
+ <div><label>Unidade</label><select class="wizUnit">${["kg","g","L","ml","un"].map(u=>`<option value="${u}" ${unit===u?"selected":""}>${u}</option>`).join("")}</select></div>
+ <div><label>Compra: quantidade</label><input class="wizBuyQty" type="number" step="any" min="0" value="${buyQty??""}"></div>
+ <div><label>Compra: preço (R$)</label><input class="wizBuyPrice" type="number" step="any" min="0" value="${buyPrice??""}" placeholder="0,00"></div>
+ <div><label>Uso em 1 lanche</label><input class="wizUseQty" type="number" step="any" min="0" value="${useQty??""}"></div>`;
+ $("wizRows").appendChild(d)}
+WIZ_PRESET.forEach(r=>wizRow(...r));
+$("wizAdd").onclick=()=>wizRow("","un","","","");
+$("wizToggle").onclick=()=>{window.__showWizard=!window.__showWizard;render();if(window.__showWizard)$("onboardingCard").scrollIntoView({behavior:"smooth"})};
+$("wizSave").onclick=()=>{
+ const name=$("wizName").value.trim();if(!name)return toast("Dê um nome ao lanche para começar.");
+ const rows=[...document.querySelectorAll(".wizrow")].map(r=>({name:r.querySelector(".wizName").value.trim(),unit:r.querySelector(".wizUnit").value,buyQty:num(r.querySelector(".wizBuyQty").value),buyPrice:num(r.querySelector(".wizBuyPrice").value),useQty:num(r.querySelector(".wizUseQty").value)})).filter(r=>r.name&&r.buyQty>0&&r.useQty>0);
+ if(!rows.length)return toast("Preencha pelo menos um insumo com quantidade comprada e uso no lanche.");
+ if(rows.some(r=>r.buyPrice<=0))return toast("Informe o preço pago de cada insumo preenchido, senão o custo nasce errado.");
+ const items=rows.map(r=>{const ing=upsertIngredient({id:uid(),name:r.name,type:r.name.toLowerCase().includes("caixa")||r.name.toLowerCase().includes("embalagem")?"Embalagem":"Ingrediente",unit:r.unit,qty:r.buyQty,price:r.buyPrice,yield:100,supplier:""});
+  return{kind:"ing",ref:ing.id,qty:r.useQty}});
+ let p=db.products.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
+ if(p){p.type="Lanche";p.price=num($("wizPrice").value);p.items=items}
+ else{p={id:uid(),name,type:"Lanche",price:num($("wizPrice").value),yieldQty:"",yieldUnit:"un",notes:"",channelPrices:{},items};db.products.push(p)}
+ save();const c=calc(p),st=statusOf(p,c);
+ toast(`${st.icon} ${p.name} criado. Custo ${money(c.direct)} · sugerido balcão ${money(c.channels.balcao.suggested)} · iFood Entrega ${money(c.channels.ifoodEntrega.suggested)}.`);
+ document.querySelector("#tab-painel .card:nth-child(3)").scrollIntoView({behavior:"smooth"})};
+
+$("setSave").onclick=()=>{
+ const s=db.settings;s.biz=$("setBiz").value.trim()||"Minha hamburgueria";s.fixed=num($("setFixed").value);s.items=num($("setItems").value)||1;s.tax=num($("setTax").value);s.margin=num($("setMargin").value);s.rounding=$("setRounding").value;
+ s.categoryTargets={};document.querySelectorAll("[data-cat-target]").forEach(el=>{if(el.value!=="")s.categoryTargets[el.dataset.catTarget]=num(el.value)});
+ document.querySelectorAll("[data-ch]").forEach(el=>{const ch=s.channels.find(c=>c.id===el.dataset.ch);if(!ch)return;
+  ch[el.dataset.field]=el.dataset.field==="target"?(el.value===""?"":num(el.value)):num(el.value)});
+ s.counterFee=s.channels.find(c=>c.id==="balcao").fee;s.appFee=s.channels.find(c=>c.id==="outroApp").fee;
+ save();toast("Ajustes salvos. Preços recalculados por canal.")};
 
 function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-$("csvBtn").onclick=()=>{const rows=[["Produto","Tipo","Custo direto","Custo fixo/item","Preço atual","Sugerido balcão","Sugerido app","Lucro balcão","Margem balcão","CMV","Ponto de equilíbrio (itens/mês)"]];
- db.products.forEach(p=>{const c=calc(p);rows.push([p.name,p.type,c.direct.toFixed(2),c.fixedPer.toFixed(2),num(p.price).toFixed(2),isFinite(c.counter.suggested)?c.counter.suggested.toFixed(2):"",isFinite(c.app.suggested)?c.app.suggested.toFixed(2):"",c.counter.profit.toFixed(2),isFinite(c.counter.margin)?(c.counter.margin*100).toFixed(1)+"%":"",isFinite(c.counter.cmv)?(c.counter.cmv*100).toFixed(1)+"%":"",isFinite(c.counter.be)?Math.ceil(c.counter.be):""])});
+$("csvBtn").onclick=()=>{const chs=db.settings.channels;
+ const rows=[["Produto","Tipo","Status","Custo direto","Custo fixo/item","Preço atual",...chs.flatMap(ch=>[`Sugerido ${ch.name}`,`Sobra ${ch.name}`,`Margem ${ch.name}`]),"CMV balcão","Desconto máximo combo","Ponto de equilíbrio balcão (itens/mês)"]];
+ db.products.forEach(p=>{const c=calc(p),st=statusOf(p,c);
+  rows.push([p.name,p.type,st.label,c.direct.toFixed(2),c.fixedPer.toFixed(2),num(p.price).toFixed(2),
+   ...chs.flatMap(ch=>{const x=c.channels[ch.id];return[isFinite(x.suggested)?x.suggested.toFixed(2):"",x.profit.toFixed(2),isFinite(x.margin)?(x.margin*100).toFixed(1)+"%":""]}),
+   isFinite(c.channels.balcao.cmv)?(c.channels.balcao.cmv*100).toFixed(1)+"%":"",c.combo&&isFinite(c.combo.maxDiscount)?(c.combo.maxDiscount*100).toFixed(1)+"%":"",isFinite(c.channels.balcao.be)?Math.ceil(c.channels.balcao.be):""])});
  download("precocerto-burger.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv;charset=utf-8")};
 $("backupBtn").onclick=()=>download("precocerto-burger-backup.json",JSON.stringify(db,null,2),"application/json");
-$("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=d;save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
+$("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=normalize(d);clearProd();save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
 
 /* Instalação PWA: um toque + confirmação do Android.
    Depois de instalado, não aparece nada: o botão é removido da tela,
@@ -268,6 +585,7 @@ if(installBtn)installBtn.onclick=async()=>{
   if(choice.outcome==="accepted"){deferredPrompt=null;markInstalled();removeInstallBtn()}}
  else toast("Abra esta página no Chrome do celular e toque em Baixar o app.")};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
+addItemRow();render();
 addItemRow();render();
 </script>
 </body>

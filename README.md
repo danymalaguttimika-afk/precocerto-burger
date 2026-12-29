@@ -28,3 +28,17 @@ Os dados ficam salvos localmente no aparelho/navegador (localStorage).
 
 Publicado via GitHub Pages em
 https://danymalaguttimika-afk.github.io/precocerto-burger/
+
+Fase 2:
+
+- Perfis locais Dono, Gerente e Cozinha (cozinha sem custo nem preço), com
+  PIN opcional por aparelho.
+- Sincronização manual local-first entre celular e PC por arquivo, com
+  mesclagem pelo registro mais novo. Ainda não há nuvem automática.
+- Importação de XML de NF-e com revisão e alerta de variação de preço.
+- Entrada assistida por texto e voz, com foto da nota como referência local;
+  tudo com revisão antes de salvar e sem serviço externo.
+- Simulador "e se subir?" em lote, com confirmação antes de aplicar.
+- Engenharia de cardápio/ABC com mix de vendas manual.
+- CMV real mensal comparado ao CMV teórico das fichas.
+- Estoque leve com quantidade, mínimo, validade, contagem e lista de compras.

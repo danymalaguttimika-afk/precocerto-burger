@@ -22,7 +22,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #installBtn{margin-left:auto;white-space:nowrap;flex:0 0 auto}
 #installBtn[hidden]{display:none!important}
 @media (display-mode:standalone){#installBtn{display:none!important}}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#120e0b;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:7;background:#120e0b;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs button{background:none;color:var(--muted);border-radius:0;padding:13px 2px;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis}nav.tabs button.active{color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
 section{display:none;min-width:0}section.active{display:block}
 .card{background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 14px;min-width:0;box-shadow:0 10px 28px rgba(0,0,0,.18)}
@@ -127,6 +127,19 @@ details{background:rgba(0,0,0,.14)}
 .scroll{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
 .scroll::-webkit-scrollbar{height:8px}.scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.profilebar{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}.profilebar label{margin:0;white-space:nowrap}.profilebar select{width:auto;max-width:150px;padding:8px 10px;min-height:40px}
+#installBtn{margin-left:0}
+body[data-role="cozinha"] .finance-only,body[data-role="cozinha"] .edit-only{display:none!important}
+body[data-role="cozinha"] nav.tabs button[data-tab="painel"],body[data-role="cozinha"] nav.tabs button[data-tab="ingredientes"],body[data-role="cozinha"] nav.tabs button[data-tab="ajustes"]{display:none!important}
+body[data-role="gerente"] .owner-only,body[data-role="cozinha"] .owner-only{display:none!important}
+body[data-role="cozinha"] nav.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kpirow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+input[type=range]{padding:0;accent-color:var(--gold)}
+.photoprev{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--border);display:none;margin-top:10px}
+.smallinput{padding:8px;min-height:38px}
+@media(max-width:640px){header{flex-wrap:wrap}.profilebar label{display:none}.profilebar select{max-width:112px;font-size:13px}#installBtn{margin-left:auto}nav.tabs button{font-size:11px}}
+@media(min-width:900px){#tab-gestao.active{grid-template-columns:minmax(0,1fr)}body[data-role="cozinha"] nav.tabs{display:flex}}
 @media print{
  body{background:#fff;padding:0}header,nav.tabs,#toast,main{display:none!important}
  .modal{position:static;display:block;background:#fff;padding:0}.modalbox{box-shadow:none;border:0;max-height:none;overflow:visible;padding:0}
@@ -138,10 +151,11 @@ details{background:rgba(0,0,0,.14)}
 <header>
 <img class="logo" src="icons/icon-192.png?v=2" alt="Logo PreçoCerto Burger" width="58" height="58" decoding="async">
 <div><h1>PreçoCerto <span>Burger</span></h1><div class="sub" id="bizName">Burguer House</div></div>
+<div class="profilebar"><label for="profileSelect">Perfil</label><select id="profileSelect" aria-label="Perfil de acesso"></select></div>
 <button id="installBtn" class="btn-gold" hidden>Baixar o app</button>
 </header>
 <main>
-<section id="tab-painel" class="active">
+<section id="tab-painel" class="active finance-only">
 <div class="card highlight" id="onboardingCard"><h2>Monte seu 1º lanche em 5 minutos</h2>
 <p class="muted">Preencha só o essencial. O programa cadastra os insumos, monta a ficha técnica e já mostra custo, preço sugerido e sobra por canal. Você pode editar tudo depois.</p>
 <div class="row"><div><label>Nome do lanche</label><input id="wizName" placeholder="Ex.: Smash da Casa"></div>
@@ -161,7 +175,7 @@ details{background:rgba(0,0,0,.14)}
 <div class="card"><h3>Sobra em reais por canal</h3><p class="muted">Quanto sobra por item vendido em cada canal, já descontando custo, custo fixo rateado, taxas, cupom, campanha e entrega grátis configurados nos Ajustes.</p><div class="scroll"><table><thead id="channelHead"></thead><tbody id="channelBody"></tbody></table></div></div>
 </section>
 
-<section id="tab-ingredientes">
+<section id="tab-ingredientes" class="finance-only">
 <div>
 <div class="card"><h2>Ingredientes e embalagens</h2>
 <input type="hidden" id="ingId">
@@ -179,12 +193,25 @@ details{background:rgba(0,0,0,.14)}
 <p class="muted">Envie uma planilha de ingredientes com colunas como nome, unidade, quantidade, preço e aproveitamento. Nada entra direto: você revisa a lista antes de confirmar.</p>
 <div class="actions"><label class="btn-gold filebtn">Escolher planilha<input id="importInput" type="file" accept=".csv,.xlsx,.xls,text/csv" hidden></label></div>
 <div id="importReview"></div></div>
+
+<div class="card"><h3>Importar XML da nota fiscal (NF-e)</h3>
+<p class="muted">Escolha o arquivo XML da nota do fornecedor. O programa lê os itens aqui no aparelho, compara com o preço atual e só atualiza depois da sua revisão. Nada é enviado para fora.</p>
+<div class="actions"><label class="btn-gold filebtn">Escolher XML da nota<input id="xmlInput" type="file" accept=".xml,text/xml,application/xml" hidden></label></div>
+<div id="xmlReview"></div></div>
+
+<div class="card"><h3>Entrada assistida: texto, voz ou foto</h3>
+<p class="muted">Digite ou dite uma linha por insumo, por exemplo: <b>Queijo mussarela 2 kg 64,90</b>. A foto da nota fica só como referência visual neste aparelho — sem enviar para serviço externo, o programa não lê a foto sozinho; confira e dite/digite os itens. Tudo passa por revisão antes de salvar.</p>
+<label>Itens comprados</label>
+<textarea id="assistText" placeholder="Queijo mussarela 2 kg 64,90&#10;Pão brioche 12 un 18,00&#10;Blend de carne 5 kg 150,00"></textarea>
+<div class="actions"><button class="btn-ghost" id="voiceBtn" type="button">🎙️ Ditar por voz</button><label class="btn-ghost filebtn">Foto da nota<input id="photoInput" type="file" accept="image/*" hidden></label><button class="btn-gold" id="assistParse" type="button">Revisar itens</button></div>
+<img id="photoPreview" class="photoprev" alt="Foto da nota para conferência">
+<div id="assistReview"></div></div>
 </div>
 <div class="card"><div class="scroll"><table><thead><tr><th>Nome</th><th>Compra atual</th><th>Custo por unidade</th><th>Última atualização</th><th></th></tr></thead><tbody id="ingBody"></tbody></table></div></div>
 </section>
 
 <section id="tab-produtos">
-<div class="card"><h2>Lanches, combos, preparos e adicionais</h2>
+<div class="card edit-only"><h2>Lanches, combos, preparos e adicionais</h2>
 <input type="hidden" id="prodId">
 <label>Nome do produto</label><input id="prodName" placeholder="Ex.: Smash da Casa, Molho da Casa, Bacon extra, Combo Casal">
 <div class="row"><div><label>Tipo / categoria</label><select id="prodType"><option>Lanche</option><option>Combo</option><option>Preparo/sub-receita</option><option>Adicional</option><option>Acompanhamento</option><option>Bebida/revenda</option><option>Outro</option></select></div>
@@ -203,6 +230,42 @@ details{background:rgba(0,0,0,.14)}
 <p id="prodPreview" class="muted"></p>
 <div class="actions"><button class="btn" id="prodSave">Salvar produto</button><button class="btn-ghost" id="prodClear">Limpar</button></div></div>
 <div class="card"><div class="scroll"><table><thead><tr><th>Produto</th><th>Status</th><th>Custo</th><th>Sugerido balcão / iFood Entrega</th><th></th></tr></thead><tbody id="prodBody"></tbody></table></div></div>
+</section>
+
+
+<section id="tab-gestao">
+<div class="card highlight finance-only"><h2>Simulador: e se o custo subir?</h2>
+<p class="muted">Teste uma alta ou queda de preço em lote antes de aplicar. Nada muda nos cadastros até você confirmar.</p>
+<div class="row3"><div><label>Aplicar em</label><select id="simScope"><option value="all">Todos os insumos</option><option value="Ingrediente">Só ingredientes</option><option value="Embalagem">Só embalagens</option><option value="Revenda/bebida">Só revenda/bebida</option><option value="one">Um insumo específico</option></select></div>
+<div><label>Insumo específico</label><select id="simIngredient"></select></div>
+<div><label>Variação (%)</label><input id="simPct" type="number" step="any" value="10"></div></div>
+<label>Ajuste rápido</label><input id="simRange" type="range" min="-30" max="50" step="1" value="10">
+<div id="simResult"></div>
+<div class="actions"><button class="btn" id="simApply" type="button">Aplicar variação nos preços</button></div></div>
+
+<div class="card finance-only"><h2>Engenharia de cardápio (ABC)</h2>
+<p class="muted">Informe quantos de cada produto venderam no mês. O programa cruza popularidade com sobra por unidade e mostra onde mexer: proteger estrela, melhorar preço/custo ou tirar item fraco.</p>
+<div class="scroll"><table><thead><tr><th>Produto</th><th>Vendas/mês</th><th>Receita</th><th>Sobra/un.</th><th>Sobra total</th><th>Classe ABC</th><th>Leitura</th></tr></thead><tbody id="abcBody"></tbody></table></div>
+<div id="abcSummary"></div></div>
+
+<div class="card finance-only"><h2>CMV real do mês</h2>
+<p class="muted">CMV real = estoque inicial + compras − estoque final. Comparado ao CMV teórico das fichas técnicas, ele revela desperdício, perda, furto, porção maior que a ficha ou preço desatualizado.</p>
+<div class="row3"><div><label>Mês</label><input id="cmvMonth" type="month"></div>
+<div><label>Faturamento do mês (R$)</label><input id="cmvRevenue" type="number" step="any" min="0"></div>
+<div><label>Compras de insumos (R$)</label><input id="cmvPurchases" type="number" step="any" min="0"></div></div>
+<div class="row3"><div><label>Estoque inicial (R$)</label><input id="cmvOpening" type="number" step="any" min="0"></div>
+<div><label>Estoque final (R$)</label><input id="cmvClosing" type="number" step="any" min="0"></div>
+<div><label>Perdas registradas (R$, opcional)</label><input id="cmvWaste" type="number" step="any" min="0"></div></div>
+<div id="cmvPreview"></div>
+<div class="actions"><button class="btn" id="cmvSave" type="button">Salvar mês</button></div>
+<div id="cmvList"></div></div>
+
+<div class="card"><h2>Estoque leve e contagem</h2>
+<p class="muted">Quantidade atual, mínimo e validade por insumo. A cozinha pode contar sem ver custo nem preço. Item abaixo do mínimo entra na lista de compras.</p>
+<div class="kpirow" id="stockMetrics"></div>
+<div class="scroll"><table><thead><tr><th>Insumo</th><th>Atual</th><th>Mínimo</th><th>Validade</th><th>Status</th></tr></thead><tbody id="stockBody"></tbody></table></div>
+<div class="actions"><button class="btn-gold" id="shoppingBtn" type="button">Gerar lista de compras</button><button class="btn-ghost" id="shoppingCopy" type="button">Copiar lista</button></div>
+<textarea id="shoppingList" placeholder="A lista de compras aparece aqui." readonly></textarea></div>
 </section>
 
 <section id="tab-ajustes">
@@ -226,10 +289,24 @@ details{background:rgba(0,0,0,.14)}
 
 <div class="actions"><button class="btn" id="setSave">Salvar ajustes</button></div>
 <p class="muted">Os dados ficam salvos neste aparelho/navegador. Faça backup de vez em quando pelo Painel.</p></div>
+
+<div class="card owner-only"><h2>Perfis e permissões neste aparelho</h2>
+<p class="muted"><b>Dono</b> vê e altera tudo. <b>Gerente</b> cadastra insumos, produtos, estoque e gestão, mas não altera ajustes, perfis nem sincronização. <b>Cozinha</b> vê só fichas de montagem e contagem de estoque, sem custo nem preço. PIN é uma trava simples neste aparelho, não substitui senha da conta nem protege contra quem tem acesso total ao celular.</p>
+<div class="row3"><div><label>Nome do perfil</label><input id="profileName" placeholder="Ex.: Maria, Equipe noite"></div>
+<div><label>Permissão</label><select id="profileRole"><option value="gerente">Gerente</option><option value="cozinha">Cozinha</option><option value="dono">Dono</option></select></div>
+<div><label>PIN (opcional, 4+ dígitos)</label><input id="profilePin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Sem PIN se deixar vazio"></div></div>
+<div class="actions"><button class="btn" id="profileAdd" type="button">Adicionar perfil</button></div>
+<div id="profileList"></div></div>
+
+<div class="card owner-only"><h2>Sincronizar celular e PC</h2>
+<p class="muted"><b>Limite honesto:</b> ainda não há nuvem automática, porque isso exige conta, servidor e custo contínuo. O caminho seguro agora é local-first: exporte o arquivo de sincronização em um aparelho e importe no outro. Na importação você escolhe <b>mesclar</b> (mantém o registro mais novo de cada item) ou <b>substituir tudo</b>. Exclusões não se propagam na mesclagem.</p>
+<div id="syncInfo"></div>
+<div class="actions"><button class="btn-gold" id="syncExport" type="button">Exportar sincronização</button><button class="btn-ghost" id="syncShare" type="button">Compartilhar arquivo</button><label class="btn-ghost filebtn">Importar sincronização<input id="syncInput" type="file" accept="application/json,.json" hidden></label></div>
+<div id="syncReview"></div></div>
 </section>
 </main>
 <nav class="tabs">
-<button data-tab="painel" class="active">Painel</button><button data-tab="ingredientes">Ingredientes</button><button data-tab="produtos">Produtos</button><button data-tab="ajustes">Ajustes</button>
+<button data-tab="painel" class="active">Painel</button><button data-tab="ingredientes">Ingredientes</button><button data-tab="produtos">Produtos</button><button data-tab="gestao">Gestão</button><button data-tab="ajustes">Ajustes</button>
 </nav>
 <div class="modal" id="kitchenModal" role="dialog" aria-modal="true"><div class="modalbox">
 <div class="kitchensheet" id="kitchenSheet"></div>
@@ -268,13 +345,17 @@ function normalize(d){
  if(!s.categoryTargets||typeof s.categoryTargets!=="object")s.categoryTargets={};
  if(!Array.isArray(s.channels)||!s.channels.length)s.channels=defaultChannels(s);
  else{const defs=defaultChannels(s);s.channels=defs.map(def=>{const old=s.channels.find(c=>c.id===def.id)||{};return{...def,...old,name:def.name}})}
- d.ingredients.forEach(i=>{if(!Array.isArray(i.history))i.history=[];if(!i.updatedAt)i.updatedAt=i.history.length?i.history[i.history.length-1].date:null;if(i.supplier===undefined)i.supplier=""});
- d.products.forEach(p=>{if(!Array.isArray(p.items))p.items=[];if(p.yieldQty===undefined)p.yieldQty="";if(!p.yieldUnit)p.yieldUnit="un";if(p.notes===undefined)p.notes="";if(!p.channelPrices||typeof p.channelPrices!=="object")p.channelPrices={}});
+ d.ingredients.forEach(i=>{if(!Array.isArray(i.history))i.history=[];if(!i.updatedAt)i.updatedAt=i.history.length?i.history[i.history.length-1].date:null;if(i.supplier===undefined)i.supplier="";if(i.code===undefined)i.code="";if(i.stockQty===undefined)i.stockQty="";if(i.stockMin===undefined)i.stockMin="";if(i.expiry===undefined)i.expiry=""});
+ d.products.forEach(p=>{if(!Array.isArray(p.items))p.items=[];if(p.yieldQty===undefined)p.yieldQty="";if(!p.yieldUnit)p.yieldUnit="un";if(p.notes===undefined)p.notes="";if(!p.channelPrices||typeof p.channelPrices!=="object")p.channelPrices={};if(p.salesMonth===undefined)p.salesMonth="";if(!p.updatedAt)p.updatedAt=null});
+ if(!Array.isArray(d.cmvRecords))d.cmvRecords=[];
+ if(!d.meta||typeof d.meta!=="object")d.meta={};
+ if(!d.access||!Array.isArray(d.access.profiles)||!d.access.profiles.length)d.access={profiles:[{id:"perfil-dono",name:"Dono",role:"dono",pinHash:""},{id:"perfil-gerente",name:"Gerente",role:"gerente",pinHash:""},{id:"perfil-cozinha",name:"Cozinha",role:"cozinha",pinHash:""}]};
  return d}
 let db;
 try{db=JSON.parse(localStorage.getItem("precocerto-burger-v1"))||null}catch(e){db=null}
 db=normalize(db);
-function save(){localStorage.setItem("precocerto-burger-v1",JSON.stringify(db));render()}
+function deviceId(){try{let id=localStorage.getItem("precocerto-device");if(!id){id=uid();localStorage.setItem("precocerto-device",id)}return id}catch(e){return "aparelho"}}
+function save(){db.meta=db.meta||{};db.meta.updatedAt=todayISO();db.meta.deviceId=deviceId();localStorage.setItem("precocerto-burger-v1",JSON.stringify(db));render()}
 function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4600)}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id==="tab-"+b.dataset.tab));window.scrollTo(0,0)});
 function goTab(name){document.querySelector(`nav.tabs button[data-tab="${name}"]`).click()}
@@ -343,11 +424,15 @@ function reviewItems(){
     if(impacts.length)items.push({cls:delta>0?"red":"green",html:`<b>${esc(i.name)}</b> ${delta>0?"subiu":"caiu"} de ${money(num(prev.unitCost))} para ${money(num(cur.unitCost))}/${esc(i.unit)}. Impacto maior: <b>${esc(impacts[0].p.name)}</b> ${impacts[0].impact>0?"+":""}${money(impacts[0].impact)} por item. <button class="btn-ghost btn-small" onclick="editIng('${i.id}');goTab('ingredientes')">Conferir</button>`})}}
   const updated=i.updatedAt?new Date(i.updatedAt).getTime():0;
   if(!updated||now-updated>30*86400000)items.push({cls:"",html:`<b>${esc(i.name)}</b> está sem atualização de preço ${updated?"há mais de 30 dias":"registrada"}. Preço velho é margem falsa. <button class="btn-ghost btn-small" onclick="editIng('${i.id}');goTab('ingredientes')">Atualizar</button>`})});
+ db.ingredients.forEach(i=>{const st=stockStatus(i);
+  if(st.cls==="red")items.push({cls:"red",html:`<b>${esc(i.name)}</b>: ${esc(st.label)}. <button class="btn-ghost btn-small" onclick="goTab('gestao')">Conferir estoque</button>`});
+  else if(st.cls==="yellow")items.push({cls:"",html:`<b>${esc(i.name)}</b>: ${esc(st.label)}. <button class="btn-ghost btn-small" onclick="goTab('gestao')">Conferir estoque</button>`})});
  db.products.forEach(p=>{const c=calc(p),st=statusOf(p,c);
   if(st.cls==="red"&&num(p.price)>0)items.push({cls:"red",html:`<b>${esc(p.name)}</b> está ${st.label.toLowerCase()} no balcão: sobra ${money(c.channels.balcao.profit)} (${pct(c.channels.balcao.margin)}), meta ${pct(c.channels.balcao.target)}. Sugerido: <b>${money(c.channels.balcao.suggested)}</b>. <button class="btn-ghost btn-small" onclick="editProd('${p.id}');goTab('produtos')">Ajustar</button>`})});
  return items}
 
 function render(){
+ applyProfile(false);
  $("bizName").textContent=db.settings.biz||"Minha hamburgueria";
  $("onboardingCard").style.display=(window.__showWizard||!db.products.length)?"":"none";
  const calcs=db.products.map(p=>({p,c:calc(p),st:statusOf(p,calc(p))}));
@@ -366,7 +451,7 @@ function render(){
  $("ingBody").innerHTML=db.ingredients.map(i=>{const h=i.history||[];const last=h[h.length-1],prev=h[h.length-2];
   const trend=prev&&last?(num(last.unitCost)>num(prev.unitCost)?` <span class="warn">▲ subiu</span>`:num(last.unitCost)<num(prev.unitCost)?` <span class="ok">▼ caiu</span>`:""):"";
   return`<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.type)}${i.supplier?" · "+esc(i.supplier):""}</span></td><td>${i.qty} ${i.unit} por ${money(num(i.price))}<br><span class="muted">aproveitamento ${i.yield}%</span></td><td>${money(ingUnitCost(i))}/${i.unit}${trend}</td><td>${fmtDate(i.updatedAt)}<br><span class="muted">${h.length} registro(s) de preço</span></td><td><button class="btn-ghost btn-small" onclick="editIng('${i.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delIng('${i.id}')">Excluir</button></td></tr>`}).join("")||`<tr><td colspan="5" class="muted">Nenhum ingrediente cadastrado.</td></tr>`;
- $("prodBody").innerHTML=calcs.map(({p,c,st})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}${p.type==="Preparo/sub-receita"?` · rende ${esc(p.yieldQty||1)} ${esc(p.yieldUnit)}`:""}${c.combo?` · desconto máx. ${pct(c.combo.maxDiscount)}`:""}</span></td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td>${money(c.direct)}</td><td>${money(c.channels.balcao.suggested)} / ${money(c.channels.ifoodEntrega.suggested)}</td><td><button class="btn-ghost btn-small" onclick="kitchenSheet('${p.id}')">Ficha cozinha</button> <button class="btn-ghost btn-small" onclick="editProd('${p.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delProd('${p.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">Nenhum produto cadastrado.</td></tr>`;
+ $("prodBody").innerHTML=currentRole()==="cozinha"?calcs.map(({p})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}</span></td><td colspan="3"><span class="muted">Ficha de montagem sem custo nem preço.</span></td><td><button class="btn-gold btn-small" onclick="kitchenSheet('${p.id}')">Abrir ficha</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">Nenhum produto cadastrado.</td></tr>`:calcs.map(({p,c,st})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}${p.type==="Preparo/sub-receita"?` · rende ${esc(p.yieldQty||1)} ${esc(p.yieldUnit)}`:""}${c.combo?` · desconto máx. ${pct(c.combo.maxDiscount)}`:""}</span></td><td><span class="badge ${st.cls}">${st.icon} ${st.label}</span></td><td>${money(c.direct)}</td><td>${money(c.channels.balcao.suggested)} / ${money(c.channels.ifoodEntrega.suggested)}</td><td><button class="btn-ghost btn-small" onclick="kitchenSheet('${p.id}')">Ficha cozinha</button> <button class="btn-ghost btn-small" onclick="editProd('${p.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delProd('${p.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="5" class="muted">Nenhum produto cadastrado.</td></tr>`;
  const s=db.settings;$("setBiz").value=s.biz;$("setFixed").value=s.fixed;$("setItems").value=s.items;$("setTax").value=s.tax;$("setMargin").value=s.margin;$("setRounding").value=s.rounding||"0.90";
  $("categoryTargets").innerHTML=CATEGORIES.map(cat=>`<div><label>${esc(cat)} (%)</label><input data-cat-target="${esc(cat)}" type="number" step="any" min="0" placeholder="geral" value="${s.categoryTargets[cat]??""}"></div>`).join("");
  $("channelSettings").innerHTML=s.channels.map(ch=>`<div class="channelbox"><h4>${esc(ch.name)}</h4>
@@ -376,7 +461,7 @@ function render(){
   <div class="row3"><div><label>Entrega grátis que você paga (R$/pedido)</label><input data-ch="${ch.id}" data-field="delivery" type="number" step="any" min="0" value="${ch.delivery}"></div>
   <div><label>Outro custo por pedido (R$)</label><input data-ch="${ch.id}" data-field="perOrder" type="number" step="any" min="0" value="${ch.perOrder}"></div>
   <div><label>Meta de margem do canal (%)</label><input data-ch="${ch.id}" data-field="target" type="number" step="any" min="0" placeholder="categoria/geral" value="${ch.target??""}"></div></div></div>`).join("");
- renderChannelPriceRows();refreshItemOptions();preview();
+ renderChannelPriceRows();refreshItemOptions();preview();renderGestao();renderAccessSync();
 }
 function renderChannelPriceRows(){
  const current={};document.querySelectorAll("[data-channel-price]").forEach(el=>current[el.dataset.channelPrice]=el.value);
@@ -387,7 +472,7 @@ function upsertIngredient(data){
  const ix=db.ingredients.findIndex(x=>x.id===data.id);
  const old=ix>=0?db.ingredients[ix]:db.ingredients.find(x=>x.name.trim().toLowerCase()===data.name.trim().toLowerCase());
  const unitCost=ingUnitCost(data),now=todayISO();
- if(old){data.id=old.id;data.history=Array.isArray(old.history)?old.history:[];
+ if(old){data={...old,...data};data.id=old.id;data.history=Array.isArray(old.history)?old.history:[];
   const last=data.history[data.history.length-1];
   if(!last||Math.abs(num(last.unitCost)-unitCost)>0.000001||num(last.price)!==num(data.price)||num(last.qty)!==num(data.qty))
    data.history.push({date:now,qty:data.qty,price:data.price,yield:data.yield,unitCost});
@@ -508,7 +593,7 @@ $("prodSave").onclick=()=>{const name=$("prodName").value.trim(),items=readItems
  if(!name)return toast("Dê um nome ao produto.");if(!items.length)return toast("Adicione pelo menos um item na ficha técnica.");
  if($("prodType").value==="Preparo/sub-receita"&&num($("prodYieldQty").value)<=0)return toast("Preparo precisa do rendimento: quanto a receita rende.");
  const data={id:$("prodId").value||uid(),name,type:$("prodType").value,price:num($("prodPrice").value),yieldQty:$("prodYieldQty").value,yieldUnit:$("prodYieldUnit").value,notes:$("prodNotes").value.trim(),channelPrices:readChannelPrices(),items};
- const ix=db.products.findIndex(x=>x.id===data.id);if(ix>=0)db.products[ix]=data;else db.products.push(data);
+ data.updatedAt=todayISO();const ix=db.products.findIndex(x=>x.id===data.id);if(ix>=0){data.salesMonth=db.products[ix].salesMonth||"";db.products[ix]=data}else db.products.push(data);
  clearProd();save();toast("Produto salvo.")};
 function clearProd(){$("prodId").value="";$("prodName").value="";$("prodPrice").value="";$("prodYieldQty").value="";$("prodNotes").value="";document.querySelectorAll("[data-channel-price]").forEach(el=>el.value="");$("itemRows").innerHTML="";addItemRow();preview()}
 $("prodClear").onclick=clearProd;
@@ -552,8 +637,8 @@ $("wizSave").onclick=()=>{
  const items=rows.map(r=>{const ing=upsertIngredient({id:uid(),name:r.name,type:r.name.toLowerCase().includes("caixa")||r.name.toLowerCase().includes("embalagem")?"Embalagem":"Ingrediente",unit:r.unit,qty:r.buyQty,price:r.buyPrice,yield:100,supplier:""});
   return{kind:"ing",ref:ing.id,qty:r.useQty}});
  let p=db.products.find(x=>x.name.trim().toLowerCase()===name.toLowerCase());
- if(p){p.type="Lanche";p.price=num($("wizPrice").value);p.items=items}
- else{p={id:uid(),name,type:"Lanche",price:num($("wizPrice").value),yieldQty:"",yieldUnit:"un",notes:"",channelPrices:{},items};db.products.push(p)}
+ if(p){p.type="Lanche";p.price=num($("wizPrice").value);p.items=items;p.updatedAt=todayISO()}
+ else{p={id:uid(),name,type:"Lanche",price:num($("wizPrice").value),yieldQty:"",yieldUnit:"un",notes:"",channelPrices:{},salesMonth:"",updatedAt:todayISO(),items};db.products.push(p)}
  save();const c=calc(p),st=statusOf(p,c);
  toast(`${st.icon} ${p.name} criado. Custo ${money(c.direct)} · sugerido balcão ${money(c.channels.balcao.suggested)} · iFood Entrega ${money(c.channels.ifoodEntrega.suggested)}.`);
  document.querySelector("#tab-painel .card:nth-child(3)").scrollIntoView({behavior:"smooth"})};
@@ -576,6 +661,260 @@ $("csvBtn").onclick=()=>{const chs=db.settings.channels;
  download("precocerto-burger.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv;charset=utf-8")};
 $("backupBtn").onclick=()=>download("precocerto-burger-backup.json",JSON.stringify(db,null,2),"application/json");
 $("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=normalize(d);clearProd();save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
+
+
+/* ===== Fase 2: perfis, sincronização manual, XML, simulador, ABC, CMV real, estoque e entrada assistida ===== */
+const normName=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim();
+function activeProfile(){const id=(()=>{try{return localStorage.getItem("precocerto-profile")}catch(e){return null}})();
+ return db.access.profiles.find(p=>p.id===id)||db.access.profiles.find(p=>p.role==="dono")||db.access.profiles[0]}
+function currentRole(){return activeProfile()?.role||"dono"}
+async function pinHash(profileId,pin){const data=new TextEncoder().encode(profileId+":"+pin);
+ if(crypto?.subtle){const buf=await crypto.subtle.digest("SHA-256",data);return[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+ let h=0;for(const c of profileId+pin)h=(h*31+c.charCodeAt(0))>>>0;return "simples-"+h}
+function applyProfile(redirect=true){const prof=activeProfile();document.body.dataset.role=prof.role;
+ const sel=$("profileSelect");if(sel){const cur=sel.value;sel.innerHTML=db.access.profiles.map(p=>`<option value="${p.id}" ${p.id===prof.id?"selected":""}>${esc(p.name)} · ${esc(p.role)}</option>`).join("");if(cur&&db.access.profiles.some(p=>p.id===cur)&&cur!==prof.id)sel.value=prof.id}
+ const saveBtn=$("setSave");if(saveBtn)saveBtn.disabled=prof.role!=="dono";
+ if(redirect&&prof.role==="cozinha"){const active=document.querySelector("section.active")?.id;if(!["tab-produtos","tab-gestao"].includes(active))goTab("produtos")}}
+$("profileSelect").onchange=async e=>{const target=db.access.profiles.find(p=>p.id===e.target.value);if(!target)return;
+ if(target.pinHash){const pin=prompt(`Digite o PIN do perfil ${target.name}:`);if(pin===null||await pinHash(target.id,pin)!==target.pinHash){toast("PIN incorreto. Perfil não foi trocado.");render();return}}
+ try{localStorage.setItem("precocerto-profile",target.id)}catch(err){}
+ render();applyProfile(true);toast(`Perfil ativo: ${target.name} (${target.role}).`)};
+$("profileAdd").onclick=async()=>{if(currentRole()!=="dono")return toast("Só o perfil Dono altera perfis.");
+ const name=$("profileName").value.trim(),pin=$("profilePin").value.trim();
+ if(!name)return toast("Dê um nome ao perfil.");if(pin&&pin.length<4)return toast("PIN precisa ter pelo menos 4 dígitos, ou deixe vazio.");
+ const prof={id:uid(),name,role:$("profileRole").value,pinHash:""};if(pin)prof.pinHash=await pinHash(prof.id,pin);
+ db.access.profiles.push(prof);$("profileName").value="";$("profilePin").value="";save();toast("Perfil criado neste aparelho.")};
+window.delProfile=id=>{if(currentRole()!=="dono")return;const p=db.access.profiles.find(x=>x.id===id);if(!p)return;
+ if(p.role==="dono"&&db.access.profiles.filter(x=>x.role==="dono").length<=1)return toast("Precisa existir pelo menos um perfil Dono.");
+ if(confirm(`Excluir o perfil ${p.name}?`)){db.access.profiles=db.access.profiles.filter(x=>x.id!==id);save()}};
+window.setProfilePin=async id=>{if(currentRole()!=="dono")return;const p=db.access.profiles.find(x=>x.id===id);if(!p)return;
+ const pin=prompt(`Novo PIN para ${p.name} (vazio remove o PIN):`);if(pin===null)return;
+ if(pin&&pin.length<4)return toast("PIN precisa ter pelo menos 4 dígitos.");
+ p.pinHash=pin?await pinHash(p.id,pin):"";save();toast(pin?"PIN definido.":"PIN removido.")};
+
+/* Sincronização manual local-first (sem nuvem automática) */
+function syncPackage(){return{app:"precocerto-burger",version:2,exportedAt:todayISO(),deviceId:deviceId(),data:db}}
+$("syncExport").onclick=()=>{download("precocerto-sincronizacao.json",JSON.stringify(syncPackage(),null,2),"application/json");toast("Arquivo de sincronização exportado. Importe no outro aparelho.")};
+$("syncShare").onclick=async()=>{const file=new File([JSON.stringify(syncPackage(),null,2)],"precocerto-sincronizacao.json",{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:"Sincronização PreçoCerto Burger"})}catch(e){}}
+ else{$("syncExport").click();toast("Compartilhamento direto não disponível aqui; exportei o arquivo.")}};
+let pendingSync=null;
+$("syncInput").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ f.text().then(t=>{const pkg=JSON.parse(t);const data=pkg.data||pkg;
+  if(!Array.isArray(data.ingredients)||!Array.isArray(data.products))throw 0;
+  pendingSync={pkg,data:normalize(data)};
+  $("syncReview").innerHTML=`<div class="alertitem"><b>Arquivo recebido</b> de ${esc(pkg.deviceId||"outro aparelho")} em ${fmtDate(pkg.exportedAt)}: ${pendingSync.data.ingredients.length} insumos, ${pendingSync.data.products.length} produtos, ${(pendingSync.data.cmvRecords||[]).length} meses de CMV.<br>
+  <span class="muted">Mesclar mantém, item a item, o registro mais novo e não apaga nada. Substituir troca todos os dados deste aparelho pelos do arquivo.</span>
+  <div class="actions"><button class="btn-gold" id="syncMerge" type="button">Mesclar com este aparelho</button><button class="btn" id="syncReplace" type="button">Substituir tudo</button><button class="btn-ghost" id="syncCancel" type="button">Cancelar</button></div></div>`;
+  $("syncCancel").onclick=()=>{pendingSync=null;$("syncReview").innerHTML="";toast("Sincronização cancelada. Nada foi alterado.")};
+  $("syncReplace").onclick=()=>{if(!confirm("Substituir TODOS os dados deste aparelho pelos do arquivo?"))return;db=pendingSync.data;pendingSync=null;$("syncReview").innerHTML="";clearProd();save();toast("Dados substituídos pelo arquivo de sincronização.")};
+  $("syncMerge").onclick=()=>{const incoming=pendingSync.data;
+   const mergeList=(local,remote)=>{const map=new Map(local.map(x=>[x.id,x]));
+    remote.forEach(r=>{const l=map.get(r.id);if(!l||new Date(r.updatedAt||0)>new Date(l.updatedAt||0))map.set(r.id,r)});return[...map.values()]};
+   db.ingredients=mergeList(db.ingredients,incoming.ingredients);
+   db.products=mergeList(db.products,incoming.products);
+   const cmvMap=new Map((db.cmvRecords||[]).map(x=>[x.month,x]));(incoming.cmvRecords||[]).forEach(r=>cmvMap.set(r.month,r));db.cmvRecords=[...cmvMap.values()];
+   if(new Date(incoming.meta?.updatedAt||0)>new Date(db.meta?.updatedAt||0)){db.settings=incoming.settings;db.access=incoming.access}
+   pendingSync=null;$("syncReview").innerHTML="";clearProd();save();toast("Sincronização mesclada: registros mais novos mantidos.")};
+ }).catch(()=>toast("Arquivo de sincronização inválido."))};
+
+/* Estoque leve */
+function stockStatus(i){const qty=i.stockQty===""||i.stockQty===undefined?NaN:num(i.stockQty),min=num(i.stockMin);
+ if(i.expiry){const days=Math.ceil((new Date(i.expiry+"T12:00:00")-new Date(new Date().toDateString()))/86400000);
+  if(days<0)return{cls:"red",label:`vencido há ${Math.abs(days)} dia(s)`};
+  if(days<=7)return{cls:"yellow",label:days===0?"vence hoje":`vence em ${days} dia(s)`}}
+ if(isFinite(qty)&&min>0&&qty<min)return{cls:"red",label:`abaixo do mínimo (${qty} de ${min} ${i.unit})`};
+ if(!isFinite(qty))return{cls:"gray",label:"sem contagem"};
+ return{cls:"green",label:"ok"}}
+window.stockChange=(id,field,value)=>{const i=db.ingredients.find(x=>x.id===id);if(!i)return;i[field]=field==="expiry"?value:(value===""?"":num(value));save()};
+function shoppingItems(){return db.ingredients.filter(i=>{const q=i.stockQty===""?NaN:num(i.stockQty);return num(i.stockMin)>0&&(!isFinite(q)||q<num(i.stockMin))})
+ .map(i=>{const q=isFinite(num(i.stockQty))&&i.stockQty!==""?num(i.stockQty):0;return{name:i.name,qty:Math.max(0,num(i.stockMin)-q),unit:i.unit,supplier:i.supplier||""}})}
+$("shoppingBtn").onclick=()=>{const items=shoppingItems();
+ $("shoppingList").value=items.length?`Lista de compras — ${db.settings.biz}\n`+items.map(x=>`• ${x.name}: comprar pelo menos ${x.qty.toLocaleString("pt-BR")} ${x.unit}${x.supplier?" ("+x.supplier+")":""}`).join("\n"):"Nada abaixo do mínimo. Estoque leve em dia.";
+ toast(items.length?items.length+" item(ns) na lista de compras.":"Nada abaixo do mínimo.")};
+$("shoppingCopy").onclick=async()=>{if(!$("shoppingList").value)$("shoppingBtn").click();
+ try{await navigator.clipboard.writeText($("shoppingList").value);toast("Lista copiada. Cole no WhatsApp do fornecedor.")}catch(e){$("shoppingList").select();toast("Selecione e copie a lista.")}};
+
+/* Engenharia de cardápio / ABC */
+window.salesChange=(id,value)=>{const p=db.products.find(x=>x.id===id);if(!p)return;p.salesMonth=value===""?"":num(value);p.updatedAt=todayISO();save()};
+function abcData(){const sellable=db.products.filter(p=>p.type!=="Preparo/sub-receita");
+ const rows=sellable.map(p=>{const c=calc(p),sales=num(p.salesMonth),unit=c.channels.balcao.profit+c.fixedPer;
+  return{p,c,sales,revenue:num(p.price)*sales,unit,total:unit*sales}});
+ const totalSales=rows.reduce((a,r)=>a+r.sales,0),totalRevenue=rows.reduce((a,r)=>a+r.revenue,0);
+ const avgUnit=totalSales>0?rows.reduce((a,r)=>a+r.total,0)/totalSales:0;
+ const sorted=[...rows].sort((a,b)=>b.revenue-a.revenue);let acc=0;
+ sorted.forEach(r=>{acc+=r.revenue;r.abc=totalRevenue<=0?"—":(acc/totalRevenue<=0.8?"A":acc/totalRevenue<=0.95?"B":"C")});
+ rows.forEach(r=>{const popular=totalSales>0&&r.sales>=totalSales/Math.max(1,rows.filter(x=>x.sales>0).length);
+  const profitable=r.unit>=avgUnit;
+  r.cls=!r.sales?"Sem venda informada":popular&&profitable?"⭐ Estrela":popular?"🐴 Cavalo de batalha":profitable?"🧩 Quebra-cabeça":"🐶 Cachorro";
+  r.advice=!r.sales?"Informe as vendas do mês.":popular&&profitable?"Proteja: não deixe faltar e não baixe preço sem necessidade.":popular?"Vende bem, sobra pouco: revise custo, porção ou preço.":profitable?"Sobra bem, vende pouco: destaque no cardápio e ofereça em combo.":"Vende e sobra pouco: reformule, suba preço ou tire do cardápio."});
+ return{rows,totalSales,totalRevenue,avgUnit}}
+
+/* CMV real x teórico */
+function theoreticalCmv(){const rows=db.products.filter(p=>p.type!=="Preparo/sub-receita"&&num(p.salesMonth)>0);
+ const cost=rows.reduce((a,p)=>a+productCost(p)*num(p.salesMonth),0);
+ const revenue=rows.reduce((a,p)=>a+num(p.price)*num(p.salesMonth),0);
+ return{cost,revenue,pct:revenue>0?cost/revenue:NaN,has:rows.length>0}}
+function cmvCalcFromForm(){const revenue=num($("cmvRevenue").value),realCost=num($("cmvOpening").value)+num($("cmvPurchases").value)-num($("cmvClosing").value);
+ const theo=theoreticalCmv();return{revenue,realCost,realPct:revenue>0?realCost/revenue:NaN,theo,expected:isFinite(theo.pct)?theo.pct*revenue:NaN,diff:isFinite(theo.pct)?realCost-theo.pct*revenue:NaN}}
+function renderCmvPreview(){const x=cmvCalcFromForm();const el=$("cmvPreview");if(!el)return;
+ if(x.revenue<=0){el.innerHTML=`<p class="muted">Preencha faturamento, compras e estoques para ver o CMV real.${x.theo.has?` CMV teórico das fichas pelo mix vendido: <b>${pct(x.theo.pct)}</b>.`:" Informe vendas/mês na engenharia de cardápio para calcular o CMV teórico."}</p>`;return}
+ el.innerHTML=`<div class="kpirow"><div class="metric"><b>${pct(x.realPct)}</b><span>CMV real (${money(x.realCost)})</span></div>
+ <div class="metric"><b>${x.theo.has?pct(x.theo.pct):"—"}</b><span>CMV teórico das fichas</span></div>
+ <div class="metric"><b>${x.theo.has?money(x.diff):"—"}</b><span>${x.diff>0?"a mais que o teórico: investigar perda/porção":"diferença para o teórico"}</span></div></div>
+ ${x.theo.has&&x.diff>revenueThreshold(x)?`<div class="alertitem red">⚠️ O CMV real está ${money(x.diff)} acima do esperado pelas fichas. Confira porção, desperdício, validade, contagem de estoque e preço de insumo desatualizado.</div>`:""}`}
+function revenueThreshold(x){return Math.max(50,x.revenue*0.02)}
+["cmvRevenue","cmvPurchases","cmvOpening","cmvClosing","cmvWaste"].forEach(id=>{const el=$(id);if(el)el.oninput=renderCmvPreview});
+$("cmvSave").onclick=()=>{const month=$("cmvMonth").value;if(!month)return toast("Escolha o mês do CMV.");
+ const x=cmvCalcFromForm();if(x.revenue<=0)return toast("Informe o faturamento do mês.");
+ const rec={id:uid(),month,revenue:x.revenue,purchases:num($("cmvPurchases").value),opening:num($("cmvOpening").value),closing:num($("cmvClosing").value),waste:num($("cmvWaste").value),realCost:x.realCost,realPct:x.realPct,theoPct:isFinite(x.theo.pct)?x.theo.pct:null,updatedAt:todayISO()};
+ const ix=db.cmvRecords.findIndex(r=>r.month===month);if(ix>=0)db.cmvRecords[ix]=rec;else db.cmvRecords.push(rec);
+ db.cmvRecords.sort((a,b)=>a.month.localeCompare(b.month));save();toast("CMV do mês salvo.")};
+window.delCmv=month=>{if(confirm("Excluir o CMV de "+month+"?")){db.cmvRecords=db.cmvRecords.filter(r=>r.month!==month);save()}};
+
+/* Simulador em lote */
+function simTargets(){const scope=$("simScope").value;
+ if(scope==="all")return db.ingredients;
+ if(scope==="one")return db.ingredients.filter(i=>i.id===$("simIngredient").value);
+ return db.ingredients.filter(i=>i.type===scope)}
+function productCostWith(p,factors,seen){seen=seen||new Set();if(seen.has(p.id))return NaN;seen.add(p.id);let total=0;
+ for(const it of p.items||[]){let c=NaN;
+  if(it.kind==="ing"){const i=db.ingredients.find(x=>x.id===it.ref);if(i)c=ingUnitCost(i)*(factors.get(i.id)||1)}
+  else{const q=db.products.find(x=>x.id===it.ref);if(q)c=productCostWith(q,factors,new Set(seen))/yieldQtyOf(q)}
+  if(!isFinite(c))return NaN;total+=c*num(it.qty)}return total}
+function renderSimulator(){const el=$("simResult");if(!el)return;
+ const sel=$("simIngredient");const cur=sel.value;
+ sel.innerHTML=db.ingredients.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join("");if(cur)sel.value=cur;
+ const pctVal=num($("simPct").value),targets=simTargets(),factors=new Map(targets.map(i=>[i.id,1+pctVal/100]));
+ if(!db.products.length||!targets.length){el.innerHTML=`<p class="muted">Cadastre insumos e produtos para simular.</p>`;return}
+ const fixedPer=num(db.settings.items)>0?num(db.settings.fixed)/num(db.settings.items):0;
+ const rows=db.products.filter(p=>p.type!=="Preparo/sub-receita").map(p=>{
+  const before=calc(p),directAfter=productCostWith(p,factors);
+  const balcaoAfter=calcChannel(p,db.settings.channels.find(c=>c.id==="balcao"),directAfter,fixedPer);
+  const ifoodAfter=calcChannel(p,db.settings.channels.find(c=>c.id==="ifoodEntrega"),directAfter,fixedPer);
+  return{p,before,directAfter,balcaoAfter,ifoodAfter}}).filter(r=>Math.abs(r.directAfter-r.before.direct)>0.004);
+ const below=rows.filter(r=>r.balcaoAfter.margin<r.balcaoAfter.target).length;
+ el.innerHTML=`<div class="alertitem ${pctVal>0?"red":"green"}">Se ${targets.length} insumo(s) ${pctVal>=0?"subirem":"caírem"} <b>${Math.abs(pctVal).toLocaleString("pt-BR")}%</b>: ${rows.length} produto(s) afetado(s), ${below} ficaria(m) abaixo da meta no balcão pelo preço atual.</div>
+ <div class="scroll"><table><thead><tr><th>Produto</th><th>Custo hoje → simulado</th><th>Margem balcão</th><th>Sugerido balcão</th><th>Sugerido iFood Entrega</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td><b>${esc(r.p.name)}</b></td><td>${money(r.before.direct)} → <b>${money(r.directAfter)}</b></td><td class="${r.balcaoAfter.margin>=r.balcaoAfter.target?"ok":r.balcaoAfter.profit>=0?"attention":"warn"}">${pct(r.before.channels.balcao.margin)} → ${pct(r.balcaoAfter.margin)}</td><td>${money(r.before.channels.balcao.suggested)} → <b>${money(r.balcaoAfter.suggested)}</b></td><td>${money(r.before.channels.ifoodEntrega.suggested)} → <b>${money(r.ifoodAfter.suggested)}</b></td></tr>`).join("")||`<tr><td colspan="5" class="muted">Nenhum produto usa esses insumos.</td></tr>`}
+ </tbody></table></div>`}
+["simScope","simIngredient","simPct"].forEach(id=>$(id).oninput=()=>{if(id==="simPct")$("simRange").value=Math.max(-30,Math.min(50,num($("simPct").value)));renderSimulator()});
+$("simRange").oninput=()=>{$("simPct").value=$("simRange").value;renderSimulator()};
+$("simApply").onclick=()=>{const pctVal=num($("simPct").value),targets=simTargets();
+ if(!targets.length||!pctVal)return toast("Escolha os insumos e uma variação diferente de zero.");
+ if(!confirm(`Aplicar ${pctVal}% em ${targets.length} insumo(s)? Isso atualiza os preços e o histórico.`))return;
+ targets.forEach(i=>upsertIngredient({...i,price:Math.round(num(i.price)*(1+pctVal/100)*100)/100}));
+ save();toast("Variação aplicada e histórico atualizado. Confira em Revisar hoje.")};
+
+function renderGestao(){
+ renderSimulator();
+ const abc=abcData();
+ $("abcBody").innerHTML=abc.rows.length?abc.rows.map(r=>`<tr><td><b>${esc(r.p.name)}</b><br><span class="muted">${esc(r.p.type)} · ${money(num(r.p.price))}</span></td>
+ <td><input class="smallinput" type="number" step="any" min="0" value="${r.p.salesMonth??""}" onchange="salesChange('${r.p.id}',this.value)" aria-label="Vendas por mês de ${esc(r.p.name)}"></td>
+ <td>${money(r.revenue)}</td><td class="${r.unit>=0?"ok":"warn"}">${money(r.unit)}</td><td>${money(r.total)}</td>
+ <td><span class="badge ${r.abc==="A"?"green":r.abc==="B"?"yellow":"gray"}">${r.abc}</span></td>
+ <td><b>${esc(r.cls)}</b><br><span class="muted">${esc(r.advice)}</span></td></tr>`).join(""):`<tr><td colspan="7" class="muted">Cadastre produtos para fazer a engenharia de cardápio.</td></tr>`;
+ $("abcSummary").innerHTML=abc.totalSales>0?`<p class="muted">Mix informado: <b>${abc.totalSales.toLocaleString("pt-BR")} itens/mês</b> · receita ${money(abc.totalRevenue)} · sobra média ${money(abc.avgUnit)}/item antes do custo fixo.</p>`:`<p class="muted">Sem vendas informadas ainda. Use a média de um mês normal, mesmo aproximada.</p>`;
+ if(!$("cmvMonth").value)$("cmvMonth").value=new Date().toISOString().slice(0,7);
+ renderCmvPreview();
+ $("cmvList").innerHTML=db.cmvRecords.length?`<div class="scroll"><table><thead><tr><th>Mês</th><th>Faturamento</th><th>CMV real</th><th>CMV teórico</th><th>Diferença</th><th></th></tr></thead><tbody>
+ ${[...db.cmvRecords].reverse().map(r=>`<tr><td><b>${esc(r.month)}</b></td><td>${money(r.revenue)}</td><td>${pct(r.realPct)}<br><span class="muted">${money(r.realCost)}</span></td><td>${r.theoPct===null||r.theoPct===undefined?"—":pct(r.theoPct)}</td><td>${r.theoPct===null||r.theoPct===undefined?"—":money(r.realCost-r.theoPct*r.revenue)}</td><td><button class="btn-ghost btn-small" onclick="delCmv('${r.month}')">Excluir</button></td></tr>`).join("")}
+ </tbody></table></div>`:`<p class="muted">Nenhum mês de CMV salvo ainda.</p>`;
+ const stockValue=db.ingredients.reduce((a,i)=>a+(i.stockQty===""?0:num(i.stockQty)*(isFinite(ingUnitCost(i))?ingUnitCost(i):0)),0);
+ const alerts=db.ingredients.filter(i=>["red","yellow"].includes(stockStatus(i).cls)).length;
+ $("stockMetrics").innerHTML=currentRole()==="cozinha"?`<div class="metric"><b>${db.ingredients.length}</b><span>insumos para contar</span></div><div class="metric"><b>${alerts}</b><span>alertas de mínimo/validade</span></div>`
+ :`<div class="metric"><b>${money(stockValue)}</b><span>valor estimado em estoque</span></div><div class="metric"><b>${alerts}</b><span>alertas de mínimo/validade</span></div><div class="metric"><b>${shoppingItems().length}</b><span>itens para comprar</span></div>`;
+ $("stockBody").innerHTML=db.ingredients.length?db.ingredients.map(i=>{const st=stockStatus(i);return`<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.type)} · ${esc(i.unit)}${i.supplier?" · "+esc(i.supplier):""}</span></td>
+ <td><input class="smallinput" type="number" step="any" min="0" value="${i.stockQty??""}" onchange="stockChange('${i.id}','stockQty',this.value)" aria-label="Quantidade atual de ${esc(i.name)}"></td>
+ <td><input class="smallinput" type="number" step="any" min="0" value="${i.stockMin??""}" onchange="stockChange('${i.id}','stockMin',this.value)" aria-label="Estoque mínimo de ${esc(i.name)}"></td>
+ <td><input class="smallinput" type="date" value="${i.expiry||""}" onchange="stockChange('${i.id}','expiry',this.value)" aria-label="Validade de ${esc(i.name)}"></td>
+ <td><span class="badge ${st.cls}">${esc(st.label)}</span></td></tr>`}).join(""):`<tr><td colspan="5" class="muted">Cadastre ingredientes para controlar o estoque leve.</td></tr>`;
+}
+function renderAccessSync(){
+ $("profileList").innerHTML=db.access.profiles.map(p=>`<div class="alertitem ${p.id===activeProfile().id?"green":""}"><b>${esc(p.name)}</b> · ${esc(p.role)}${p.pinHash?" · com PIN":" · sem PIN"}${p.id===activeProfile().id?" · ativo agora":""}
+ <div class="actions"><button class="btn-ghost btn-small" onclick="setProfilePin('${p.id}')">${p.pinHash?"Trocar/remover PIN":"Definir PIN"}</button><button class="btn-ghost btn-small" onclick="delProfile('${p.id}')">Excluir</button></div></div>`).join("");
+ $("syncInfo").innerHTML=`<p class="muted">Este aparelho: <b>${esc(deviceId())}</b> · última alteração local: <b>${db.meta?.updatedAt?new Date(db.meta.updatedAt).toLocaleString("pt-BR"):"—"}</b> · ${db.ingredients.length} insumos · ${db.products.length} produtos.</p>`}
+
+/* XML NF-e com revisão */
+let pendingXml=[];
+function xmlText(parent,tag){const els=parent.getElementsByTagNameNS?parent.getElementsByTagNameNS("*",tag):parent.getElementsByTagName(tag);return els.length?els[0].textContent.trim():""}
+function convertUnit(qty,from,to){from=String(from||"").toUpperCase();to=String(to||"");
+ const map={KG:"kg",G:"g",L:"L",LT:"L",ML:"ml",UN:"un",UND:"un",PC:"un",CX:"un"};
+ const f=map[from]||"un";
+ if(f===to)return{qty,unit:to,ok:true};
+ if(f==="g"&&to==="kg")return{qty:qty/1000,unit:to,ok:true};
+ if(f==="kg"&&to==="g")return{qty:qty*1000,unit:to,ok:true};
+ if(f==="ml"&&to==="L")return{qty:qty/1000,unit:to,ok:true};
+ if(f==="L"&&to==="ml")return{qty:qty*1000,unit:to,ok:true};
+ return{qty,unit:f,ok:false}}
+$("xmlInput").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const doc=new DOMParser().parseFromString(await f.text(),"text/xml");
+  if(doc.querySelector("parsererror"))throw 0;
+  const emit=doc.getElementsByTagNameNS("*","emit")[0];const supplier=emit?xmlText(emit,"xNome"):"";
+  const dets=[...doc.getElementsByTagNameNS("*","det")];
+  pendingXml=dets.map(det=>{const prod=det.getElementsByTagNameNS("*","prod")[0];if(!prod)return null;
+   const name=xmlText(prod,"xProd"),code=xmlText(prod,"cProd"),uCom=xmlText(prod,"uCom");
+   let qty=num(xmlText(prod,"qCom")),price=num(xmlText(prod,"vProd"))||num(xmlText(prod,"vUnCom"))*qty;
+   const existing=db.ingredients.find(i=>(code&&i.code===code)||normName(i.name)===normName(name));
+   let unit=convertUnit(qty,uCom,existing?existing.unit:"un").unit;
+   if(existing){const conv=convertUnit(qty,uCom,existing.unit);qty=conv.qty;unit=conv.unit}
+   else{const conv=convertUnit(qty,uCom,convertUnit(1,uCom,"un").unit);qty=conv.qty;unit=conv.unit}
+   const data={id:existing?existing.id:uid(),name:existing?existing.name:name,code,
+    type:existing?existing.type:(/caixa|saco|embalagem|papel|filme/i.test(name)?"Embalagem":"Ingrediente"),
+    unit,qty,price,yield:existing?existing.yield:100,supplier:supplier||existing?.supplier||"",
+    stockQty:existing?.stockQty??"",stockMin:existing?.stockMin??"",expiry:existing?.expiry||""};
+   const oldCost=existing?ingUnitCost(existing):NaN,newCost=ingUnitCost(data);
+   return{data,existing:!!existing,oldCost,newCost,variation:isFinite(oldCost)&&oldCost>0?newCost/oldCost-1:NaN}}).filter(x=>x&&x.data.name&&x.data.qty>0);
+  if(!pendingXml.length){$("xmlReview").innerHTML=`<div class="alertitem red">Não encontrei itens nessa nota. Confira se é o XML completo da NF-e.</div>`;return}
+  $("xmlReview").innerHTML=`<h4>Revisar nota${supplier?" · "+esc(supplier):""} (${pendingXml.length} itens)</h4>
+  <p class="muted">Item já cadastrado atualiza preço e entra no histórico. Confira unidade e quantidade antes de confirmar.</p>
+  <div class="scroll"><table><thead><tr><th></th><th>Item da nota</th><th>Compra</th><th>Custo/un.</th><th>Variação</th></tr></thead><tbody>
+  ${pendingXml.map((x,n)=>`<tr><td><input type="checkbox" data-xml="${n}" checked></td><td><b>${esc(x.data.name)}</b><br><span class="muted">${x.existing?"já cadastrado":"novo"}${x.data.code?" · cód. "+esc(x.data.code):""}</span></td>
+  <td>${x.data.qty.toLocaleString("pt-BR")} ${esc(x.data.unit)} por ${money(x.data.price)}</td><td>${money(x.newCost)}/${esc(x.data.unit)}</td>
+  <td>${isFinite(x.variation)?`<span class="badge ${x.variation>0.001?"red":x.variation<-0.001?"green":"gray"}">${x.variation>0?"▲":"▼"} ${pct(Math.abs(x.variation))}</span><br><span class="muted">antes ${money(x.oldCost)}</span>`:"—"}</td></tr>`).join("")}
+  </tbody></table></div><div class="actions"><button class="btn" id="xmlConfirm" type="button">Confirmar itens marcados</button><button class="btn-ghost" id="xmlCancel" type="button">Cancelar</button></div>`;
+  $("xmlCancel").onclick=()=>{pendingXml=[];$("xmlReview").innerHTML="";toast("Importação da nota cancelada. Nada foi alterado.")};
+  $("xmlConfirm").onclick=()=>{let count=0,alerts=0;
+   document.querySelectorAll("[data-xml]:checked").forEach(cb=>{const x=pendingXml[num(cb.dataset.xml)];upsertIngredient(x.data);count++;if(isFinite(x.variation)&&Math.abs(x.variation)>0.001)alerts++});
+   pendingXml=[];$("xmlReview").innerHTML="";save();toast(`${count} item(ns) da nota importado(s). ${alerts?alerts+" com mudança de preço: veja Revisar hoje.":""}`)};
+ }catch(err){$("xmlReview").innerHTML=`<div class="alertitem red">Não consegui ler esse XML. Envie o arquivo XML completo da NF-e do fornecedor.</div>`}};
+
+/* Entrada assistida por texto/voz/foto, sempre com revisão e sem serviço externo */
+let pendingAssist=[];
+function parseAssistLine(line){
+ const clean=line.replace(/R\$\s*/gi," ").trim();if(!clean)return null;
+ const m=clean.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(kg|g|litros?|l|ml|unidades?|un|und)\b\s+(\d+(?:[.,]\d+)?)\s*$/i);
+ if(!m)return null;
+ let unit=m[3].toLowerCase();if(unit.startsWith("litro")||unit==="l")unit="L";else if(unit.startsWith("unid")||unit==="und")unit="un";
+ const name=m[1].replace(/[-–—:]+$/,"").trim();if(!name)return null;
+ const existing=db.ingredients.find(i=>normName(i.name)===normName(name));
+ let qty=num(m[2]);const price=num(m[4]);
+ if(existing){const conv=convertUnit(qty,unit.toUpperCase(),existing.unit);qty=conv.qty;unit=conv.unit}
+ return{id:existing?existing.id:uid(),name:existing?existing.name:name,code:existing?.code||"",
+  type:existing?existing.type:(/caixa|saco|embalagem/i.test(name)?"Embalagem":"Ingrediente"),unit,qty,price,
+  yield:existing?existing.yield:100,supplier:existing?.supplier||"",stockQty:existing?.stockQty??"",stockMin:existing?.stockMin??"",expiry:existing?.expiry||""}}
+$("assistParse").onclick=()=>{const lines=$("assistText").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+ pendingAssist=lines.map(parseAssistLine).filter(Boolean);
+ const failed=lines.length-pendingAssist.length;
+ if(!pendingAssist.length){$("assistReview").innerHTML=`<div class="alertitem red">Não entendi as linhas. Use o formato: <b>Queijo mussarela 2 kg 64,90</b>.</div>`;return}
+ $("assistReview").innerHTML=`<h4>Revisar entrada assistida (${pendingAssist.length} itens)</h4>
+ ${failed?`<p class="warn">${failed} linha(s) não foram entendidas e ficaram de fora.</p>`:""}
+ <div class="scroll"><table><thead><tr><th></th><th>Item</th><th>Compra</th><th>Custo/un.</th></tr></thead><tbody>
+ ${pendingAssist.map((i,n)=>`<tr><td><input type="checkbox" data-assist="${n}" checked></td><td><b>${esc(i.name)}</b></td><td>${i.qty.toLocaleString("pt-BR")} ${esc(i.unit)} por ${money(i.price)}</td><td>${money(ingUnitCost(i))}/${esc(i.unit)}</td></tr>`).join("")}
+ </tbody></table></div><div class="actions"><button class="btn" id="assistConfirm" type="button">Confirmar itens marcados</button><button class="btn-ghost" id="assistCancel" type="button">Cancelar</button></div>`;
+ $("assistCancel").onclick=()=>{pendingAssist=[];$("assistReview").innerHTML="";toast("Entrada assistida cancelada. Nada foi alterado.")};
+ $("assistConfirm").onclick=()=>{let count=0;document.querySelectorAll("[data-assist]:checked").forEach(cb=>{upsertIngredient(pendingAssist[num(cb.dataset.assist)]);count++});
+  pendingAssist=[];$("assistReview").innerHTML="";save();toast(count+" item(ns) salvo(s) pela entrada assistida.")}};
+$("voiceBtn").onclick=()=>{const Rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Rec)return toast("Este navegador não oferece ditado por voz aqui. Use o teclado do celular no campo de texto, que também tem microfone.");
+ const rec=new Rec();rec.lang="pt-BR";rec.interimResults=false;
+ rec.onresult=e=>{const text=[...e.results].map(r=>r[0].transcript).join(" ");
+  $("assistText").value=($("assistText").value?$("assistText").value+"\n":"")+text;toast("Ouvi e escrevi no campo. Confira antes de revisar.")};
+ rec.onerror=()=>toast("Não consegui ouvir agora. Tente de novo ou digite os itens.");
+ rec.start();toast("Ouvindo… fale um insumo por vez, com quantidade, unidade e preço.")};
+$("photoInput").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ const img=$("photoPreview");img.src=URL.createObjectURL(f);img.style.display="block";
+ toast("Foto aberta só para conferência neste aparelho. Dite ou digite os itens e revise antes de salvar.")};
 
 /* Instalação PWA: um toque + confirmação do Android.
    Depois de instalado, não aparece nada: o botão é removido da tela,
@@ -613,8 +952,7 @@ if(installBtn)installBtn.onclick=async()=>{
   if(choice.outcome==="accepted"){deferredPrompt=null;markInstalled();removeInstallBtn()}}
  else toast("Abra esta página no Chrome do celular e toque em Baixar o app.")};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
-addItemRow();render();
-addItemRow();render();
+addItemRow();render();applyProfile(true);
 </script>
 </body>
 </html>

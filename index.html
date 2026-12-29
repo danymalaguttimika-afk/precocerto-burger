@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<meta name="description" content="PreçoCerto Burger — precificação para hamburguerias: custo, preço sugerido, lucro e margem.">
+<title>PreçoCerto Burger</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#171310;--card:#241d18;--card2:#2e251e;--text:#faf5ed;--muted:#cbb9a3;--gold:#f3c251;--red:#c93a22;--green:#3fae6a;--border:#46382c;--input:#171310}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:5;background:rgba(23,19,16,.96);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;flex:0 0 auto}h1{font-size:20px;margin:0;line-height:1.1}h1 span{color:var(--gold)}.sub{color:var(--muted);font-size:13px}
+main{max-width:980px;margin:0 auto;padding:16px 14px 96px}
+button{font:inherit;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+.btn{background:var(--red);color:#fff}.btn-gold{background:var(--gold);color:#241a08}.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}.btn-small{padding:7px 10px;font-size:13px}
+#installBtn{margin-left:auto;white-space:nowrap}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#120e0b;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{background:none;color:var(--muted);border-radius:0;padding:13px 4px;font-size:14px}nav.tabs button.active{color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
+section{display:none}section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.metric{background:var(--card2);border-radius:14px;padding:14px}.metric b{display:block;font-size:22px;color:var(--gold)}.metric span{color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--input);color:var(--text);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.scroll{overflow-x:auto}.ok{color:var(--green);font-weight:700}.warn{color:#ff8a70;font-weight:700}.muted{color:var(--muted)}
+.itemrow{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin:8px 0}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;background:#000;color:#fff;border:1px solid var(--gold);padding:13px 16px;border-radius:12px;display:none;z-index:9;text-align:center}
+h2{margin:4px 0 12px}h3{margin:0 0 8px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<header>
+<svg class="logo" viewBox="0 0 512 512" role="img" aria-label="Logo PreçoCerto Burger"><rect width="512" height="512" rx="96" fill="#241d18"/><path d="M96 218c8-72 74-118 160-118s152 46 160 118c2 18-12 30-30 30H126c-18 0-32-12-30-30z" fill="#f3c251"/><rect x="92" y="262" width="328" height="34" rx="17" fill="#3fae6a"/><rect x="92" y="308" width="328" height="42" rx="21" fill="#7a3b1e"/><path d="M100 368h312c-8 46-58 74-156 74S108 414 100 368z" fill="#e8a33d"/><g transform="rotate(18 392 150)"><path d="M330 96h104l52 52-104 104-52-52z" fill="#c93a22"/><circle cx="362" cy="128" r="13" fill="#faf5ed"/><path d="M372 196l22 22 44-48" stroke="#fff" stroke-width="18" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+<div><h1>PreçoCerto <span>Burger</span></h1><div class="sub" id="bizName">Burguer House</div></div>
+<button id="installBtn" class="btn-gold">Baixar o app</button>
+</header>
+<main>
+<section id="tab-painel" class="active">
+<div class="card"><h2>Painel</h2><p class="muted">1. Cadastre ingredientes e embalagens. 2. Monte a ficha técnica dos lanches e combos. 3. Veja custo, preço sugerido, lucro e margem.</p>
+<div class="grid" id="metrics"></div>
+<div class="actions"><button class="btn-ghost" id="csvBtn">Exportar CSV</button><button class="btn-ghost" id="backupBtn">Backup dos dados</button><label class="btn-ghost" style="margin:0;padding:11px 16px;border-radius:12px;font-weight:700;color:var(--text);cursor:pointer">Restaurar backup<input id="restoreInput" type="file" accept="application/json" hidden></label></div></div>
+<div class="card"><h3>Produtos e margem</h3><div class="scroll"><table><thead><tr><th>Produto</th><th>Custo direto</th><th>Preço atual</th><th>Sugerido balcão</th><th>Sugerido app</th><th>Lucro balcão</th><th>Margem</th><th>CMV</th><th>Ponto de equilíbrio</th></tr></thead><tbody id="dashBody"></tbody></table></div><p class="muted" id="dashEmpty">Nenhum produto ainda. Cadastre ingredientes e depois monte a primeira ficha técnica.</p></div>
+</section>
+
+<section id="tab-ingredientes">
+<div class="card"><h2>Ingredientes e embalagens</h2>
+<input type="hidden" id="ingId">
+<label>Nome</label><input id="ingName" placeholder="Ex.: Blend de carne, pão brioche, caixa do lanche">
+<div class="row"><div><label>Tipo</label><select id="ingType"><option>Ingrediente</option><option>Embalagem</option><option>Revenda/bebida</option></select></div>
+<div><label>Unidade</label><select id="ingUnit"><option value="kg">kg</option><option value="g">g</option><option value="L">L</option><option value="ml">ml</option><option value="un">unidade</option></select></div></div>
+<div class="row"><div><label>Quantidade comprada</label><input id="ingQty" type="number" step="any" min="0" placeholder="Ex.: 5"></div>
+<div><label>Preço pago (R$)</label><input id="ingPrice" type="number" step="any" min="0" placeholder="Ex.: 150,00"></div></div>
+<label>Aproveitamento (%) — 100 se não há perda</label><input id="ingYield" type="number" step="any" min="1" max="100" value="100">
+<div class="actions"><button class="btn" id="ingSave">Salvar ingrediente</button><button class="btn-ghost" id="ingClear">Limpar</button></div></div>
+<div class="card"><div class="scroll"><table><thead><tr><th>Nome</th><th>Compra</th><th>Custo por unidade</th><th></th></tr></thead><tbody id="ingBody"></tbody></table></div></div>
+</section>
+
+<section id="tab-produtos">
+<div class="card"><h2>Lanches, combos e revendas</h2>
+<input type="hidden" id="prodId">
+<label>Nome do produto</label><input id="prodName" placeholder="Ex.: Smash da Casa, Combo Casal, Coca lata">
+<div class="row"><div><label>Tipo</label><select id="prodType"><option>Lanche</option><option>Combo</option><option>Acompanhamento</option><option>Bebida/revenda</option><option>Outro</option></select></div>
+<div><label>Preço de venda atual (R$)</label><input id="prodPrice" type="number" step="any" min="0" placeholder="Ex.: 24,90"></div></div>
+<h3 style="margin-top:18px">Ficha técnica</h3><p class="muted">Adicione ingredientes, embalagens ou outros produtos (para combos). Use a mesma unidade do cadastro: kg com kg, unidade com unidade.</p>
+<div id="itemRows"></div>
+<button class="btn-ghost btn-small" id="addItem">+ Adicionar item</button>
+<p id="prodPreview" class="muted"></p>
+<div class="actions"><button class="btn" id="prodSave">Salvar produto</button><button class="btn-ghost" id="prodClear">Limpar</button></div></div>
+<div class="card"><div class="scroll"><table><thead><tr><th>Produto</th><th>Custo</th><th>Sugerido balcão/app</th><th></th></tr></thead><tbody id="prodBody"></tbody></table></div></div>
+</section>
+
+<section id="tab-ajustes">
+<div class="card"><h2>Ajustes da loja</h2>
+<label>Nome do negócio</label><input id="setBiz">
+<div class="row"><div><label>Custos fixos por mês (R$)</label><input id="setFixed" type="number" step="any" min="0"></div>
+<div><label>Itens vendidos por mês (estimativa)</label><input id="setItems" type="number" step="any" min="1"></div></div>
+<p class="muted">Custos fixos: aluguel, energia, internet, funcionários e outras despesas mensais. Eles são rateados por item vendido.</p>
+<div class="row"><div><label>Taxa balcão/cartão (%)</label><input id="setCounterFee" type="number" step="any" min="0"></div>
+<div><label>Taxa aplicativo/delivery (%)</label><input id="setAppFee" type="number" step="any" min="0"></div></div>
+<div class="row"><div><label>Impostos (%)</label><input id="setTax" type="number" step="any" min="0"></div>
+<div><label>Margem de lucro desejada (%)</label><input id="setMargin" type="number" step="any" min="0"></div></div>
+<div class="actions"><button class="btn" id="setSave">Salvar ajustes</button></div>
+<p class="muted">Os dados ficam salvos neste aparelho/navegador. Faça backup de vez em quando pelo Painel.</p></div>
+</section>
+</main>
+<nav class="tabs">
+<button data-tab="painel" class="active">Painel</button><button data-tab="ingredientes">Ingredientes</button><button data-tab="produtos">Produtos</button><button data-tab="ajustes">Ajustes</button>
+</nav>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const money=v=>isFinite(v)?v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}):"—";
+const pct=v=>isFinite(v)?(v*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%":"—";
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let db;
+try{db=JSON.parse(localStorage.getItem("precocerto-burger-v1"))||null}catch(e){db=null}
+if(!db||!Array.isArray(db.ingredients))db={ingredients:[],products:[],settings:{biz:"Burguer House",fixed:0,items:500,counterFee:3,appFee:20,tax:0,margin:20}};
+function save(){localStorage.setItem("precocerto-burger-v1",JSON.stringify(db));render()}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4200)}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id==="tab-"+b.dataset.tab));window.scrollTo(0,0)});
+
+function ingUnitCost(i){const usable=num(i.qty)*(num(i.yield)||100)/100;return usable>0?num(i.price)/usable:NaN}
+function productCost(p,seen){seen=seen||new Set();if(seen.has(p.id))return NaN;seen.add(p.id);let total=0;
+ for(const it of p.items||[]){let c=NaN;
+  if(it.kind==="ing"){const i=db.ingredients.find(x=>x.id===it.ref);if(i)c=ingUnitCost(i)}
+  else{const q=db.products.find(x=>x.id===it.ref);if(q)c=productCost(q,new Set(seen))}
+  if(!isFinite(c))return NaN;total+=c*num(it.qty)}
+ return total}
+function calc(p){const s=db.settings,direct=productCost(p),fixedPer=num(s.items)>0?num(s.fixed)/num(s.items):0;
+ const mk=fee=>{const f=num(fee)/100,t=num(s.tax)/100,m=num(s.margin)/100,den=1-f-t-m;
+  const suggested=den>0&&isFinite(direct)?(direct+fixedPer)/den:NaN;
+  const price=num(p.price),profit=price*(1-f-t)-direct-fixedPer;
+  const contribution=price*(1-f-t)-direct;
+  return{suggested,profit,margin:price>0?profit/price:NaN,cmv:price>0?direct/price:NaN,be:contribution>0?num(s.fixed)/contribution:NaN}};
+ return{direct,fixedPer,counter:mk(s.counterFee),app:mk(s.appFee)}}
+
+function render(){
+ $("bizName").textContent=db.settings.biz||"Minha hamburgueria";
+ const calcs=db.products.map(p=>({p,c:calc(p)}));
+ const below=calcs.filter(x=>isFinite(x.c.counter.margin)&&x.c.counter.margin<num(db.settings.margin)/100).length;
+ $("metrics").innerHTML=
+  `<div class="metric"><b>${db.ingredients.length}</b><span>ingredientes e embalagens</span></div>
+   <div class="metric"><b>${db.products.length}</b><span>produtos precificados</span></div>
+   <div class="metric"><b>${money(calcs.length?calcs[0].c.fixedPer:0)}</b><span>custo fixo por item</span></div>
+   <div class="metric"><b>${below}</b><span>produtos abaixo da margem meta</span></div>`;
+ $("dashEmpty").style.display=calcs.length?"none":"block";
+ $("dashBody").innerHTML=calcs.map(({p,c})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}</span></td><td>${money(c.direct)}</td><td>${money(num(p.price))}</td><td>${money(c.counter.suggested)}</td><td>${money(c.app.suggested)}</td><td class="${c.counter.profit>=0?"ok":"warn"}">${money(c.counter.profit)}</td><td class="${c.counter.margin>=num(db.settings.margin)/100?"ok":"warn"}">${pct(c.counter.margin)}</td><td>${pct(c.counter.cmv)}</td><td>${isFinite(c.counter.be)?Math.ceil(c.counter.be)+" itens/mês":"—"}</td></tr>`).join("");
+ $("ingBody").innerHTML=db.ingredients.map(i=>`<tr><td><b>${esc(i.name)}</b><br><span class="muted">${esc(i.type)}</span></td><td>${i.qty} ${i.unit} por ${money(num(i.price))}<br><span class="muted">aproveitamento ${i.yield}%</span></td><td>${money(ingUnitCost(i))}/${i.unit}</td><td><button class="btn-ghost btn-small" onclick="editIng('${i.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delIng('${i.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Nenhum ingrediente cadastrado.</td></tr>`;
+ $("prodBody").innerHTML=calcs.map(({p,c})=>`<tr><td><b>${esc(p.name)}</b><br><span class="muted">${esc(p.type)}</span></td><td>${money(c.direct)}</td><td>${money(c.counter.suggested)} / ${money(c.app.suggested)}</td><td><button class="btn-ghost btn-small" onclick="editProd('${p.id}')">Editar</button> <button class="btn-ghost btn-small" onclick="delProd('${p.id}')">Excluir</button></td></tr>`).join("")||`<tr><td colspan="4" class="muted">Nenhum produto cadastrado.</td></tr>`;
+ const s=db.settings;$("setBiz").value=s.biz;$("setFixed").value=s.fixed;$("setItems").value=s.items;$("setCounterFee").value=s.counterFee;$("setAppFee").value=s.appFee;$("setTax").value=s.tax;$("setMargin").value=s.margin;
+ refreshItemOptions();preview();
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+$("ingSave").onclick=()=>{const name=$("ingName").value.trim();if(!name||num($("ingQty").value)<=0)return toast("Preencha nome e quantidade comprada.");
+ const data={id:$("ingId").value||uid(),name,type:$("ingType").value,unit:$("ingUnit").value,qty:num($("ingQty").value),price:num($("ingPrice").value),yield:num($("ingYield").value)||100};
+ const ix=db.ingredients.findIndex(x=>x.id===data.id);if(ix>=0)db.ingredients[ix]=data;else db.ingredients.push(data);
+ clearIng();save();toast("Ingrediente salvo.")};
+function clearIng(){$("ingId").value="";$("ingName").value="";$("ingQty").value="";$("ingPrice").value="";$("ingYield").value=100}
+$("ingClear").onclick=clearIng;
+window.editIng=id=>{const i=db.ingredients.find(x=>x.id===id);if(!i)return;$("ingId").value=i.id;$("ingName").value=i.name;$("ingType").value=i.type;$("ingUnit").value=i.unit;$("ingQty").value=i.qty;$("ingPrice").value=i.price;$("ingYield").value=i.yield;window.scrollTo(0,0)};
+window.delIng=id=>{if(db.products.some(p=>(p.items||[]).some(it=>it.kind==="ing"&&it.ref===id)))return toast("Este ingrediente está numa ficha técnica. Remova da ficha antes de excluir.");
+ if(confirm("Excluir este ingrediente?")){db.ingredients=db.ingredients.filter(x=>x.id!==id);save()}};
+
+function itemOptions(sel){let h=`<option value="">Selecione…</option>`;
+ h+=db.ingredients.map(i=>`<option value="ing:${i.id}" ${sel==="ing:"+i.id?"selected":""}>${esc(i.name)} (${i.unit})</option>`).join("");
+ h+=db.products.filter(p=>p.id!==$("prodId").value).map(p=>`<option value="prod:${p.id}" ${sel==="prod:"+p.id?"selected":""}>Produto: ${esc(p.name)}</option>`).join("");
+ return h}
+function addItemRow(sel,qty){const d=document.createElement("div");d.className="itemrow";
+ d.innerHTML=`<select class="itRef">${itemOptions(sel||"")}</select><input class="itQty" type="number" step="any" min="0" placeholder="Qtd." value="${qty??""}"><button class="btn-ghost btn-small" type="button">✕</button>`;
+ d.querySelector("button").onclick=()=>{d.remove();preview()};
+ d.querySelectorAll("select,input").forEach(el=>el.oninput=preview);
+ $("itemRows").appendChild(d)}
+function refreshItemOptions(){document.querySelectorAll(".itRef").forEach(s=>{const v=s.value;s.innerHTML=itemOptions(v)})}
+$("addItem").onclick=()=>addItemRow();
+function readItems(){return[...document.querySelectorAll(".itemrow")].map(r=>{const v=r.querySelector(".itRef").value;if(!v)return null;const[kind,ref]=v.split(":");return{kind,ref,qty:num(r.querySelector(".itQty").value)}}).filter(x=>x&&x.qty>0)}
+function preview(){const items=readItems();if(!items.length){$("prodPreview").textContent="";return}
+ const tmp={id:$("prodId").value||"tmp",name:$("prodName").value,price:num($("prodPrice").value),items};
+ const c=calc(tmp);$("prodPreview").textContent=`Custo direto: ${money(c.direct)} · Sugerido balcão: ${money(c.counter.suggested)} · Sugerido app: ${money(c.app.suggested)} · Lucro no preço atual (balcão): ${money(c.counter.profit)} (${pct(c.counter.margin)})`}
+$("prodPrice").oninput=preview;$("prodName").oninput=preview;
+$("prodSave").onclick=()=>{const name=$("prodName").value.trim(),items=readItems();
+ if(!name)return toast("Dê um nome ao produto.");if(!items.length)return toast("Adicione pelo menos um item na ficha técnica.");
+ const data={id:$("prodId").value||uid(),name,type:$("prodType").value,price:num($("prodPrice").value),items};
+ const ix=db.products.findIndex(x=>x.id===data.id);if(ix>=0)db.products[ix]=data;else db.products.push(data);
+ clearProd();save();toast("Produto salvo.")};
+function clearProd(){$("prodId").value="";$("prodName").value="";$("prodPrice").value="";$("itemRows").innerHTML="";addItemRow();preview()}
+$("prodClear").onclick=clearProd;
+window.editProd=id=>{const p=db.products.find(x=>x.id===id);if(!p)return;$("prodId").value=p.id;$("prodName").value=p.name;$("prodType").value=p.type;$("prodPrice").value=p.price;$("itemRows").innerHTML="";(p.items||[]).forEach(it=>addItemRow(it.kind+":"+it.ref,it.qty));if(!p.items||!p.items.length)addItemRow();preview();window.scrollTo(0,0)};
+window.delProd=id=>{if(db.products.some(p=>p.id!==id&&(p.items||[]).some(it=>it.kind==="prod"&&it.ref===id)))return toast("Este produto faz parte de um combo. Remova do combo antes de excluir.");
+ if(confirm("Excluir este produto?")){db.products=db.products.filter(x=>x.id!==id);save()}};
+
+$("setSave").onclick=()=>{db.settings={biz:$("setBiz").value.trim()||"Minha hamburgueria",fixed:num($("setFixed").value),items:num($("setItems").value)||1,counterFee:num($("setCounterFee").value),appFee:num($("setAppFee").value),tax:num($("setTax").value),margin:num($("setMargin").value)};save();toast("Ajustes salvos.")};
+
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$("csvBtn").onclick=()=>{const rows=[["Produto","Tipo","Custo direto","Custo fixo/item","Preço atual","Sugerido balcão","Sugerido app","Lucro balcão","Margem balcão","CMV","Ponto de equilíbrio (itens/mês)"]];
+ db.products.forEach(p=>{const c=calc(p);rows.push([p.name,p.type,c.direct.toFixed(2),c.fixedPer.toFixed(2),num(p.price).toFixed(2),isFinite(c.counter.suggested)?c.counter.suggested.toFixed(2):"",isFinite(c.app.suggested)?c.app.suggested.toFixed(2):"",c.counter.profit.toFixed(2),isFinite(c.counter.margin)?(c.counter.margin*100).toFixed(1)+"%":"",isFinite(c.counter.cmv)?(c.counter.cmv*100).toFixed(1)+"%":"",isFinite(c.counter.be)?Math.ceil(c.counter.be):""])});
+ download("precocerto-burger.csv","\ufeff"+rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(";")).join("\n"),"text/csv;charset=utf-8")};
+$("backupBtn").onclick=()=>download("precocerto-burger-backup.json",JSON.stringify(db,null,2),"application/json");
+$("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=d;save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
+
+/* Instalação PWA: um toque + confirmação do Android */
+let deferredPrompt=null;const installBtn=$("installBtn");
+const standalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone;
+if(standalone)installBtn.textContent="App instalado";
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;installBtn.textContent="App instalado";toast("PreçoCerto Burger instalado.")});
+installBtn.onclick=async()=>{
+ if(standalone||installBtn.textContent==="App instalado")return toast("O app já está instalado neste aparelho.");
+ if(!deferredPrompt){installBtn.textContent="Preparando instalação…";
+  await new Promise(r=>{const t=setTimeout(r,3000);const h=e=>{clearTimeout(t);window.removeEventListener("beforeinstallprompt",h);r()};window.addEventListener("beforeinstallprompt",h)});
+  installBtn.textContent="Baixar o app"}
+ if(deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==="accepted")deferredPrompt=null}
+ else toast("Abra esta página no Chrome do celular e toque em Baixar o app.")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+addItemRow();render();
+</script>
+</body>
+</html>

@@ -18,6 +18,8 @@ main{max-width:980px;margin:0 auto;padding:16px 14px 96px}
 button{font:inherit;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
 .btn{background:var(--red);color:#fff}.btn-gold{background:var(--gold);color:#241a08}.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}.btn-small{padding:7px 10px;font-size:13px}
 #installBtn{margin-left:auto;white-space:nowrap}
+#installBtn[hidden]{display:none!important}
+@media (display-mode:standalone){#installBtn{display:none!important}}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#120e0b;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
 nav.tabs button{background:none;color:var(--muted);border-radius:0;padding:13px 4px;font-size:14px}nav.tabs button.active{color:var(--gold);box-shadow:inset 0 3px 0 var(--gold)}
 section{display:none}section.active{display:block}
@@ -187,26 +189,41 @@ $("backupBtn").onclick=()=>download("precocerto-burger-backup.json",JSON.stringi
 $("restoreInput").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const d=JSON.parse(t);if(!Array.isArray(d.ingredients)||!Array.isArray(d.products))throw 0;db=d;save();toast("Backup restaurado.")}).catch(()=>toast("Arquivo de backup inválido."))};
 
 /* Instalação PWA: um toque + confirmação do Android.
-   Depois de instalado, o botão some por completo, sem deixar aba nenhuma. */
+   Depois de instalado, não aparece nada: o botão é removido da tela,
+   tanto no aplicativo quanto abrindo o link no navegador. */
 let deferredPrompt=null;const installBtn=$("installBtn");
 const standaloneQuery=window.matchMedia("(display-mode: standalone)");
 const isStandalone=()=>standaloneQuery.matches||window.navigator.standalone===true;
-const hideInstallBtn=()=>{installBtn.hidden=true;installBtn.style.display="none"};
-const showInstallBtn=()=>{if(isStandalone())return hideInstallBtn();installBtn.hidden=false;installBtn.style.display=""};
-if(isStandalone())hideInstallBtn();else showInstallBtn();
-if(standaloneQuery.addEventListener)standaloneQuery.addEventListener("change",()=>{if(isStandalone())hideInstallBtn()});
-/* Se o Chrome souber que o app já está instalado neste aparelho, esconde também no navegador. */
-if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(apps=>{if(apps&&apps.length)hideInstallBtn()}).catch(()=>{});
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;showInstallBtn()});
-window.addEventListener("appinstalled",()=>{deferredPrompt=null;hideInstallBtn();toast("PreçoCerto Burger instalado.")});
-installBtn.onclick=async()=>{
- if(isStandalone())return hideInstallBtn();
+const markInstalled=()=>{try{localStorage.setItem("precocerto-instalado","1")}catch(e){}};
+const wasInstalled=()=>{try{return localStorage.getItem("precocerto-instalado")==="1"}catch(e){return false}};
+const removeInstallBtn=()=>{if(installBtn&&installBtn.parentNode)installBtn.remove()};
+const showInstallBtn=()=>{if(isStandalone()||wasInstalled())return removeInstallBtn();
+ if(installBtn){installBtn.hidden=false;installBtn.style.display=""}};
+/* O botão começa escondido e só aparece quando há certeza de que ainda
+   não está instalado: o Chrome só dispara beforeinstallprompt nesse caso. */
+if(isStandalone()||wasInstalled()){markInstalled();removeInstallBtn()}
+else if(navigator.getInstalledRelatedApps){
+ navigator.getInstalledRelatedApps().then(apps=>{
+  if(apps&&apps.length){markInstalled();removeInstallBtn()}
+  else setTimeout(()=>{if(!deferredPrompt)showInstallBtn()},2500);
+ }).catch(()=>setTimeout(()=>{if(!deferredPrompt)showInstallBtn()},2500));
+}else setTimeout(()=>{if(!deferredPrompt)showInstallBtn()},2500);
+if(standaloneQuery.addEventListener)standaloneQuery.addEventListener("change",()=>{if(isStandalone()){markInstalled();removeInstallBtn()}});
+/* Se o Chrome oferece instalar, é porque não está instalado: limpa a marca antiga. */
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;
+ try{localStorage.removeItem("precocerto-instalado")}catch(err){}
+ if(!installBtn.parentNode)document.querySelector("header").appendChild(installBtn);
+ showInstallBtn()});
+window.addEventListener("appinstalled",()=>{deferredPrompt=null;markInstalled();removeInstallBtn()});
+if(installBtn)installBtn.onclick=async()=>{
+ if(isStandalone()||wasInstalled())return removeInstallBtn();
  if(!deferredPrompt){installBtn.textContent="Preparando instalação…";
   await new Promise(r=>{const t=setTimeout(r,3000);const h=e=>{clearTimeout(t);window.removeEventListener("beforeinstallprompt",h);r()};window.addEventListener("beforeinstallprompt",h)});
   installBtn.textContent="Baixar o app"}
- if(deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;if(choice.outcome==="accepted"){deferredPrompt=null;hideInstallBtn()}}
+ if(deferredPrompt){deferredPrompt.prompt();const choice=await deferredPrompt.userChoice;
+  if(choice.outcome==="accepted"){deferredPrompt=null;markInstalled();removeInstallBtn()}}
  else toast("Abra esta página no Chrome do celular e toque em Baixar o app.")};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{});
 addItemRow();render();
 </script>
 </body>
